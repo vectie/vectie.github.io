@@ -12,7 +12,13 @@ import {
 // Types and methods
 type Bilingual
 
-type Lang derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type CatalogTab
+
+type FoundationItem
+
+#derive(Eq, @debug.Debug)
+type Lang
 
 type LoopStep
 
@@ -20,15 +26,17 @@ type MarketPhase
 
 type Model
 
-type Msg derive(@debug.Debug)
+#derive(@debug.Debug)
+type Msg
 
 type Product
 
-type ProductKind derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type ProductKind
 
-type Stage derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type Stage
 
 // Type aliases
 
 // Traits
-

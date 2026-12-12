@@ -12,32 +12,32 @@ fn market_phases() -> Array[MarketPhase] {
       days: "0–30",
       title: bi("可信基础", "Trust foundation"),
       copy: bi(
-        "统一公开仓库与许可证；发布中文 README、安装器和架构白皮书；接入 Qwen、DeepSeek、Kimi、GLM；形成模型、数据与软件所有权矩阵。",
-        "Unify public repos and licenses; ship Chinese READMEs, installers, and an architecture paper; integrate Qwen, DeepSeek, Kimi, and GLM; establish ownership matrices.",
+        "统一公开仓库及开源协议，补齐中文文档、本地安装路径以及架构白皮书，完成 Qwen、DeepSeek、Kimi、GLM 及 LunaNexa 私有集群适配。",
+        "Unify public repositories and licenses, publish Chinese guides and installers, and verify adapters for Qwen, DeepSeek, Kimi, GLM, and private LunaNexa clusters.",
       ),
     },
     {
       days: "31–60",
-      title: bi("可用样板", "Usable wedge"),
+      title: bi("窄口样板", "Focused wedge"),
       copy: bi(
-        "选择一个窄入口：OPC Research OS。用 MoonDesk + MoonBook + MoonClaw + Moontown 跑通每周情报、证据更新和创始人摘要，发布可复现 demo 与成本。",
-        "Choose one wedge: OPC Research OS. Prove weekly intelligence, evidence updates, and founder briefs with MoonDesk, MoonBook, MoonClaw, and Moontown; publish a reproducible demo and cost profile.",
+        "聚焦 OPC Research OS 单一入口，用 MoonDesk、MoonBook、MoonClaw 与 Moontown 跑通每周情报更新与创始人简报，公开完整成本与复现步骤。",
+        "Focus on one clear wedge: OPC Research OS. Combine MoonDesk, MoonBook, MoonClaw, and Moontown to run weekly cited intelligence briefs with published cost profiles.",
       ),
     },
     {
       days: "61–90",
       title: bi("设计伙伴", "Design partners"),
       copy: bi(
-        "招募 10 位中国独立开发者或小微企业主，覆盖两个垂直领域并每周共创；目标是 3 个连续 30 天运行案例和首批付费部署。",
-        "Recruit 10 Chinese indie builders or micro-business owners across two verticals for weekly co-design; target three 30-day cases and the first paid deployments.",
+        "邀请 10 位中国独立开发者与小微企业创始人每周共创，深耕两个垂直行业，跑出 3 个连续运行满 30 天的真实案例与首批付费部署。",
+        "Partner with 10 Chinese indie builders and small-business founders across two verticals, targeting three continuous 30-day runs and the first paid deployments.",
       ),
     },
     {
       days: "91–180",
-      title: bi("复制与合规", "Repeat & govern"),
+      title: bi("复制合规", "Scale & govern"),
       copy: bi(
-        "建立 Gitee 镜像、微信与飞书入口、本地镜像源、国内云和私有化部署；完成 ICP/许可判断、隐私影响评估、AIGC 标识和算法备案适用性评估。",
-        "Add Gitee mirrors, Weixin/Feishu entry points, local package mirrors, China-cloud and on-prem deployments; complete ICP, privacy, AIGC labeling, and algorithm-filing analysis.",
+        "补全 Gitee 镜像、微信与飞书入口、国内包镜像源与私有化交付形态，同步完成 ICP 路径研判、隐私评估与内容标识治理。",
+        "Ship Gitee mirrors, Weixin and Feishu entry points, domestic package mirrors, and on-prem images alongside ICP, privacy, and content-labeling readiness.",
       ),
     },
   ]
@@ -49,7 +49,7 @@ fn plan_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
   let roadmap : Array[@rabbita.Html] = []
   for index, phase in market_phases() {
     roadmap.push(
-      article([
+      article(class="roadmap-row", [
         div([span("PHASE \{two_digit(index + 1)}"), b("\{phase.days} DAYS")]),
         h3(phase.title.get(lang)),
         p(phase.copy.get(lang)),
@@ -58,345 +58,242 @@ fn plan_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
   }
   let workstreams = [
     (
-      "01", "产品定位 / Positioning", "Agent OS for OPC—not another agent framework. 首发只卖一个结果：一个人拥有可持续运行、可审计、可进化的软件组织。",
+      "01",
+      bi("产品定位", "Positioning"),
+      bi(
+        "面向一人公司的全自主 Agent OS。首发聚焦明确结果：让单人创始人拥有一套持续运转、账目清晰、随实战进化的软件组织。",
+        "An autonomous Agent OS built for one-person companies. Launch around one tangible promise: a solo founder running a durable, auditable, self-improving software organization.",
+      ),
     ),
     (
-      "02", "本地技术 / Localization", "CN-region provider adapters, Chinese eval set, China-friendly install path, Gitee mirror, domestic cloud images, and offline/on-prem mode.",
+      "02",
+      bi("本地适配", "Localization"),
+      bi(
+        "原生适配国内主流模型与 LunaNexa 自建集群，配齐中文评测集、顺畅安装体验、Gitee 镜像以及离线私有部署能力。",
+        "Native domestic model adapters paired with LunaNexa private clusters, Chinese evaluation benchmarks, smooth local installs, Gitee mirrors, and offline on-prem modes.",
+      ),
     ),
     (
-      "03", "信任证据 / Trust", "Public maturity labels, reproducible demos, signed releases, SBOM, threat model, benchmark receipts, rollback videos, and transparent limitations.",
+      "03",
+      bi("透明证据", "Trust & evidence"),
+      bi(
+        "如实公开成熟度标签、演示案例、签名发布包、威胁模型、基准收据以及回滚录像，让工程师用事实做判断。",
+        "Publish honest maturity labels, reproducible demos, signed releases, threat models, benchmark receipts, and rollback recordings so engineers judge by evidence.",
+      ),
     ),
     (
-      "04", "增长渠道 / Go-to-market", "GitHub + Gitee for code; WeChat and video channels for narrative; Feishu groups, V2EX, Juejin, SegmentFault, and founder communities for pilots.",
+      "04",
+      bi("增长通道", "Go-to-market"),
+      bi(
+        "代码扎根 GitHub 与 Gitee，叙事通过公众号与视频号沉淀，试点伙伴来自飞书社群、V2EX、掘金与创始人社区。",
+        "Publish code on GitHub and Gitee, share engineering stories on WeChat and video channels, and recruit pilot founders through Feishu groups and developer communities.",
+      ),
     ),
     (
-      "05", "商业模式 / Business", "Open core remains permissive; monetize deployment, support, private model/data integration, compliance packs, and domain operating books.",
+      "05",
+      bi("商业路径", "Business model"),
+      bi(
+        "核心开源保持友好许可，商业收入来自私有化部署、企业支持、私有算力集成以及行业活文档套件。",
+        "Keep the core open and permissive while earning revenue from private deployments, support, LunaNexa cluster integration, governance packs, and domain operating books.",
+      ),
     ),
     (
-      "06", "合规边界 / Governance", "B2B/self-hosted first; minimize data and default to China-region storage; map model filing, labeling, identity, complaint, and content controls before public service.",
+      "06",
+      bi("治理前置", "Governance"),
+      bi(
+        "坚持 B2B 与自托管优先，默认数据留存本地与中国区，面向公众开放前将备案、标识、实名与申诉机制设计到位。",
+        "Lead with B2B and self-hosted setups where data stays local in China, mapping filing, labeling, identity, and complaint controls before any public-facing launch.",
+      ),
     ),
   ]
   let stream_views : Array[@rabbita.Html] = []
   for item in workstreams {
     let (number, title, copy) = item
-    stream_views.push(article([span(number), h3(title), p(copy)]))
+    stream_views.push(
+      article(class="plan-card", [
+        span(number),
+        h3(title.get(lang)),
+        p(copy.get(lang)),
+      ]),
+    )
   }
-  main_(class="plan-page", [
-    nav_view(dispatch, model, compact=true),
-    section(class="plan-hero section-pad", [
-      p(class="eyebrow", "CHINA MARKET ENTRY · 中英双语计划"),
-      h1(
-        if lang == Zh {
-          "进入中国，不只是进入一个市场。"
-        } else {
-          "Entering China is not just entering a market."
-        },
-      ),
-      p(
-        if lang == Zh {
-          "它意味着把 Moonsuite 变成对中国开发者真正可获取、可运行、可相信、可购买、可合规部署的 OPC OS。下面是一份以 180 天为周期、以证据为闸门的进入计划。"
-        } else {
-          "It means making Moonsuite genuinely accessible, runnable, trustworthy, purchasable, and governable for Chinese builders as an OPC OS. This is a 180-day, evidence-gated plan."
-        },
-      ),
-      div(class="plan-north", [
-        span("NORTH STAR"),
-        b(
+  main_(class="subpage", [
+    nav_view(dispatch, model),
+    section(class="section", [
+      div(class="container plan-hero-inner", [
+        p(class="eyebrow", "CHINA MARKET ENTRY · 180-DAY PLAN"),
+        h1(
           if lang == Zh {
-            "10 个设计伙伴 · 3 个连续运行案例 · 1 个付费可复制入口"
+            "扎根中国市场，成为本地可用、可信的自主操作系统。"
           } else {
-            "10 design partners · 3 continuous cases · 1 paid repeatable wedge"
+            "Built locally for China's builders and one-person companies."
           },
         ),
+        p(
+          if lang == Zh {
+            "我们将 MoonSuite 与 LunaNexus 做成中国开发者拿来就能跑、敢放核心业务、符合本地治理要求的完整体系。以下是一份以 180 天为周期、每步带止损门禁的执行路线。"
+          } else {
+            "Making MoonSuite and LunaNexus genuinely runnable, trustworthy, and governable for Chinese builders takes real local engineering. Below is our 180-day roadmap with explicit stop gates at every phase."
+          },
+        ),
+        div(class="plan-north-pill", [
+          span("NORTH STAR"),
+          b(
+            if lang == Zh {
+              "10 位设计伙伴 · 3 个连续运行案例 · 1 个付费复制入口"
+            } else {
+              "10 design partners · 3 continuous 30-day cases · 1 paid repeatable wedge"
+            },
+          ),
+        ]),
       ]),
     ]),
-    section(class="plan-principles section-pad", [
-      p(class="section-index", "01 / STRATEGY"),
-      div([
-        p(class="eyebrow", "WHAT WE WILL NOT DILUTE"),
+    section(class="paper-detail", [
+      div(class="container", [
+        p(class="eyebrow eyebrow-paper", "01 / CORE PRINCIPLES"),
         h2(
           if lang == Zh {
-            "主线：Agent OS → OPC OS。"
+            "三条底线，从第一天守到底。"
           } else {
-            "The line: Agent OS → OPC OS."
+            "Three guardrails held from day one."
           },
         ),
-      ]),
-      div(class="principle-grid", [
-        article([
-          span("01"),
-          h3(
-            if lang == Zh {
-              "先 B2B / 自托管"
-            } else {
-              "B2B / self-hosted first"
-            },
-          ),
-          p(
-            if lang == Zh {
-              "避开过早面向公众的生成式服务复杂度，以本地优先、企业自有数据和明确 operator 为切口。"
-            } else {
-              "Avoid premature public-service complexity; lead with local-first operation, enterprise-owned data, and a clear operator."
-            },
-          ),
-        ]),
-        article([
-          span("02"),
-          h3(
-            if lang == Zh {
-              "先卖结果，不卖宇宙"
-            } else {
-              "Sell an outcome before a universe"
-            },
-          ),
-          p(
-            if lang == Zh {
-              "整套架构是护城河，首发产品必须是一个能在 30 天内证明价值的窄场景。"
-            } else {
-              "The suite is the moat; the launch offer must prove one narrow outcome in 30 days."
-            },
-          ),
-        ]),
-        article([
-          span("03"),
-          h3(
-            if lang == Zh {
-              "证据先于声量"
-            } else {
-              "Evidence before volume"
-            },
-          ),
-          p(
-            if lang == Zh {
-              "公开运行记录、成本、回滚、失败边界和成熟度，比宽泛的自主智能体口号更能建立信任。"
-            } else {
-              "Public runs, cost, rollback, failure boundaries, and maturity earn more trust than broad autonomy claims."
-            },
-          ),
+        div(class="plan-cards-3", [
+          article(class="plan-card plan-card-paper", [
+            span("01"),
+            h3(
+              if lang == Zh {
+                "B2B 与自托管优先"
+              } else {
+                "B2B and self-hosted first"
+              },
+            ),
+            p(
+              if lang == Zh {
+                "避开过早面对公众服务的复杂监管负担，从本地优先、企业自有数据与清晰责任人切入。"
+              } else {
+                "Avoid premature public-service overhead by starting with local-first runs, customer-owned data, and a clear operator."
+              },
+            ),
+          ]),
+          article(class="plan-card plan-card-paper", [
+            span("02"),
+            h3(
+              if lang == Zh {
+                "先交付窄结果"
+              } else {
+                "Ship one narrow outcome first"
+              },
+            ),
+            p(
+              if lang == Zh {
+                "完整双栈体系是长期壁垒，首发产品必须在一个月内帮具体用户拿到肉眼可见的收益。"
+              } else {
+                "The full stack is the long-term moat, yet the first launch must deliver one clear win inside 30 days."
+              },
+            ),
+          ]),
+          article(class="plan-card plan-card-paper", [
+            span("03"),
+            h3(
+              if lang == Zh {
+                "用实证换信任"
+              } else {
+                "Earn trust through receipts"
+              },
+            ),
+            p(
+              if lang == Zh {
+                "公开真实运行日志、成本账单、回滚演练与已知局限，远比宏大口号更能打动同行。"
+              } else {
+                "Public run logs, real cost numbers, rollback videos, and candid limits win far more respect than loud promises."
+              },
+            ),
+          ]),
         ]),
       ]),
     ]),
-    section(class="roadmap-section section-pad", [
-      div(class="section-heading compact-heading", [
-        p(class="section-index", "02 / 180 DAYS"),
-        div([
-          p(class="eyebrow", "EVIDENCE-GATED ROADMAP"),
-          h2(
-            if lang == Zh {
-              "四个阶段，每阶段都可停止。"
-            } else {
-              "Four phases, each with a stop gate."
-            },
-          ),
+    section(class="section", [
+      div(class="container", [
+        div(class="section-header", [
+          div([
+            p(class="eyebrow", "02 / 180 DAYS"),
+            h2(
+              if lang == Zh {
+                "四个阶段，每一步都设验收闸门。"
+              } else {
+                "Four phases, each guarded by a stop gate."
+              },
+            ),
+          ]),
         ]),
+        div(class="roadmap-list", roadmap),
       ]),
-      div(class="roadmap", roadmap),
     ]),
-    section(class="workstreams-section section-pad", [
-      p(class="section-index", "03 / WORKSTREAMS"),
-      div([
-        p(class="eyebrow", "SIX PARALLEL SYSTEMS"),
+    section(class="section section-tight", [
+      div(class="container", [
+        div(class="section-header", [
+          div([
+            p(class="eyebrow", "03 / WORKSTREAMS"),
+            h2(
+              if lang == Zh {
+                "六条战线并行推进。"
+              } else {
+                "Six parallel workstreams moving together."
+              },
+            ),
+          ]),
+        ]),
+        div(class="plan-cards-2", stream_views),
+      ]),
+    ]),
+    section(class="paper-detail", [
+      div(class="container", [
+        p(class="eyebrow eyebrow-paper", "04 / EXIT METRICS"),
         h2(
           if lang == Zh {
-            "市场进入，也是一套操作系统。"
+            "用硬指标检验半年成果。"
           } else {
-            "Market entry is also an operating system."
+            "Hard metrics that judge the first 180 days."
           },
         ),
+        div(class="plan-cards-3", [
+          div(class="plan-card plan-card-paper score-tile", [
+            span("PARTNERS"),
+            b("10"),
+            p(
+              if lang == Zh {
+                "位深度共创的中国设计伙伴"
+              } else {
+                "active Chinese design partners"
+              },
+            ),
+          ]),
+          div(class="plan-card plan-card-paper score-tile", [
+            span("CONTINUITY"),
+            b("30d"),
+            p(
+              if lang == Zh {
+                "至少 3 个连续稳定运行案例"
+              } else {
+                "continuous runs across 3 cases"
+              },
+            ),
+          ]),
+          div(class="plan-card plan-card-paper score-tile", [
+            span("EVIDENCE"),
+            b("100%"),
+            p(
+              if lang == Zh {
+                "公开能力均附带实证与回滚路径"
+              } else {
+                "public claims backed by evidence"
+              },
+            ),
+          ]),
+        ]),
       ]),
-      div(class="workstreams", stream_views),
     ]),
-    compliance_view(lang),
-    scorecard_view(lang),
     footer_view(lang),
-  ])
-}
-
-///|
-fn compliance_view(lang : Lang) -> @rabbita.Html {
-  section(class="compliance-section section-pad", [
-    div([
-      p(class="section-index", "04 / CHINA READY"),
-      p(class="eyebrow", "COMPLIANCE AS PRODUCT ARCHITECTURE"),
-      h2(
-        if lang == Zh {
-          "把合规做成边界，而不是上线前的清单。"
-        } else {
-          "Make governance an architecture, not a pre-launch checklist."
-        },
-      ),
-      p(
-        if lang == Zh {
-          "以下是产品规划建议，不是法律意见。正式上线前应由中国执业律师与属地服务商根据具体业务、主体和数据流确认。"
-        } else {
-          "This is product-planning guidance, not legal advice. China counsel and local providers should validate it against the actual entity, service, and data flows."
-        },
-      ),
-    ]),
-    div(class="compliance-grid", [
-      article([
-        span("HOSTING"),
-        h3(
-          if lang == Zh {
-            "ICP / 电信许可判断"
-          } else {
-            "ICP / telecom licensing"
-          },
-        ),
-        p(
-          if lang == Zh {
-            "中国大陆托管网站需完成 ICP 路径判断；经营性服务、特定内容或外资结构需单独评估许可。"
-          } else {
-            "Mainland hosting requires an ICP path decision; commercial services, specific content, and foreign-invested structures need separate analysis."
-          },
-        ),
-      ]),
-      article([
-        span("MODEL"),
-        h3(
-          if lang == Zh {
-            "模型与算法备案"
-          } else {
-            "Model / algorithm filing"
-          },
-        ),
-        p(
-          if lang == Zh {
-            "面向公众且具有舆论属性或社会动员能力的生成式服务，需要评估安全评估、算法备案和模型公示义务。"
-          } else {
-            "Public generative services with public-opinion or mobilization capability require security, filing, and model-disclosure analysis."
-          },
-        ),
-      ]),
-      article([
-        span("CONTENT"),
-        h3(
-          if lang == Zh {
-            "生成内容标识"
-          } else {
-            "Generated-content labeling"
-          },
-        ),
-        p(
-          if lang == Zh {
-            "文本、图像、音视频生成应设计显式与隐式标识、元数据、日志和可追溯内容编号。"
-          } else {
-            "Text, image, audio, and video generation should support labels, metadata, logs, and traceable content IDs."
-          },
-        ),
-      ]),
-      article([
-        span("DATA"),
-        h3(
-          if lang == Zh {
-            "个人信息与跨境"
-          } else {
-            "Personal data / cross-border"
-          },
-        ),
-        p(
-          if lang == Zh {
-            "默认数据最小化、中国区存储与可删除；跨境模型调用先画清数据流，再判断适用路径。"
-          } else {
-            "Default to minimization, China-region storage, and deletion. Map every cross-border model call before choosing a legal path."
-          },
-        ),
-      ]),
-    ]),
-    div(class="source-links", [
-      a(
-        href="https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
-        escape=true,
-        "生成式人工智能服务管理暂行办法 ↗",
-      ),
-      a(
-        href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
-        escape=true,
-        "人工智能生成合成内容标识办法 ↗",
-      ),
-      a(
-        href="https://www.cac.gov.cn/2024-03/22/c_1712776612187994.htm",
-        escape=true,
-        "促进和规范数据跨境流动规定 ↗",
-      ),
-      a(
-        href="https://www.miit.gov.cn/",
-        escape=true,
-        "工信部 ICP 规则 ↗",
-      ),
-    ]),
-  ])
-}
-
-///|
-fn scorecard_view(lang : Lang) -> @rabbita.Html {
-  section(class="scorecard-section section-pad", [
-    p(class="section-index", "05 / SCORECARD"),
-    div([
-      p(class="eyebrow", "GO / NO-GO METRICS"),
-      h2(
-        if lang == Zh {
-          "不按曝光量前进，按闭环证据前进。"
-        } else {
-          "Advance by loop evidence, not impressions."
-        },
-      ),
-    ]),
-    div(class="score-grid", [
-      span([
-        b("≥ 70%"),
-        span(if lang == Zh { "首周激活" } else { "week-1 activation" }),
-      ]),
-      span([
-        b("≥ 3"),
-        span(
-          if lang == Zh {
-            "30 天稳定案例"
-          } else {
-            "30-day stable cases"
-          },
-        ),
-      ]),
-      span([
-        b("≤ 4h"),
-        span(
-          if lang == Zh {
-            "安装到首个价值"
-          } else {
-            "install to first value"
-          },
-        ),
-      ]),
-      span([
-        b("≥ 2"),
-        span(
-          if lang == Zh {
-            "付费垂直模板"
-          } else {
-            "paid vertical books"
-          },
-        ),
-      ]),
-      span([
-        b("100%"),
-        span(
-          if lang == Zh {
-            "关键行动有证据"
-          } else {
-            "critical actions evidenced"
-          },
-        ),
-      ]),
-      span([
-        b("0"),
-        span(
-          if lang == Zh {
-            "未解释越权"
-          } else {
-            "unexplained authority escapes"
-          },
-        ),
-      ]),
-    ]),
   ])
 }

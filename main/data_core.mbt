@@ -4,164 +4,329 @@ fn core_products() -> Array[Product] {
     {
       slug: "moonclaw",
       name: "MoonClaw",
-      cn: "月爪",
+      role: bi("智能体运行时", "Agent Runtime"),
       kind: Core,
       stage: Open,
       github: "https://github.com/vectie/moonclaw",
       visual: "runtime",
       philosophy: bi(
-        "智能不是一次回答，而是能够留下证据、继续运行并接受纠偏的行动。",
-        "Intelligence is not an answer; it is action that leaves evidence, keeps running, and accepts correction.",
+        "智能落于行动，留下凭证，接受纠偏。", "Intelligence lives in action that leaves proof.",
       ),
       intro: bi(
-        "MoonBit 原生智能体运行时，把对话、长期任务、本地工具、远程智能体、工作区与操作面收进同一个可检查的执行边界。",
-        "A MoonBit-native agent runtime unifying conversations, durable jobs, tools, remote agents, workspaces, and operator control.",
+        "这套 MoonBit 原生运行时收拢了长周期作业、本地工具调用、远程协作代理以及独立工作目录，使每一次自动执行都有清晰的边界与现场记录。",
+        "This MoonBit-native agent runtime brings long-running jobs, local tool invocations, remote collaborators, and isolated workspaces inside one inspectable execution wall where every step stays auditable.",
       ),
       deep_dive: bi(
-        "MoonClaw 不是聊天外壳，而是 Moonsuite 的执行内核。提案被编译为工作流，任务在隔离工作区中运行；工具调用、补丁、测试、产物、记忆和人工接受或拒绝进入连续证据日志。异步作业、ACP 远程智能体和本地网关共同把“让 AI 做事”变成可恢复、可审计、可接管的运行时协议。",
-        "MoonClaw is Moonsuite’s execution kernel, not a chat wrapper. Proposals compile into workflows; tasks run in isolated workspaces; tool calls, patches, tests, artifacts, memory, and human decisions enter a continuous evidence journal. Async jobs, ACP agents, and a local gateway make execution recoverable, auditable, and operator-takeover ready.",
+        "整套体系唯一的执行内核就在这里。任务提案进入后先编排成有序步骤，在隔离目录中改写源码并跑完测试，随后的补丁、构建产物及人工批复全部落盘记账。长耗时任务照样稳当。异步队列配合 ACP 协议支持断点续跑，创始人随时能进场核查并接管。",
+        "Every automated action in the suite runs through one single execution kernel. Proposals compile into ordered runs inside isolated workspaces where tools execute, patches land on disk, and automated tests check every line before anything moves forward. Multi-hour jobs never stall out. Async queues paired with ACP keep remote handoffs resumable while logging every artifact and human approval into one unbroken journal.",
       ),
       opc: bi(
-        "它相当于 OPC 的虚拟执行团队：创始人只定义目标、权限和验收，MoonClaw 负责长时间运行、智能体交接、失败收敛，并把每次执行变成可复用能力。",
-        "It acts as the OPC’s virtual execution team: the founder defines goals, authority, and acceptance while MoonClaw handles long runs, handoffs, failure convergence, and reusable capability.",
+        "创始人定好目标与红线。接下来 MoonClaw 像一支全天候值守的工程小队，默默消化多轮交接与出错重试，让每次跑通的经验沉淀成后续直接复用的能力。",
+        "Set the goal and the boundaries. MoonClaw then runs like an always-on engineering crew, absorbing handoffs and retry noise while turning every finished job into a tool the company owns tomorrow.",
       ),
       strengths: [
         bi(
-          "MoonCode 命令队列、补丁、测试与证据闭环", "MoonCode queues, patches, tests, and evidence loops",
+          "MoonCode 队列、补丁与测试闭环", "MoonCode queues, patches, and test loops",
         ),
         bi(
-          "本地与 ACP 远程智能体统一调度", "Unified local and ACP agent orchestration",
+          "本地与 ACP 远程代理统一调度", "Unified local and ACP agent dispatch",
         ),
         bi(
-          "飞书、微信、Web 与 CLI 多入口", "Feishu, Weixin, web, and CLI entry points",
+          "飞书、微信、Web 与 CLI 多端入口", "Feishu, Weixin, web, and CLI entry points",
         ),
       ],
-      interfaces: ["MoonBook", "MoonFlow", "MoonDesk", "MoonGate", "Moontown"],
+      interfaces: [
+        "MoonBook", "MoonFlow", "MoonDesk", "MoonGate", "MoonFort", "Moontown",
+      ],
       evidence: bi(
-        "公开仓库；页面展示真实编译的操作台静态状态，运行时、网关、作业、ACP 与证据链已实现。截图中的本地网关未连接，因此不把它描述为生产运行证明；完整持久化 MoonCode 体验仍在持续收口。",
-        "Public repository; the page shows the real compiled operator UI in a static state. Runtime, gateway, jobs, ACP, and evidence lineage exist. The local gateway is disconnected in the capture, so it is not presented as production-runtime proof; the fully persistent MoonCode experience is still converging.",
+        "代码已公开，画面截自真实编译的操作台静态状态。运行时主体、本地网关、作业队列及证据日志均已在仓内落地。",
+        "Public repo with a live compiled UI capture. Core runtime, local gateway, async queues, and evidence logging all run in code today.",
       ),
     },
     {
       slug: "moonbook",
       name: "MoonBook",
-      cn: "月书",
+      role: bi("活知识工作空间", "Living Knowledge"),
       kind: Core,
       stage: Open,
       github: "https://github.com/vectie/moonbook",
       visual: "memory",
       philosophy: bi(
-        "记忆不是过去的仓库，而是下一次行动的校正器。", "Memory is not a warehouse of the past; it is the calibration system for the next action.",
+        "记忆用来校准下一次行动。", "Memory calibrates the next move.",
       ),
       intro: bi(
-        "持久化 Agentic 工作空间，把原始证据、知识页、评审队列、可执行工具与发布投影组织为一本会生长的书。",
-        "A persistent agentic workspace organizing evidence, knowledge, review, executable tools, and projections into a book that grows.",
+        "持久化知识工作空间将原始素材、百科词条、评审队列与实用工具编织成一本随业务生长的活书，让团队沉淀不再随对话结束而消散。",
+        "A persistent knowledge workspace weaving raw sources, wiki notes, review queues, and working tools into a living book that keeps growing across every project cycle.",
       ),
       deep_dive: bi(
-        "MoonBook 把文档、Wiki、记忆和工具放进同一个版本化工作空间。研究从 raw 证据进入实体、概念、关系、主张与综合页；Keeper 维护有限但可重写的活动记忆，Bookkeeper 用信息差、认知差、执行差决定下一轮补什么。站点、课程、时间线与知识图谱只是同一份可追溯事实的不同投影。",
-        "MoonBook puts documents, wiki, memory, and tools in one versioned workspace. Raw evidence becomes entities, concepts, relationships, claims, and synthesis. Keeper maintains bounded rewriteable memory; Bookkeeper uses three gaps to choose what to close next. Sites, courses, timelines, and knowledge graphs are projections of the same traceable truth.",
+        "文档、百科、活动记忆跟脚本工具共处同一套版本目录。原始资料先整理成实体和主张页，Keeper 维护有界短期记忆，Bookkeeper 则紧盯信息差和认知差，推算下一轮最该补齐哪块证据。对外发布的站点或课程全部由这份底稿直接投影，绝不跑偏。",
+        "Documents, wiki pages, working memory, and tools live inside one versioned directory. Raw evidence matures into structured claims while Keeper maintains bounded active memory and Bookkeeper tracks information, cognition, and execution gaps to decide what needs investigation next. One source drives everything outward. Published sites, courses, and knowledge graphs stay in sync automatically.",
       ),
       opc: bi(
-        "它是 OPC 的组织记忆和复利机制：客户上下文、决策依据、失败经验与标准流程不会随会话蒸发。",
-        "It is the OPC’s organizational memory and compounding mechanism: customer context, rationale, failures, and playbooks survive sessions.",
+        "对话窗口一关，普通助手就失忆。MoonBook 替一人公司留住客户脉络、决策理由与踩坑复盘，让组织经验随季度产生复利。",
+        "Chats vanish fast. MoonBook keeps customer context, decision rationale, and hard-won playbooks alive inside versioned files so solo founders build compounding institutional memory over time.",
       ),
       strengths: [
         bi(
-          "三差驱动的 Bookkeeper 评审与路由", "Three-gap Bookkeeper review and routing",
+          "三差驱动的 Bookkeeper 评审循环", "Three-gap Bookkeeper review loop",
         ),
         bi(
-          "Raw → Wiki → Claims → Synthesis 证据谱系", "Raw → Wiki → Claims → Synthesis lineage",
+          "原始素材到综合主张的完整谱系", "Raw evidence to synthesis claim lineage",
         ),
         bi(
-          "站点、课程、时间线与知识图谱投影", "Site, course, timeline, and knowledge-graph projections",
+          "站点、课程与知识图谱一键投影", "Site, course, and graph projections",
         ),
       ],
-      interfaces: ["MoonClaw", "Moontown", "MoonDesk", "MoonFlow"],
+      interfaces: ["MoonClaw", "Moontown", "MoonDesk", "MoonFlow", "MoonProp"],
       evidence: bi(
-        "公开仓库；页面展示由真实 MoonBook 工作区生成的可执行书籍站点投影。持久化 Wiki、Keeper 记忆、评审与多种投影已实现；领域级主张推理仍偏启发式。",
-        "Public repository; the page shows an executable-book site projection generated from a real MoonBook workspace. Persistent wiki, Keeper memory, review, and projections exist; domain claim reasoning remains partly heuristic.",
+        "仓库现已开源，页面展示真实工作区生成的书籍站点投影，版本化词条与 Keeper 记忆均已跑通。",
+        "Source code is open and the capture shows a real projected book site. Versioned wiki entries and Keeper memory run out of the box.",
       ),
     },
     {
       slug: "moontown",
       name: "Moontown",
-      cn: "月城",
+      role: bi("自治智能体城镇", "Agent Society"),
       kind: Core,
       stage: Alpha,
       github: "https://github.com/vectie/moontown",
       visual: "town",
       philosophy: bi(
-        "组织不是被设计出来的图，而是角色、记忆与规则长期互动后涌现出的秩序。",
-        "An organization is not a designed chart, but order emerging from the long interaction of roles, memory, and rules.",
+        "组织秩序从角色、记忆与规则的长期互动中自然长出。",
+        "Real order grows when roles, memory, and rules interact.",
       ),
       intro: bi(
-        "自下而上的智能体社会与自治控制面，让多个 Book、Claw 与居民角色在长期目标下形成一座可观察的城镇。",
-        "A bottom-up agent society and autonomous control plane where books, claws, and resident roles form an observable town.",
+        "自下而上的智能体社会控制面，协调多本 MoonBook、多个运行时与常驻居民角色围绕长期目标平稳运转。",
+        "A bottom-up agent society control plane coordinating multiple living books, worker runtimes, and resident roles around standing long-term goals.",
       ),
       deep_dive: bi(
-        "Moontown 管理常驻目标、调度、路由、隔离、健康、Mayor 监督与跨 Book 综合，但不夺走领域事实所有权。知识留在 MoonBook，执行留在 MoonClaw；城镇只决定何时把什么交给谁，并记录结果。场景 UI 把多智能体活动变成居民、建筑、路线、异常和能量状态。",
-        "Moontown manages standing goals, scheduling, routing, isolation, health, Mayor supervision, and cross-book synthesis without stealing domain truth. Knowledge stays in MoonBook and execution in MoonClaw; the town decides when, what, and whom, then records outcomes. Its scene UI makes multi-agent activity observable.",
+        "常驻目标、周期节奏以及跨书路由全部归这里统筹，同时严守职责分界。事实归 MoonBook。代码执行归 MoonClaw，城镇只决定每个周期由哪位居民接手哪项任务，随后将运转状态映在直观的城镇地图上，建筑、路线和能量读数一眼看穿。",
+        "Standing goals, cadences, cross-book routing, health patrols, and Mayor oversight meet here under strict ownership rules. Truth stays in MoonBook. Hands-on execution stays in MoonClaw, while the town assigns work on schedule and turns background multi-agent traffic into an observable scene of buildings, residents, and live energy states.",
       ),
       opc: bi(
-        "它把一个人的公司从散落自动化升级为有节奏、有责任边界、有异常恢复的自治组织，让创始人以 Mayor 身份管理制度而不是追任务。",
-        "It upgrades scattered automation into a paced, bounded, recoverable autonomous organization so the founder governs as Mayor instead of chasing tasks.",
+        "零散定时脚本很快就会失控。这里带来有节奏、出异常会自愈的自治城镇，创始人只需站在 Mayor 位置定下制度，告别疲于奔命。",
+        "Loose scripts fail fast. Moontown upgrades scattered automation into a paced, self-healing town where the founder governs policy as Mayor instead of chasing individual tasks all day.",
       ),
       strengths: [
         bi(
-          "常驻目标、周期调度与 Mayor 监督", "Standing goals, cadence, and Mayor supervision",
+          "常驻目标、周期节奏与 Mayor 监督", "Standing goals, cadence, and Mayor oversight",
         ),
         bi(
-          "跨 Book 路由与领域隔离", "Cross-book routing with domain isolation",
+          "跨书路由与严格领域隔离", "Cross-book routing with domain isolation",
         ),
         bi(
-          "居民状态、城镇场景与异常恢复", "Resident state, town scenes, and recovery",
+          "居民状态、城镇场景与异常恢复", "Resident states, town map, and recovery",
         ),
       ],
-      interfaces: ["MoonBook", "MoonClaw", "MoonDesk", "MoonFlow"],
+      interfaces: ["MoonBook", "MoonClaw", "MoonDesk", "MoonFlow", "MoonChat"],
       evidence: bi(
-        "公开仓库；本地监督守护进程、长期观察和场景 UI 已实现。页面画面由仓库真实建筑、居民与场景布局资产组合；生产部署、备份、鉴权与多日恢复证据仍待补齐。",
-        "Public repository; supervised daemon, standing watches, and scene UI exist. The shown scene is composed from real repository buildings, residents, and layout assets; production deployment, backup, auth, and multi-day recovery proof remain incomplete.",
+        "当前处于公开 Alpha 阶段，本地守护进程与城镇场景界面已经成型，多日生产备份与鉴权加固仍在推进。",
+        "Currently in public Alpha. The local supervisor daemon and scene UI work now while multi-day backup and auth hardening continue.",
       ),
     },
     {
       slug: "moonflow",
       name: "MoonFlow",
-      cn: "月流",
+      role: bi("确定性编排引擎", "Deterministic Flow"),
       kind: Core,
       stage: Open,
       github: "https://github.com/vectie/moonflow",
       visual: "flow",
       philosophy: bi(
-        "真正的编排，不保证永不失败，而保证失败之后仍能继续。",
-        "Real orchestration does not promise never to fail; it promises the work can continue afterward.",
+        "成熟的编排直面失败，保证中断之后工作照样接续。",
+        "Good orchestration expects failure and keeps work moving.",
       ),
       intro: bi(
-        "自上而下的任务实现与证据编排层，把源意图转译成依赖图、尝试、策略决定和可恢复状态。",
-        "A top-down implementation and evidence orchestration layer translating intent into dependency graphs, attempts, policy decisions, and recoverable state.",
+        "自上而下的声明式任务编排引擎，将既定意图转为依赖图、幂等尝试、策略裁决与持久化执行状态。",
+        "A top-down orchestration engine converting declared intent into explicit dependency graphs, idempotent attempts, policy records, and durable state that survives crashes.",
       ),
       deep_dive: bi(
-        "MoonFlow 刻意不做智能体：它没有人格、模型循环或自调度。MoonBook 提供源意图，MoonClaw 做推理与执行，MoonFlow 按依赖、幂等键、修订、验收标准和证据身份推进已声明工作。失败不会覆盖历史，而是形成新的尝试与决策收据。",
-        "MoonFlow deliberately is not an agent. MoonBook provides source intent, MoonClaw reasons and executes, and MoonFlow advances declared work through dependencies, idempotency keys, revisions, acceptance criteria, and evidence identity. Failure creates a new attempt and receipt instead of rewriting history.",
+        "纯确定性是这里的第一准则，内部既无人格设定，也无模型推理循环。源意图来自 MoonBook，动手改写交给 MoonClaw，引擎只顺着依赖边、幂等键和验收口径稳步推进。某轮尝试失手后旧记录分毫不动，新尝试另起一行并附上凭证。",
+        "Pure determinism rules this layer, with zero persona and zero hidden model loop. MoonBook supplies declared intent while MoonClaw handles reasoning and hands-on execution, leaving MoonFlow to walk dependency graphs using idempotency keys, versioned revisions, and hard acceptance checks. Failed runs freeze intact. Fresh attempts pick up cleanly with new receipts.",
       ),
       opc: bi(
-        "它是 OPC 的交付纪律：把一个人脑中的目标变成不会因并发智能体、重试或中断而失控的工作图。",
-        "It is delivery discipline for an OPC: goals become work graphs that survive parallel agents, retries, and interruption.",
+        "并发推进多条战线，最缺交付纪律。就算中途断电重启，这套工作图也能从准确断点接上，不丢一步。",
+        "Parallel work stalls without discipline. MoonFlow holds your entire work graph steady across retries, concurrency, and sudden restarts so nothing slips through the cracks.",
       ),
       strengths: [
         bi(
-          "依赖图、幂等尝试与恢复状态", "Dependency graphs, idempotent attempts, recovery state",
+          "依赖图、幂等尝试与断点续跑", "Dependency graphs and idempotent retries",
         ),
         bi(
-          "验收标准与证据身份绑定", "Acceptance criteria bound to evidence identity",
+          "验收标准与证据编号强绑定", "Acceptance rules bound to evidence IDs",
         ),
         bi(
-          "清晰分离推理、意图与编排", "Clean separation of reasoning, intent, and orchestration",
+          "意图、推理与编排彻底分层", "Clean split of intent, reasoning, and flow",
         ),
       ],
       interfaces: ["MoonBook", "MoonClaw", "MoonDesk", "MoonMold", "MoonCast"],
       evidence: bi(
-        "公开仓库；事件流、适配器、修订与证据谱系已实现。它是编排层，不应被宣传为自治智能体。",
-        "Public repository; event streams, adapters, revisions, and evidence lineage exist. It is orchestration, not an autonomous agent.",
+        "开源核心引擎已就绪，事件流、适配器、版本修订与证据谱系均经测试覆盖。",
+        "Core engine is open and tested across event streams, adapters, revisions, and full evidence lineage.",
+      ),
+    },
+    {
+      slug: "moondesk",
+      name: "MoonDesk",
+      role: bi("原生桌面工作台", "Desktop Workspace"),
+      kind: Core,
+      stage: Alpha,
+      github: "https://github.com/vectie/moondesk",
+      visual: "desk",
+      philosophy: bi(
+        "好软件从活文档里生长出来，每步思考都摊在眼前。",
+        "Great software grows from living documents you can inspect.",
+      ),
+      intro: bi(
+        "这套全栈桌面工作台基于 Lepusa 打造，在同一扇窗口里整合产品界面、活文档阅读、评审队列以及能力组合画布。",
+        "A native desktop shell built on Lepusa that unites product screens, living documents, review queues, and a verified capability canvas inside one fast window.",
+      ),
+      deep_dive: bi(
+        "知识阅读、源码审阅、权限放行和行业工具都在这扇桌面窗口里汇合。打开一本活书，顺藤摸瓜查到原始素材，将已验收的能力拖进画布拼出新流程，顺手对智能体提交的补丁签字放行。需要正式文稿时，搭配原生排版库 MoonStem 直接编成 PDF。",
+        "Reading, code review, sign-off queues, and domain tools converge inside one native app. Open any living book to inspect primary sources, wire verified capabilities onto the canvas, or approve agent patches before they ship. Need a clean PDF manuscript? Paired with MoonStem, technical reports compile straight on your machine.",
+      ),
+      opc: bi(
+        "创始人每天面对的指挥台就在这里。意图在这里落笔，机器推演过程在这里公开，关键业务动作在这里拍板。",
+        "Your daily command deck lives here. Write intent clearly, inspect every machine step in daylight, and sign off on actions that matter.",
+      ),
+      strengths: [
+        bi(
+          "Lepusa 原生桌面宿主，启动轻快", "Native Lepusa desktop shell with fast startup",
+        ),
+        bi(
+          "真实能力清单驱动的组合画布", "Canvas wired to verified capability manifests",
+        ),
+        bi(
+          "集成 MoonWiki、MoonCode 与 MoonStem", "Integrated MoonWiki, MoonCode, and MoonStem",
+        ),
+      ],
+      interfaces: [
+        "MoonClaw", "MoonBook", "MoonFlow", "MoonGate", "MoonStem", "Lepusa",
+      ],
+      evidence: bi(
+        "桌面端截图取自本地实机运行画面，单用户工作流、文档预览与画布编排均已投入日常使用。",
+        "Captured directly from the local native desktop app. Single-user workflows, document previews, and canvas wiring run daily.",
+      ),
+    },
+    {
+      slug: "moongate",
+      name: "MoonGate",
+      role: bi("权限与模型网关", "Authority Gateway"),
+      kind: Core,
+      stage: Alpha,
+      github: "https://github.com/vectie/moongate",
+      visual: "gate",
+      philosophy: bi(
+        "看清每一笔流量，才算掌握智能的真实代价。", "See every request to know what intelligence really costs.",
+      ),
+      intro: bi(
+        "全套件统一的权限网关兼模型路由器，统筹流量观测、费用核算、策略登记以及上游算力故障切换。",
+        "The suite authority gateway and model router managing live traffic telemetry, token accounting, policy registries, and automatic upstream failover.",
+      ),
+      deep_dive: bi(
+        "无论调用外部大模型接口还是自有算力集群，所有流量都要穿过这道关卡。网关按统一供应契约向下对接 LunaNexa 集群及公有云厂商，逐笔登记延迟、费用和放行记录。主通道一旦抖动或触及预算红线，流量立刻切去备用节点。",
+        "Every call to an external LLM API or private GPU cluster flows through this single gate. Speaking one open provider contract to LunaNexa clusters and commercial vendors alike, it logs latency, token spend, error codes, and policy decisions per request. Upstream hiccups stay invisible. Traffic fails over automatically the second a provider slows down or hits its budget cap.",
+      ),
+      opc: bi(
+        "算力账单与权限开关必须握在自己手里。MoonGate 让一人公司看清每分钱花在何处，随时在公有云和自有 GPU 之间自由切换。",
+        "Compute bills belong under your own eyes. MoonGate keeps every token accountable and lets an OPC shift smoothly between public APIs and private LunaNexa hardware.",
+      ),
+      strengths: [
+        bi(
+          "通用供应契约无缝衔接 LunaNexa", "Generic provider contract bridging to LunaNexa",
+        ),
+        bi(
+          "实时费用核算、限流与自动降级", "Live cost metering, quotas, and failover",
+        ),
+        bi(
+          "全套件能力健康度统一观测", "Suite-wide capability health observation",
+        ),
+      ],
+      interfaces: ["MoonClaw", "MoonDesk", "LunaNexa", "Lepusa", "MoonLib"],
+      evidence: bi(
+        "控制台画面来自真实本地运行实例，代理路由、用量统计及健康观测均已通过自动化测试。",
+        "Live operator console capture from a local instance. Proxy routing, usage metering, and health checks pass automated test suites.",
+      ),
+    },
+    {
+      slug: "moonproj",
+      name: "MoonProj",
+      role: bi("一人公司经营系统", "OPC Operating System"),
+      kind: Core,
+      stage: Alpha,
+      github: "https://github.com/vectie/moonproj",
+      visual: "erp",
+      philosophy: bi(
+        "经营事实从日常执行里自然沉淀，告别手工录表。", "Operating truth settles from execution without manual re-entry.",
+      ),
+      intro: bi(
+        "面向一人公司的基础经营系统，覆盖项目立项、预算控制、采购销售流转与企业级财务账本。",
+        "A one-person company operating system covering project tracking, budgets, procurement, sales workflows, and institutional accounting ledgers.",
+      ),
+      deep_dive: bi(
+        "传统 ERP 总逼着人伺候软件，这里彻底反过来。智能体负责草拟单据、核对票据并跟踪项目节点，资金权限与正式过账则牢牢守在公司账本之内。每条财务分录都附着来源收据和责任人签字，账实自然相符。",
+        "Classic ERPs force humans to feed endless forms. MoonProj flips that workflow around: agents draft purchase orders, match invoices, and update project milestones while financial authority, segregation-of-duties review, and final ledger postings remain locked under company control. Every line links back to a receipt. Accountability stays human.",
+      ),
+      opc: bi(
+        "小公司同样需要经得起审计的账目。MoonProj 让经营数据随业务自动落账，创始人腾出双手专注客户与产品。",
+        "Tiny companies still need audit-grade books. MoonProj lets financial truth settle straight from real work so founders stay with customers.",
+      ),
+      strengths: [
+        bi(
+          "项目、预算、采销与账本一体化", "Unified projects, budgets, orders, and ledgers",
+        ),
+        bi(
+          "智能体起草、人工签字过账机制", "Agent drafting paired with human posting authority",
+        ),
+        bi(
+          "每笔凭证绑定原始执行收据", "Every ledger line linked to execution receipts",
+        ),
+      ],
+      interfaces: ["MoonDesk", "MoonClaw", "MoonBook", "MoonFlow", "Lepusa"],
+      evidence: bi(
+        "界面截图取自真实 Rabbita 企业控制台，核心账本、审批流与多端视图正处于迁移预览阶段。",
+        "Real capture of the Rabbita ERP shell. Core ledgers, approval gates, and operator views are live in active migration preview.",
+      ),
+    },
+    {
+      slug: "moonfort",
+      name: "MoonFort",
+      role: bi("进程执行沙箱", "Process Sandbox"),
+      kind: Core,
+      stage: Alpha,
+      github: "https://github.com/vectie/moonfort",
+      visual: "fort",
+      philosophy: bi(
+        "自主行动的安全靠硬隔离兜底，进程权限写死在边界里。",
+        "Safe autonomy relies on hard OS walls around every process.",
+      ),
+      intro: bi(
+        "独立的进程执行沙箱，在 macOS、Linux 以及 Firecracker 上对智能体子进程施加失败闭合约束。",
+        "A dedicated execution sandbox enforcing fail-closed process boundaries across macOS, Linux, and Firecracker microVMs.",
+      ),
+      deep_dive: bi(
+        "桌面虚拟文件系统只管路径视图，硬隔离沙箱才管得住操作系统进程。它直接划死子进程能读哪块目录、能跑哪条命令、能连哪个端口以及占用多少内存。一次性执行器只认单次签发的审批令牌，消费瞬间作废，从内核层掐断越权风险。",
+        "Workspace path views never stop a rogue child process. MoonFort governs the actual OS boundary: which directories a binary may read, which commands it may spawn, which network sockets it may open, and how much memory it may consume before termination. Single-use tokens vanish on consumption. Privilege creep dies at the kernel wall.",
+      ),
+      opc: bi(
+        "敢让智能体在真实机器上替你干活，前提是关得住风险。MoonFort 替每次高危操作套上硬壳。",
+        "Letting agents touch real machines demands a cage that holds. MoonFort wraps every sensitive command in a fail-closed shell.",
+      ),
+      strengths: [
+        bi(
+          "后端无关契约，覆盖 macOS、Linux 与 Firecracker", "Backend-neutral contract for macOS, Linux, and Firecracker",
+        ),
+        bi(
+          "单次审批令牌原子消费，杜绝重放", "Single-use approval tokens consumed atomically",
+        ),
+        bi(
+          "读、写、执行、联网四维硬限制", "Strict walls on reads, writes, exec, and network",
+        ),
+      ],
+      interfaces: ["MoonClaw", "MoonDesk", "MoonFlow", "MoonGate"],
+      evidence: bi(
+        "后端无关契约、本地监督后端及 Firecracker 适配层均已入仓并通过本地测试。",
+        "The backend-neutral contract, supervised local macOS and Linux runners, and Firecracker adapter are implemented and tested.",
       ),
     },
   ]

@@ -1,341 +1,500 @@
 ///|
-fn platform_products() -> Array[Product] {
+fn case_products() -> Array[Product] {
   [
     {
-      slug: "moondesk",
-      name: "MoonDesk",
-      cn: "月台",
-      kind: Core,
+      slug: "moonrobo",
+      name: "MoonRobo",
+      role: bi("具身机器人控制", "Robotics Control"),
+      kind: Case,
       stage: Alpha,
-      github: "https://github.com/vectie/moondesk",
-      visual: "desk",
+      github: "https://github.com/vectie/moonrobo",
+      visual: "robo",
       philosophy: bi(
-        "最好的软件不是被写出来的，而是从一份可执行文档里长出来的。",
-        "The best software is not merely written; it grows from an executable document.",
+        "智能拥有实体之前，先给每次物理动作装上证据与安全边界。",
+        "Before intelligence gets a body, give every motion evidence and hard bounds.",
       ),
       intro: bi(
-        "智能体生成、定制与操作桌面，以 executable document 为中心统一 MoonWiki、MoonCode、评审和可移植 app-tool。",
-        "An agent creation and operations desktop centered on executable documents—uniting MoonWiki, MoonCode, review, and portable app-tools.",
+        "受安全边界约束的机器人接入、遥测标定与操作控制产品，底层由 LunaKine 承接实时策略推理。",
+        "Safety-governed robot integration, live telemetry, calibration, and operator control backed directly by the LunaKine actor runtime.",
       ),
       deep_dive: bi(
-        "MoonDesk 是人类操作壳，不复制调度或执行能力。用户浏览 MoonBook、整理 inbox、在 MoonWiki 修改“书说什么”，在 MoonCode 修改“书会做什么”，检查 MoonClaw 运行证据，再把上下文提交给 Moontown。每一本书都能携带技能、Schema、Miniapp 或工具，成为可移植 executable document。",
-        "MoonDesk is the human operator shell, not another scheduler or executor. Users browse MoonBooks, stage inbox material, edit what a book says in MoonWiki and what it can do in MoonCode, inspect MoonClaw evidence, and submit context to Moontown. Every book can carry skills, schemas, miniapps, or tools as a portable executable document.",
+        "硬件链路、传感器遥测、安全门禁与人工复核在此收束成一条受控闭环。物理动作必须先过数字范围校验与授权闸门，之后才经由 LunaKine 发给关节执行器。读数一旦越界，停机指令毫秒级生效，完整现场数据立即落盘。",
+        "Hardware links, live telemetry, calibration parameters, safety checks, and human review converge inside one governed loop. Every physical move clears digital bounds and explicit authorization before LunaKine dispatches a single joint command. Out-of-bounds readings trigger an instant halt. Full diagnostic traces stay on disk.",
       ),
       opc: bi(
-        "它给 OPC 创始人一个统一驾驶舱：定制岗位智能体、审查改动、批准工具、复用业务书，而不必在终端和后台间切换。",
-        "It gives the OPC founder one cockpit to customize role agents, review changes, approve tools, and reuse business books.",
+        "单人照样管得住实体硬件。原本提心吊胆的手工调试退场后，机器人操控变成带着硬边界和黑匣子日志的标准日常流程。",
+        "Solo operators deserve safe hardware control. MoonRobo replaces nervous manual debugging with a bounded, logged operating flow you can trust on real floor hardware.",
       ),
       strengths: [
         bi(
-          "MoonWiki / MoonCode 双模式文档", "MoonWiki / MoonCode dual-mode documents",
+          "遥测、标定与安全闸门全链路受控", "End-to-end telemetry, calibration, and safety gates",
         ),
         bi(
-          "运行证据、Diff、测试与打包评审", "Runtime evidence, diff, test, and package review",
+          "直接引入 LunaKine、MoonPhys 与 MoonNum", "Built directly on LunaKine, MoonPhys, and MoonNum",
         ),
         bi(
-          "可移植 app-tool 与通用 Book 模板", "Portable app-tools and reusable Book templates",
+          "异常即时停机并保留完整现场证据", "Immediate safe stop with full incident traces",
         ),
       ],
-      interfaces: ["MoonBook", "MoonClaw", "Moontown", "MoonFlow"],
+      interfaces: ["LunaKine", "MoonFlow", "MoonDesk", "MoonPhys", "MoonNum"],
       evidence: bi(
-        "公开仓库；页面展示连接本地工作区的真实 Rabbita 桌面，能浏览 10 个 MoonBook、目录和 AI 权限边界。本地单用户 Alpha 可用；生产发行仍需签名、更新托管、净机验证与长稳测试。",
-        "Public repository; the page shows the real Rabbita desktop connected to a local workspace, including ten MoonBooks, the directory browser, and AI authority boundaries. The local single-user alpha is usable; production distribution still needs signing, hosted updates, clean-machine validation, and endurance proof.",
+        "画面截自本地主机真实操作快照，实体硬件测试仍在明确限定的安全包线内推进。",
+        "Captured from a live local host session while physical robot validation stays inside strict safety envelopes.",
       ),
     },
     {
-      slug: "moongate",
-      name: "MoonGate",
-      cn: "月门",
-      kind: Core,
+      slug: "moonmoon",
+      name: "MoonMoon",
+      role: bi("月面任务仿真", "Lunar Simulation"),
+      kind: Case,
       stage: Alpha,
-      github: "https://github.com/vectie/moongate",
-      visual: "gate",
+      github: "https://github.com/vectie/moonmoon",
+      visual: "lunar",
       philosophy: bi(
-        "看见流量，才能看见智能的代价。", "Only by seeing the traffic can we see the cost of intelligence.",
+        "最极致的远程运营，是在月球表面开一座诚实运转的自治工厂。",
+        "The boldest test of remote ops is an honest autonomous factory on the Moon.",
       ),
       intro: bi(
-        "智能体 AI 接入与数据收集网关，统一供应商兼容、用量、价格、故障转移、熔断和套件状态。",
-        "The agent AI access and telemetry gateway unifying providers, usage, price, failover, circuit breaking, and suite status.",
+        "月面地形推演、路径规划以及机器人任务数字仿真产品，专门用来极限检验自主系统的诚实度与容错力。",
+        "Lunar terrain analysis, traverse planning, and digital robot-mission simulation built to stress-test autonomy under unforgiving physical constraints.",
       ),
       deep_dive: bi(
-        "MoonGate 是本地优先的代理与统计平面，兼容主流国内外模型协议和套件适配器。它记录请求、会话、用量与价格，执行供应商路由、健康检查、故障转移和熔断；同时明确不拥有 MoonBook 的事实、MoonClaw 的执行或 Moontown 的调度。",
-        "MoonGate is a local-first proxy and statistics plane compatible with major domestic and global model protocols. It records requests, sessions, usage, and price; performs routing, health checks, failover, and circuit breaking; and explicitly does not own MoonBook truth, MoonClaw execution, or Moontown scheduling.",
+        "高通信延迟、紧缺电力与极高失误代价，逼着月面系统依据实测坡度、电量余量与风险包线做出冷静决策。依托 MoonPhys 与 MoonNum 跑完完整数字仿真排演后，这套严苛环境里淬炼出的自治纪律直接反哺地球上的复杂业务。",
+        "High signal delay, tight power budgets, and steep craters leave zero room for guesswork. Driven by MoonPhys and MoonNum, MoonMoon rehearses every traverse against measured slope, energy, and hazard limits so decisions stay reversible. Autonomy that stays honest on the Moon makes terrestrial businesses look calm.",
       ),
       opc: bi(
-        "它让 OPC 按任务选择国内外模型、控制成本、保留审计，并在单一供应商失效时自动降级。",
-        "It lets an OPC select domestic or global models by task, control spend, retain audit, and fail over when one provider breaks.",
+        "极限仿真场提前暴露脆性假设，替远程资产运营打磨出经得起考验的决策定力。",
+        "Extreme simulation catches brittle logic early, forging decision discipline that carries straight back to earthbound operations.",
       ),
       strengths: [
         bi(
-          "多协议、多供应商兼容与路由", "Multi-protocol, multi-provider routing",
+          "坡度、能量与风险三重硬约束推演", "Slope, power, and hazard envelope simulation",
         ),
         bi(
-          "用量、价格、请求日志与会话统计", "Usage, price, request logs, and session statistics",
+          "基于 MoonPhys 与 MoonNum 的原生物理仿真", "Native physics built on MoonPhys and MoonNum",
         ),
         bi(
-          "熔断、流检查与故障转移", "Circuit breakers, stream checks, and failover",
+          "全流程排演证据沉淀与回放", "Full rehearsal evidence capture and replay",
         ),
       ],
-      interfaces: ["MoonClaw", "MoonBook", "Moontown", "MoonDesk"],
+      interfaces: ["MoonPhys", "MoonNum", "MoonRobo", "Lepusa", "MoonBook"],
       evidence: bi(
-        "公开仓库；页面展示真实运行控制台。后端与主要集成已具备，但首启截图也诚实暴露 control bootstrap 403；当前重点是真实工作流验证、首启体验与发布硬化。",
-        "Public repository with a real running-console capture. The backend and major integrations exist, while the first-run screenshot honestly exposes a control-bootstrap 403; current work focuses on real workflows, first-run experience, and release hardening.",
+        "页面画面来自真实月面任务排演截图，当前定位为数字物理仿真验证阶段。",
+        "Live screenshot from an active lunar mission rehearsal, currently qualified as digital physics simulation.",
       ),
     },
     {
-      slug: "moonproj",
-      name: "MoonProj",
-      cn: "月企",
-      kind: Core,
-      stage: Building,
-      github: "",
-      visual: "erp",
+      slug: "moonmold",
+      name: "MoonMold",
+      role: bi("三维工程模型", "Spatial CAD Models"),
+      kind: Case,
+      stage: Alpha,
+      github: "https://github.com/vectie/moonmold",
+      visual: "mold",
       philosophy: bi(
-        "公司的经营事实应从执行中自然沉淀，而不是靠人重复录入。",
-        "A company’s operating truth should settle out of execution, not repeated human data entry.",
+        "漂亮渲染图绝无资格冒充工程真理，每次转换都要写明保留与损耗。",
+        "Pretty renders never replace engineering truth. Every conversion declares what survived and what was lost.",
       ),
       intro: bi(
-        "智能体管理的企业 ERP / Company OS，以法人、权限、财务、税务、资金、投资与审计为本地权威。",
-        "An agent-managed ERP / Company OS where legal identity, authority, finance, tax, treasury, investment, and audit remain locally authoritative.",
+        "受治理的空间意图和三维数字模型工作包，明确追踪参数化源文件、仿真网格以及展示模型之间的谱系。",
+        "A governed spatial-intent and 3D digital model pack tracking explicit lineage across editable CAD sources, simulation meshes, and display renders.",
       ),
       deep_dive: bi(
-        "MoonProj 不是给 ERP 加聊天框，而是把公司建模为权利与责任系统。法人、组织、项目、交易对手、总账、预算、付款、税务、融资、投资和证据都有明确本地所有权；智能体输出始终是不可信输入，只有经过授权、预算、会计与职责分离规则才可能产生业务效果。",
-        "MoonProj does not add chat to ERP; it models the company as a system of rights and obligations. Legal entities, projects, counterparties, ledger, budget, payment, tax, financing, investment, and evidence have explicit local ownership. Agent output remains untrusted until authority, budget, accounting, and segregation-of-duties rules accept it.",
+        "导出最容易丢精度。三维文件在不同设计软件之间反复流转时，公差与装配关系常常悄然消失，MoonMold 将空间意图、参数化源文件跟衍生网格拴在同一条证据链上，逼着每次格式转换交代清楚保留与损耗。",
+        "3D assets quietly shed tolerances and assembly mates whenever files hop between design tools. MoonMold anchors spatial intent, editable CAD sources, and derived meshes along one unbroken lineage so nothing vanishes silently. Every format hop logs preserved geometry right beside known conversion loss.",
       ),
       opc: bi(
-        "它让 OPC 在极少人力下仍保持机构级控制：智能体可以准备采购、开票、预算或投资建议，但不能绕过审批、支付和入账边界。",
-        "It gives an OPC institution-grade control: agents may prepare procurement, invoices, budgets, or investment proposals, but cannot bypass approval, payment, or posting.",
+        "外观好看还不够，制造尺寸必须分毫不差。软硬件结合的小团队借此大幅减少昂贵的打样返工。",
+        "Pretty visuals mean little if parts fail to fit. Hardware teams keep renders and manufacturing geometry locked together and skip expensive rework.",
       ),
       strengths: [
         bi(
-          "法人、组织与授权的本地权威模型", "Local authority for legal entity and organization",
+          "源模型、仿真与展示三层谱系绑定", "Lineage across source, simulation, and display",
         ),
         bi(
-          "财务、资金、税务、投资与审计边界", "Finance, treasury, tax, investment, and audit boundaries",
+          "每次格式转换显式登记已知损耗", "Explicit loss tracking on every representation change",
         ),
         bi(
-          "影子迁移、证据对账与可回滚切换", "Shadow migration, reconciliation, and reversible cutover",
+          "支持受控模拟与条件式 Blender 路径", "Governed mock and conditional Blender adapters",
         ),
       ],
-      interfaces: ["MoonClaw", "MoonGate", "MoonDesk"],
+      interfaces: ["MoonFlow", "MoonLink", "MoonBook", "MoonDesk"],
       evidence: bi(
-        "本机已有可运行的 MoonBit + Rabbita ERP 壳，页面展示真实登录界面；公开 GitHub 入口当前仍不可验证。既有 ERP 仍是权威，生产切换需要业务 owner 与真实数据闸门。",
-        "A runnable local MoonBit + Rabbita ERP shell exists and the page shows its real sign-in surface; a public GitHub entry is still not verifiable. The existing ERP remains authoritative, and production cutover requires business-owner and real-data gates.",
+        "仓库处于早期公开阶段，具备确定性测试夹具与条件式外部三维软件桥接能力。",
+        "Early public repository equipped with deterministic test fixtures and conditional Blender integration.",
+      ),
+    },
+    {
+      slug: "mooncast",
+      name: "MoonCast",
+      role: bi("受控剧集制片", "Governed Studio"),
+      kind: Case,
+      stage: Alpha,
+      github: "https://github.com/vectie/mooncast",
+      visual: "cast",
+      philosophy: bi(
+        "创意尽可自由驰骋，工业制片要让每一帧画面都有清楚来处。",
+        "Creativity stays free while real production gives every single frame clear provenance.",
+      ),
+      intro: bi(
+        "面向三至八分钟 AIGC 剧集生产的受控制片工坊，贯穿版权、预算、分镜、质检以及交付八道门禁。",
+        "A governed studio pipeline for 3 to 8 minute AIGC episodes enforcing eight evidence gates across rights, budget, storyboards, quality control, and final delivery.",
+      ),
+      deep_dive: bi(
+        "视频生成告别碰运气的盲目抽卡，进入有章法的制片流水线。选题、剧本、分镜、素材授权、单集预算与成片质检依次过关，每个镜头都附着来源记录与审片意见，个别瑕疵片段定点重做，无需整集推倒重来。",
+        "Generative video stops being a slot machine and becomes a disciplined studio line. Scripts, storyboards, asset rights, episode budgets, and final QC clear sequential gates. Every shot carries full provenance and review notes. Weak frames get rebuilt cleanly without scrapping the episode.",
+      ),
+      opc: bi(
+        "一人公司照样稳定出品系列影像，让品牌叙事成为成本可控的常规产能。",
+        "Solo founders can ship recurring video series on a predictable budget with airtight rights tracking.",
+      ),
+      strengths: [
+        bi(
+          "版权、预算、镜头与质检八道证据门", "Eight evidence gates across rights, budget, and QC",
+        ),
+        bi(
+          "分镜级溯源与定点返工机制", "Shot-level provenance and targeted rework",
+        ),
+        bi(
+          "与 MoonFlow 确定性编排深度配合", "Driven by deterministic MoonFlow orchestration",
+        ),
+      ],
+      interfaces: ["MoonFlow", "MoonClaw", "MoonGate", "MoonBook"],
+      evidence: bi(
+        "制片工坊截图取自真实编译的静态前端状态，确定性剧集流水线已在仓内跑通。",
+        "Studio capture taken from the compiled frontend build. The deterministic episode pipeline runs end to end in tests.",
+      ),
+    },
+    {
+      slug: "moonfind",
+      name: "MoonFind",
+      role: bi("跨论文前沿研究", "Research Synthesis"),
+      kind: Case,
+      stage: Alpha,
+      github: "https://github.com/vectie/moonfind",
+      visual: "research",
+      philosophy: bi(
+        "好研究总能引出下一个更锋利的问题。", "Good research opens a sharper next question.",
+      ),
+      intro: bi(
+        "面向跨论文综合及能力提案的研究工作包，内置 arXiv 文献拉取、主张核对以及反例追踪机制。",
+        "An evidence-backed cross-paper research pack featuring arXiv intake, claim synthesis, and explicit counterexample tracking.",
+      ),
+      deep_dive: bi(
+        "前沿技术每周都在变，这里帮团队始终贴着一手文献往前走。拉取公开论文原文后，系统拆解核心主张、实验边界和反例，再将未解缺口整理成提案送回 MoonBook 与 MoonFlow，让研发精力瞄准真问题。",
+        "Technical frontiers move weekly. MoonFind keeps teams anchored to primary papers by pulling archives, extracting claims alongside experimental limits and counterexamples, and turning open gaps into reviewable capability proposals for MoonBook and MoonFlow.",
+      ),
+      opc: bi(
+        "省下每天零散刷论文的碎片时间，换来每周自动更新、附带一手引文的研发雷达。",
+        "Trade scattered paper skimming for a weekly cited research radar wired directly into product planning.",
+      ),
+      strengths: [
+        bi(
+          "公开论文拉取与跨文献主张比对", "Public archive intake and cross-paper synthesis",
+        ),
+        bi(
+          "显式记录反例与缺失证据清单", "Explicit counterexamples and missing-evidence logs",
+        ),
+        bi(
+          "研究结论直接转为评审能力提案", "Outputs structured, reviewable capability proposals",
+        ),
+      ],
+      interfaces: ["MoonBook", "MoonFlow", "MoonClaw", "MoonLib"],
+      evidence: bi(
+        "通用研究契约、arXiv 传输层与人工评审结构均已落入公开仓库。",
+        "General research contracts, arXiv transport modules, and human review schemas live in the public repository.",
+      ),
+    },
+    {
+      slug: "moonfish",
+      name: "MoonFish",
+      role: bi("影子投研工作包", "Shadow Research"),
+      kind: Case,
+      stage: Alpha,
+      github: "https://github.com/vectie/moonfish",
+      visual: "fish",
+      philosophy: bi(
+        "市场里最值钱的习惯是先在影子账本上凭证据自证。",
+        "Prove every market thesis on a shadow ledger before risking capital.",
+      ),
+      intro: bi(
+        "受治理的 A 股研究兼影子组合工作包，专注复盘清晰的投资主张、风控边界以及纸面跟踪。",
+        "A governed A-share research and shadow-portfolio pack focused on auditable investment theses, risk walls, and disciplined paper tracking.",
+      ),
+      deep_dive: bi(
+        "投研过程在此拆成彼此独立的证据环节：原始数据归档、核心假设、风控限额与影子持仓跟踪逐项留底。每条建议强制写明失效条件与回撤底线，当前严格运行在研究与影子模拟模式，将真实资金隔离在外。",
+        "Market research splits into clean evidence stages: archived data, explicit hypotheses, risk limits, and shadow-portfolio logs. Every thesis states its invalidation trigger up front. Live capital stays strictly separated while shadow runs prove discipline first.",
+      ),
+      opc: bi(
+        "独立研究者借此守住冷静复盘的纪律，将情绪波动与事后诸葛亮挡在账本之外。",
+        "Independent analysts keep a calm, replayable research ledger free from hindsight bias.",
+      ),
+      strengths: [
+        bi(
+          "影子组合优先，严守研究与实盘隔离", "Shadow-only mode separating research from live funds",
+        ),
+        bi(
+          "每条建议强制附带失效条件与风控边界", "Mandatory invalidation triggers and risk bounds",
+        ),
+        bi(
+          "无缝沉淀至 MoonBook 长期复盘库", "Feeds directly into MoonBook review archives",
+        ),
+      ],
+      interfaces: ["MoonBook", "MoonFlow", "MoonLib", "MoonDesk"],
+      evidence: bi(
+        "当前稳定运行于受治理研究与影子组合模式，商业实时行情待按需接入。",
+        "Running cleanly in governed research and shadow-portfolio mode pending licensed live market feeds.",
+      ),
+    },
+    {
+      slug: "moonlink",
+      name: "MoonLink",
+      role: bi("实体硬件工程记录", "Hardware Build Record"),
+      kind: Case,
+      stage: Alpha,
+      github: "https://github.com/vectie/moonlink",
+      visual: "link",
+      philosophy: bi(
+        "造一台真实硬件，靠的是零件、接口与装配彼此咬合的工程实录。",
+        "Real hardware depends on one interlocking record of parts, interfaces, and assembly.",
+      ),
+      intro: bi(
+        "面向实体产品的工程协同兼构建记录库，管住需求基线、候选器件、机电接口以及装配工序。",
+        "An engineering coordination and build record for physical products tracking requirements, part trade-offs, mechanical and electrical interfaces, and assembly steps.",
+      ),
+      deep_dive: bi(
+        "数字图纸与工厂装配之间常隔着一堵高墙。每个子系统的需求出处、器件比选依据和装调清单全部结构化归档，工程师与智能体围绕同一份施工实录协作，告别散乱表格。",
+        "Digital drawings and factory benches drift apart quickly. MoonLink closes that gap by recording subsystem requirements, part trade-offs, interface specs, and assembly checklists in one shared build truth that both engineers and agents inspect together.",
+      ),
+      opc: bi(
+        "微型硬件团队也能像成熟工程部一样管好物料选型、接口变更与装配经验。",
+        "Tiny hardware teams manage BOM trade-offs, interface revisions, and assembly lessons with big-company rigor.",
+      ),
+      strengths: [
+        bi(
+          "需求、选型、接口与装配全链追溯", "Traceability from requirements to assembly steps",
+        ),
+        bi(
+          "与 MoonMold 三维模型谱系天然互补", "Pairs directly with MoonMold 3D lineage",
+        ),
+        bi(
+          "维护态规划脚本通过零警告编译校验", "Maintained planning scripts pass strict compiler checks",
+        ),
+      ],
+      interfaces: ["MoonMold", "MoonRobo", "MoonBook", "MoonWatt"],
+      evidence: bi(
+        "仓内维护的工程规划脚本已通过零警告编译器门禁检查。",
+        "Maintained planning scripts pass warning-denied compiler verification in CI.",
+      ),
+    },
+    {
+      slug: "moonpoly",
+      name: "MoonPoly",
+      role: bi("公共政策推演", "Policy Appraisal"),
+      kind: Case,
+      stage: Alpha,
+      github: "https://github.com/vectie/moonpoly",
+      visual: "poly",
+      philosophy: bi(
+        "看懂政策如何形成、评估与落地，技术系统才能真正融入社会。",
+        "Seeing how policy forms and lands keeps technical systems grounded in society.",
+      ),
+      intro: bi(
+        "纯 MoonBit 编写的政策形成、评估、交付以及学习工作空间，贯通公共治理推演与活文档资产。",
+        "A pure MoonBit workspace for policy formation, option appraisal, delivery tracking, and institutional learning.",
+      ),
+      deep_dive: bi(
+        "公共议题往往牵涉多方权衡。MoonPoly 用清晰数据结构刻画议题边界、利益相关方影响、方案评估与执行回访，并借助 MoonLeaf 兼容标准办公文档，让政策研究与落地团队在同一套底稿上推演。",
+        "Public decisions juggle competing constraints. MoonPoly models issue framing, stakeholder impact, option appraisal, and delivery feedback in clean MoonBit types. Paired with MoonLeaf for office formats, analysts and operators collaborate on one shared record.",
+      ),
+      opc: bi(
+        "将政策研判与合规前瞻提前融入产品构思阶段，大幅减少后期方向偏差。",
+        "Brings policy insight and regulatory foresight straight into early product design.",
+      ),
+      strengths: [
+        bi(
+          "纯 MoonBit 政策评估与交付学习模型", "Pure MoonBit policy appraisal and delivery model",
+        ),
+        bi(
+          "原生集成 MoonLeaf 文档读写能力", "Native MoonLeaf document integration",
+        ),
+        bi(
+          "面向公共治理与合规推演的结构化底稿", "Structured records for governance and compliance",
+        ),
+      ],
+      interfaces: ["MoonLeaf", "MoonBook", "MoonFind", "MoonDesk"],
+      evidence: bi(
+        "纯 MoonBit 模块已在 MoonBit 1.0 RC1 工具链下完成检查与测试。",
+        "Pure MoonBit module checked and tested on the MoonBit 1.0 RC1 toolchain.",
+      ),
+    },
+    {
+      slug: "moonwatt",
+      name: "MoonWatt",
+      role: bi("交互电路启蒙", "Electronics Workbench"),
+      kind: Case,
+      stage: Alpha,
+      github: "https://github.com/vectie/moonwatt",
+      visual: "watt",
+      philosophy: bi(
+        "亲手接通第一条电路，才算真正推开硬件世界的大门。",
+        "Wiring your first circuit opens the real door to hardware.",
+      ),
+      intro: bi(
+        "独立的 MoonBit 电子电路探索与机器人原理学习工作空间，通过实时交互模型直观理解电路与机电控制。",
+        "An independent MoonBit workbench for exploring electronics, wiring interactive circuits, assembling study robots, and building hardware intuition.",
+      ),
+      deep_dive: bi(
+        "抽象公式常让初学者望而却步。纯 MoonBit 跑起的交互电路和机电教学样机，让学习者在浏览器里亲手接元件、看信号跳变，轻松长出通往 MoonRobo 与 LunaChip 的物理直觉。",
+        "Dry schematics scare newcomers off. MoonWatt runs interactive circuit and mechatronics study models in pure MoonBit straight inside the browser so learners wire components, watch live signals jump, and build physical intuition leading into MoonRobo and LunaChip.",
+      ),
+      opc: bi(
+        "将晦涩的电路与机器人入门变成随时打开就能动手的交互实验台。",
+        "Turns intimidating electronics basics into a hands-on workbench anyone can open immediately.",
+      ),
+      strengths: [
+        bi(
+          "纯 JS 目标 44 项核心仿真测试全部通过", "44 pure-JS simulation tests passing today",
+        ),
+        bi(
+          "零外部硬件门槛的交互电路与样机学习", "Zero-hardware interactive circuit and bot models",
+        ),
+        bi(
+          "衔接 MoonRobo 与 LunaChip 的启蒙入口", "Intuitive on-ramp to MoonRobo and LunaChip",
+        ),
+      ],
+      interfaces: ["LunaChip", "MoonRobo", "MoonLink", "Rabbita"],
+      evidence: bi(
+        "纯 JS 仿真端 44 项核心测试均已全绿通过。", "All 44 pure-JS simulation unit tests pass cleanly.",
       ),
     },
   ]
 }
 
 ///|
-fn case_products() -> Array[Product] {
+fn foundations() -> Array[FoundationItem] {
   [
     {
-      slug: "moonrobo",
-      name: "MoonRobo",
-      cn: "月机",
-      kind: Case,
-      stage: Alpha,
-      github: "https://github.com/vectie/moonrobo",
-      visual: "robo",
-      philosophy: bi(
-        "让智能拥有身体之前，先让每一个动作拥有证据与边界。",
-        "Before intelligence gets a body, give every action evidence and boundaries.",
+      name: "MoonLib",
+      category: bi("基础库", "Core Library"),
+      role: bi(
+        "全套件共享的确定性路径、能力契约以及通用基础工具。",
+        "Shared deterministic paths, capability contracts, and utilities used across the suite.",
       ),
-      intro: bi(
-        "线上智能体与线下机器人融合平台，把感知、遥测、校准、安全闸门与有界动作接入同一证据循环。",
-        "A platform joining online agents and physical robots through sensing, telemetry, calibration, safety gates, and bounded action.",
-      ),
-      deep_dive: bi(
-        "MoonRobo 把机器人状态视为需要持续验证的世界模型。智能体可以提出动作、分析遥测和生成适配器，但真实执行必须经过设备能力、姿态、环境、能量和人工权限的闸门。线上推理与线下动作之间保留模拟、回放、急停和证据收据。",
-        "MoonRobo treats robot state as a continuously verified world model. Agents may propose motion, analyze telemetry, and generate adapters, but execution passes device, pose, environment, energy, and human-authority gates. Simulation, replay, emergency stop, and evidence receipts separate online reasoning from physical action.",
-      ),
-      opc: bi(
-        "它让一人团队能用同一套 Agent OS 运维少量实体设备，同时不把安全责任交给概率模型。",
-        "It lets one person operate a small physical fleet through the same Agent OS without assigning safety responsibility to a probabilistic model.",
-      ),
-      strengths: [
-        bi(
-          "遥测与动作证据同轨", "Telemetry and action on one evidence rail",
-        ),
-        bi(
-          "设备能力、校准与安全闸门", "Capability, calibration, and safety gates",
-        ),
-        bi(
-          "模拟、回放、急停与人工接管", "Simulation, replay, emergency stop, takeover",
-        ),
-      ],
-      interfaces: ["MoonClaw", "MoonBook", "Moontown", "MoonGate"],
-      evidence: bi(
-        "公开仓库；页面展示本地原生服务加载真实 RoboBook 与 URDF 的只读驾驶舱，50/50 STL 网格、遥测映射和 dry-run 安全门可见。仿真与设备适配仍在演进，真实场地长期安全证据尚未补齐。",
-        "Public repository; the page shows a read-only cockpit served by the local native host with a real RoboBook and URDF—50/50 STL meshes, telemetry mapping, and the dry-run safety gate are visible. Simulation and adapters remain in progress; long-running field-safety proof is incomplete.",
-      ),
+      github: "https://github.com/vectie/moonlib",
     },
     {
-      slug: "moonmoon",
-      name: "MoonMoon",
-      cn: "月月",
-      kind: Case,
-      stage: Alpha,
-      github: "https://github.com/vectie/moonmoon",
-      visual: "lunar",
-      philosophy: bi(
-        "最远的外包，是把工厂开到月球上去。", "The furthest outsourcing is opening the factory on the Moon.",
+      name: "Lepusa",
+      category: bi("桌面框架", "Desktop Host"),
+      role: bi(
+        "MoonBit 自主掌控的原生桌面应用宿主，驱动 MoonDesk、MoonGate 与 MoonProj。",
+        "MoonBit-owned native desktop application framework powering MoonDesk, MoonGate, and MoonProj.",
       ),
-      intro: bi(
-        "智能体机器人月球部署平台，用地形、光照、能量、风险和路线证据约束月面决策。",
-        "An agent-robot lunar deployment platform constraining surface decisions with terrain, light, energy, risk, and route evidence.",
-      ),
-      deep_dive: bi(
-        "MoonMoon 把月面任务拆成数据权威、路线候选、运动适配和操作员决策。地形与光照是证据源，路线是可比较候选，机器人运动只是非权威预览；只有能量余量、坡度、粗糙度、通信窗口与任务权限同时满足，动作才可能被释放。",
-        "MoonMoon separates lunar missions into data authority, route candidates, motion adapters, and operator decisions. Terrain and light are evidence, routes are comparable candidates, and robot motion is a non-authoritative preview. Action is released only when energy, slope, roughness, communications, and mission authority align.",
-      ),
-      opc: bi(
-        "它展示 OPC OS 如何在高风险、低人力、长延迟环境中把判断压缩为清晰闸门。",
-        "It shows how an OPC OS compresses judgment into explicit gates in high-risk, low-staff, high-latency environments.",
-      ),
-      strengths: [
-        bi(
-          "地形、光照与路线证据面", "Terrain, lighting, and route evidence",
-        ),
-        bi(
-          "权威数据与运动预览分离", "Authority separated from motion preview",
-        ),
-        bi(
-          "能量、风险和任务权限联合闸门", "Joint energy, risk, and mission gates",
-        ),
-      ],
-      interfaces: ["MoonRobo", "MoonClaw", "MoonBook", "MoonFlow"],
-      evidence: bi(
-        "公开仓库；页面展示由 MoonBit 命令真实生成的 Shackleton Rim 任务检查界面，可信方格与路线证据面已实现。真实月面部署仍属于长期研发。",
-        "Public repository; the page shows the Shackleton Rim mission-inspection surface generated by a real MoonBit command. Trusted-square and route-evidence surfaces exist; actual lunar deployment remains long-term R&D.",
-      ),
+      github: "https://github.com/vectie/lepusa",
     },
     {
-      slug: "moonmold",
-      name: "MoonMold",
-      cn: "月模",
-      kind: Case,
-      stage: Building,
-      github: "https://github.com/vectie/moonmold",
-      visual: "mold",
-      philosophy: bi(
-        "展示用的漂亮模型，永远不能冒充工程真理。", "A beautiful presentation model must never impersonate engineering truth.",
+      name: "Rabbita (rba)",
+      category: bi("界面框架", "Web UI"),
+      role: bi(
+        "受 Elm 架构启发的声明式函数式 Web UI 框架，本网站与多数控制台均由其构建。",
+        "Declarative functional MoonBit web UI framework powering this site and operator consoles.",
       ),
-      intro: bi(
-        "智能体驱动的 3D 设计平台，保持可编辑源、模拟、制造与展示表示之间的谱系。",
-        "An agentic 3D design platform preserving lineage among editable source, simulation, manufacturing, and presentation.",
-      ),
-      deep_dive: bi(
-        "MoonMold 让智能体生成和修改参数化 3D 资产，同时把需求、约束、版本、仿真与导出结果放在同一工作图里。每次格式转换都记录可编辑性、精度和语义损失，避免漂亮渲染被误认为可制造事实。",
-        "MoonMold lets agents generate and revise parametric 3D assets while keeping requirements, constraints, versions, simulation, and exports in one work graph. Each format conversion records editability, precision, and semantic loss so a beautiful render is never mistaken for manufacturable truth.",
-      ),
-      opc: bi(
-        "它让独立设计者把建模、验证、版本与客户展示交给智能体流水线，同时保留最终工程判断。",
-        "It lets an independent designer delegate modeling, validation, versioning, and client presentation while retaining final engineering judgment.",
-      ),
-      strengths: [
-        bi(
-          "参数化可编辑源与版本谱系", "Parametric editable source and version lineage",
-        ),
-        bi(
-          "仿真、制造与展示边界", "Simulation, manufacturing, and presentation boundaries",
-        ),
-        bi(
-          "表示转换的已知损失记录", "Known-loss receipts for representation changes",
-        ),
-      ],
-      interfaces: ["MoonFlow", "MoonBook", "MoonClaw", "MoonDesk"],
-      evidence: bi(
-        "公开仓库；产品仍处建设阶段，制造级验证与商业案例需要继续积累。",
-        "Public repository; the product is still being built and needs manufacturing-grade validation and commercial cases.",
-      ),
+      github: "https://github.com/vectie/rba",
     },
     {
-      slug: "mooncast",
-      name: "MoonCast",
-      cn: "月播",
-      kind: Case,
-      stage: Alpha,
-      github: "https://github.com/vectie/mooncast",
-      visual: "cast",
-      philosophy: bi(
-        "创作可以自由，生产必须让每一帧都有来处。", "Creation may be free; production must give every frame a provenance.",
+      name: "Bunnia",
+      category: bi("小程序框架", "Mini-App UI"),
+      role: bi(
+        "延续 Rabbita 编写体验的多端小程序界面框架与平台适配层。",
+        "Mini-app UI framework with Rabbita-style authoring and modular platform adapters.",
       ),
-      intro: bi(
-        "智能体加持的 AIGC 平台，把策划、素材、生成、编辑、质检与客户评审连成证据轨。",
-        "An agentic AIGC platform connecting planning, assets, generation, editing, quality control, and client review on one evidence rail.",
-      ),
-      deep_dive: bi(
-        "MoonCast 将长内容生产建模为确定性工作图。脚本、分镜、素材权利、供应商调用、镜头状态、音视频编码、成本与客户反馈都有明确身份；失败镜头可以局部重试，已验收资产不会被全局重生成覆盖。",
-        "MoonCast models long-form production as a deterministic work graph. Scripts, storyboards, asset rights, provider calls, shot state, encoding, cost, and client feedback have explicit identities. Failed shots retry locally without overwriting accepted assets.",
-      ),
-      opc: bi(
-        "它让小型创作公司用一个人协调原本需要制片、编辑、质检与客户经理共同维护的流程。",
-        "It lets one person coordinate the production, editing, QA, and client-review work of a small studio.",
-      ),
-      strengths: [
-        bi(
-          "镜头级身份、局部重试与成本证据", "Shot identity, local retries, and cost evidence",
-        ),
-        bi(
-          "版权、生成、编码与质检边界", "Rights, generation, encoding, and QA boundaries",
-        ),
-        bi(
-          "Studio / Editor / Client Review 产品面", "Studio, Editor, and Client Review surfaces",
-        ),
-      ],
-      interfaces: ["MoonFlow", "MoonBook", "MoonClaw", "MoonDesk"],
-      evidence: bi(
-        "公开仓库；页面展示真实编译的 Studio 静态界面与命名人工权限、G0 场景和预算边界。截图未连接本地 API，因此不代表完整运行；确定性样片与系统化长内容路径已有证据，商业交付与发布仍需显式接入。",
-        "Public repository; the page shows the real compiled Studio in a static state, including named human authority, a G0 scenario, and budget boundaries. The capture is not connected to the local API and does not imply a complete runtime; deterministic fixtures and a systematic long-form path are evidenced, while commercial delivery and publishing still need explicit integration.",
-      ),
+      github: "https://github.com/vectie/bunnia",
     },
     {
-      slug: "moonfind",
-      name: "MoonFind",
-      cn: "月寻",
-      kind: Case,
-      stage: Vision,
-      github: "",
-      visual: "research",
-      philosophy: bi(
-        "研究的尽头不是答案，而是下一个更好的问题。", "Research does not end with an answer, but with a better next question.",
+      name: "MoonLeaf",
+      category: bi("文档内核", "OOXML"),
+      role: bi(
+        "稳健保守的 OOXML 办公文档预览与轻量编辑库，服务 MoonBook、MoonDesk 与 LunaNexa。",
+        "Conservative OOXML document preview and lightweight editing library.",
       ),
-      intro: bi(
-        "面向智能体的 AutoResearch 概念，把问题分解、来源筛选、实验、反证与综合组织成持续研究循环。",
-        "An agentic AutoResearch concept organizing decomposition, source screening, experiments, falsification, and synthesis into a continuous loop.",
+      github: "https://github.com/vectie/moonleaf",
+    },
+    {
+      name: "MoonEdit",
+      category: bi("编辑内核", "Editor Core"),
+      role: bi(
+        "宿主无关的文本与代码编辑核心库。", "Host-independent text and code editing core.",
       ),
-      deep_dive: bi(
-        "MoonFind 当前是研发方向，而非上线产品。它计划把 MoonClaw 的研究执行、MoonBook 的证据与主张空间、MoonFlow 的依赖图、Moontown 的长期观察和 MoonGate 的模型路由组合为面向问题的研究表面。每个结论都携带来源、置信度、反例、缺失证据与下一实验。",
-        "MoonFind is a development direction, not a launched product. It is intended to combine MoonClaw research execution, MoonBook evidence and claims, MoonFlow dependency graphs, Moontown watches, and MoonGate routing into a question-oriented surface. Every conclusion should carry sources, confidence, counterexamples, missing evidence, and a next experiment.",
+      github: "https://github.com/vectie/moonedit",
+    },
+    {
+      name: "MoonStem",
+      category: bi("排版引擎", "LaTeX PDF"),
+      role: bi(
+        "专为 MoonDesk 打造的原生 LaTeX 转 PDF 构建库，输出二进制与精准诊断。",
+        "Native MoonBit LaTeX-to-PDF builder for MoonDesk returning PDF bytes or bounded diagnostics.",
       ),
-      opc: bi(
-        "它将成为 OPC 的常驻研究部门：持续观察客户、技术与市场，只有证据改变基线时才打扰创始人。",
-        "It is intended as the OPC’s resident research department, interrupting the founder only when evidence changes the baseline.",
+      github: "https://github.com/vectie/moonstem",
+    },
+    {
+      name: "MoonChat",
+      category: bi("会话契约", "Contracts"),
+      role: bi(
+        "跨产品复用的对话与评审数据结构契约库。", "Portable conversation and review-contract library shared by Moontown and packs.",
       ),
-      strengths: [
-        bi(
-          "问题图与证据图联合演化（规划）", "Co-evolving question and evidence graphs (planned)",
-        ),
-        bi(
-          "反证、置信度与缺口显式化（规划）", "Explicit falsification, confidence, and gaps (planned)",
-        ),
-        bi(
-          "长期观察只报告基线变化（规划）", "Standing watches report baseline changes only (planned)",
-        ),
-      ],
-      interfaces: ["MoonClaw", "MoonBook", "MoonFlow", "Moontown", "MoonGate"],
-      evidence: bi(
-        "开发中、未上线；未发现公开仓库。页面内容是基于套件边界的产品设计提案。",
-        "In development and not launched; no public repository is currently discoverable. This page is a product-design proposal based on suite boundaries.",
+      github: "https://github.com/vectie/moonchat",
+    },
+    {
+      name: "MoonVis",
+      category: bi("设计系统", "Design System"),
+      role: bi(
+        "统一的视觉语言、图标规范、主题层级与展示指导。",
+        "Shared visual identity, icon language, themes, and showcase guidance.",
       ),
+      github: "https://github.com/vectie/moonvis",
+    },
+    {
+      name: "MoonPhys",
+      category: bi("物理引擎", "Physics"),
+      role: bi(
+        "刚体积分、碰撞接触、多关节运动学以及地形场仿真模块。",
+        "Rigid-body dynamics, collision contact, articulated kinematics, and heightfield worlds.",
+      ),
+      github: "https://github.com/vectie/moonphys",
+    },
+    {
+      name: "MoonNum",
+      category: bi("数值计算", "Numerics"),
+      role: bi(
+        "服务 MoonPhys、MoonRobo 与 MoonMoon 的共享数值计算基础库。",
+        "Shared numerical computing library backing MoonPhys, MoonRobo, and MoonMoon.",
+      ),
+      github: "https://github.com/vectie/moonnum",
+    },
+    {
+      name: "MoonProp",
+      category: bi("地理活书", "Geo Book"),
+      role: bi(
+        "基于 MoonBook 与 Rabbita 的地理空间可执行书籍与地图应用。",
+        "MoonBook-owned geospatial executable book and Rabbita map application.",
+      ),
+      github: "https://github.com/vectie/moonprop",
+    },
+    {
+      name: "MoonRev",
+      category: bi("接口分析", "API Audit"),
+      role: bi(
+        "将网站观测记录转为 API 清单与差异报告的原生分析核心。",
+        "Turns website observations into reproducible API inventories and gap reports.",
+      ),
+      github: "https://github.com/vectie/moonrev",
     },
   ]
 }
 
 ///|
 fn products() -> Array[Product] {
-  core_products() + platform_products() + case_products()
+  core_products() + luna_products() + case_products()
 }
 
 ///|
@@ -352,70 +511,74 @@ fn product_by_slug(slug : String) -> Product? {
 fn loop_steps() -> Array[LoopStep] {
   [
     {
-      title: bi("感知", "Sense"),
+      title: bi("感知现状", "Sense baseline"),
       copy: bi(
-        "读取软件、组织状态、记忆与真实反馈。", "Read software, organizational state, memory, and real feedback.",
+        "智能体读取当前已部署版本 research_brief@v12、历史运行日志与验收契约，立刻发现旧版只输出线性摘要，漏掉了客户之间的冲突观点。",
+        "The agent inspects the live baseline research_brief@v12, past run logs, and acceptance rules. It spots the flaw right away: linear summaries bury conflicting customer opinions.",
       ),
       state: bi(
-        "扫描现有研究工作流，发现它能总结来源，却不能记录相互矛盾的证据。",
-        "Scan the current research workflow. It can summarize sources, but cannot preserve contradictory evidence.",
+        "状态：基线评分 71 / 100，低于 85 分门槛，触发能力升级决策。",
+        "State: baseline scores 71 / 100, below the 85 threshold, triggering a capability upgrade.",
       ),
       evidence: bi(
-        "能力缺口：矛盾证据账本", "Capability gap: contradiction ledger",
+        "缺口定位：缺少矛盾账本与逐条引文校验", "Gap found: missing contradiction ledger and claim check",
       ),
       capability: "research_brief@v12",
     },
     {
-      title: bi("决策", "Decide"),
+      title: bi("抉择路径", "Decide path"),
       copy: bi(
-        "判断使用现有能力，还是触发代码扩展能力。", "Choose existing capability or trigger code to extend it.",
+        "常规任务直接复用旧工具。这次需求明显越过了 v12 的能力边界，MoonFlow 立刻登记升级任务并锁定回滚锚点，准备进入沙箱改写软件源码本身。",
+        "Routine work reuses existing tools. Because this request exceeds v12's boundary, MoonFlow registers an upgrade task to rewrite the tool itself.",
       ),
       state: bi(
-        "复用四项已有能力；只为缺失的证据校验器触发 MoonCode，而不是重做整条流程。",
-        "Reuse four existing capabilities; trigger MoonCode only for the missing evidence checker instead of rebuilding the workflow.",
+        "状态：MoonFlow 锁住依赖图与回滚点，准备在沙箱内修改。",
+        "State: MoonFlow locks dependencies and a rollback checkpoint before any edit starts.",
       ),
       evidence: bi(
-        "决策：复用 4 项 · 新增 1 项", "Decision: reuse 4 · create 1",
+        "策略裁决：进入隔离工作区构建 v13 候选版本", "Decision: branch into isolated workspace for v13",
       ),
-      capability: "v12 + planned patch",
+      capability: "research_brief@v12",
     },
     {
-      title: bi("执行", "Act"),
+      title: bi("沙箱改写", "Rewrite in sandbox"),
       copy: bi(
-        "通过有界工具、工作流与权限完成任务。", "Act through bounded tools, workflows, and authority.",
+        "MoonClaw 在 MoonFort 进程沙箱里新建候选分支，补齐矛盾对照表、引文核验逻辑与回归测试，全程不触碰线上基线。",
+        "MoonClaw builds a candidate branch inside a MoonFort sandbox. It adds a contradiction table, citation checks, and regression tests while leaving the live baseline untouched.",
       ),
       state: bi(
-        "生成候选能力 evidence-gap-checker@v0.1，在隔离权限和固定预算内处理 28 个来源。",
-        "Create candidate capability evidence-gap-checker@v0.1 and process 28 sources within bounded permissions and budget.",
+        "状态：候选代码与新增测试已生成，等待独立验证。",
+        "State: candidate code and fresh tests are ready for independent verification.",
       ),
       evidence: bi(
-        "候选变更：可测试 · 可撤销", "Candidate change: testable · reversible",
+        "隔离候选：research_brief@v13-rc1（+3 项新测试）", "Isolated candidate: research_brief@v13-rc1 (+3 tests)",
       ),
       capability: "research_brief@v13-rc1",
     },
     {
-      title: bi("验证", "Verify"),
+      title: bi("证据验收", "Verify with evidence"),
       copy: bi(
-        "把结果与验收、证据、安全和成本基线比较。", "Compare outcomes with acceptance, evidence, safety, and cost baselines.",
+        "MoonGate 记录本轮推理开销与延迟，测试套件重放真实访谈样本。候选版本拿到 91 分，所有引文与冲突条目全部对账通过。",
+        "MoonGate meters inference cost and latency while the test suite replays real interview fixtures. The candidate hits 91 / 100 with every citation and conflict reconciled.",
       ),
       state: bi(
-        "按预先声明的契约评分：引用覆盖、矛盾处理、交付时间与权限边界必须同时通过。",
-        "Score against a predeclared contract: citation coverage, contradiction handling, delivery time, and authority boundaries must all pass.",
+        "状态：91 分越过 85 分门槛，测试与权限核验全部亮绿灯。",
+        "State: 91 clears the 85 bar with all tests and authority checks green.",
       ),
       evidence: bi(
-        "示例结果：91 / 100 · 门槛 85", "Illustrative result: 91 / 100 · threshold 85",
+        "验收通过：91 ≥ 85 · 零越权 · 成本在预算内", "Verified: 91 >= 85 · zero violations · within budget",
       ),
-      capability: "v13-rc1 under evaluation",
+      capability: "research_brief@v13-rc1",
     },
     {
-      title: bi("强化 / 回滚", "Reward / revert"),
+      title: bi("固化晋级", "Promote baseline"),
       copy: bi(
-        "超预期则固化能力；低于预期则回滚并保留学习差距。",
-        "Consolidate overperformance; revert underperformance and retain the learning gap.",
+        "经过验证的改动连同测试和收据一起写入 MoonBook，正式晋级为 research_brief@v13。下周再跑同类任务时，系统直接从更高的起点出发。",
+        "Verified code, tests, and receipts settle into MoonBook as the new baseline research_brief@v13. Next week, the same recurring goal starts from a genuinely stronger system.",
       ),
       state: bi(
-        "通过则把候选能力、测试与证据写入系统；未通过则恢复 v12，但仍保存失败原因供下一轮使用。",
-        "On pass, write the candidate, tests, and evidence into the system. On failure, restore v12 but retain the failure gap for the next attempt.",
+        "状态：软件与组织记忆同步升级，旧版保留为随时可切的回滚点。",
+        "State: software and organizational memory upgrade together while v12 remains a clean fallback.",
       ),
       evidence: bi(
         "下一轮基线：research_brief@v13", "Next-cycle baseline: research_brief@v13",

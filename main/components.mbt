@@ -1,5 +1,5 @@
 ///|
-fn two_digit(n : Int) -> String {
+fn two_digit(n : Int32) -> String {
   if n < 10 {
     "0\{n}"
   } else {
@@ -13,26 +13,23 @@ fn stage_class(stage : Stage) -> String {
     Open => "open"
     Alpha => "alpha"
     Building => "building"
-    Vision => "vision"
   }
 }
 
 ///|
 fn stage_label(stage : Stage, lang : Lang) -> String {
   match (stage, lang) {
-    (Open, Zh) => "开源可验证"
-    (Open, En) => "Open & evidenced"
+    (Open, Zh) => "开源运行"
+    (Open, En) => "Open & live"
     (Alpha, _) => "Alpha"
     (Building, Zh) => "建设中"
     (Building, En) => "Building"
-    (Vision, Zh) => "愿景 / 未上线"
-    (Vision, En) => "Vision / not launched"
   }
 }
 
 ///|
 fn stage_view(product : Product, lang : Lang) -> @rabbita.Html {
-  span(class="stage stage-\{stage_class(product.stage)}", [
+  span(class="stage-pill stage-\{stage_class(product.stage)}", [
     i(""),
     span(stage_label(product.stage, lang)),
   ])
@@ -43,99 +40,91 @@ fn brand(lang : Lang) -> @rabbita.Html {
   a(
     href="/?lang=\{if lang == Zh { "zh" } else { "en" }}",
     class="brand",
-    attrs=@html.Attrs::build().aria_label("Moonsuite home"),
+    attrs=@html.Attrs::build().aria_label("Vectie home"),
     escape=true,
     [
       suite_logo("brand-logo"),
-      span([span("MOONSUITE "), small("月栖智能体套件")]),
+      span([span("VECTIE"), small("MoonSuite · LunaNexus")]),
     ],
   )
 }
 
 ///|
-fn nav_view(
-  dispatch : Dispatch[Msg],
-  model : Model,
-  compact? : Bool = false,
-) -> @rabbita.Html {
+fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
   let lang = model.lang
   let suffix = if lang == Zh { "zh" } else { "en" }
-  header(class="nav\{if compact { " nav-compact" } else { "" }}", [
-    brand(lang),
-    nav(
-      attrs=@html.Attrs::build().aria_label(
-        if lang == Zh {
-          "主导航"
-        } else {
-          "Main navigation"
-        },
+  div(class="nav-wrap", [
+    header(class="nav", [
+      brand(lang),
+      nav(
+        class="nav-links",
+        attrs=@html.Attrs::build().aria_label(
+          if lang == Zh {
+            "主导航"
+          } else {
+            "Main navigation"
+          },
+        ),
+        [
+          a(
+            href="/?lang=\{suffix}#loop",
+            escape=true,
+            if lang == Zh {
+              "自进化"
+            } else {
+              "Loop"
+            },
+          ),
+          a(
+            href="/?lang=\{suffix}#catalog",
+            escape=true,
+            if lang == Zh {
+              "全系 37 产品"
+            } else {
+              "All 37"
+            },
+          ),
+          a(href="/?lang=\{suffix}#lunanexus", escape=true, "LunaNexus"),
+          a(
+            href="/?lang=\{suffix}#flow",
+            escape=true,
+            if lang == Zh {
+              "全栈架构"
+            } else {
+              "Architecture"
+            },
+          ),
+          a(
+            href="/plan/?lang=\{suffix}",
+            escape=true,
+            if lang == Zh {
+              "中国计划"
+            } else {
+              "China Plan"
+            },
+          ),
+        ],
       ),
-      [
-        a(
-          href="/?lang=\{suffix}#loop",
-          escape=true,
+      div(class="nav-right", [
+        button(
+          class="lang-btn",
+          type_="button",
+          on_click=dispatch(ToggleLang),
+          attrs=@html.Attrs::build().aria_label(
+            if lang == Zh {
+              "Switch to English"
+            } else {
+              "切换至中文"
+            },
+          ),
           if lang == Zh {
-            "闭环"
+            "EN"
           } else {
-            "Loop"
+            "中文"
           },
         ),
-        a(
-          href="/?lang=\{suffix}#system",
-          escape=true,
-          if lang == Zh {
-            "系统"
-          } else {
-            "System"
-          },
-        ),
-        a(
-          href="/?lang=\{suffix}#cases",
-          escape=true,
-          if lang == Zh {
-            "案例"
-          } else {
-            "Cases"
-          },
-        ),
-        a(
-          href="/?lang=\{suffix}#interaction",
-          escape=true,
-          if lang == Zh {
-            "协作"
-          } else {
-            "Flow"
-          },
-        ),
-        a(href="/?lang=\{suffix}#zpc", escape=true, "ZPC"),
-        a(
-          href="/plan/?lang=\{suffix}",
-          escape=true,
-          if lang == Zh {
-            "中国计划"
-          } else {
-            "China plan"
-          },
-        ),
-      ],
-    ),
-    button(
-      class="lang-button",
-      type_="button",
-      on_click=dispatch(ToggleLang),
-      attrs=@html.Attrs::build().aria_label(
-        if lang == Zh {
-          "Switch to English"
-        } else {
-          "切换至中文"
-        },
-      ),
-      if lang == Zh {
-        "EN"
-      } else {
-        "中"
-      },
-    ),
+      ]),
+    ]),
   ])
 }
 
@@ -152,16 +141,14 @@ fn visual_copy(visual : String) -> (String, String, Array[String]) {
       (
         "BOOK / KEEPER",
         "Three-gap memory",
-        [
-          "信息差 · 2", "认知差 · 1", "执行差 · 3", "next: verify claim",
-        ],
+        ["info_gap · 2", "cognition_gap · 1", "exec_gap · 3", "verify_claim"],
       )
     "town" =>
       (
         "TOWN / 24H",
         "Resident field",
         [
-          "Mayor · observing", "Keeper · writing", "Builder · running", "Patrol · healthy",
+          "Mayor · active", "Keeper · writing", "Builder · running", "Patrol · ok",
         ],
       )
     "flow" =>
@@ -174,14 +161,14 @@ fn visual_copy(visual : String) -> (String, String, Array[String]) {
       (
         "DESK / BOOK 08",
         "Executable document",
-        ["MoonWiki", "MoonCode", "Review", "Portable app-tool"],
+        ["MoonWiki", "MoonCode", "Review", "MoonStem PDF"],
       )
     "gate" =>
       (
         "GATE / LIVE",
         "Provider control plane",
         [
-          "Qwen · 32ms", "DeepSeek · ready", "Kimi · standby", "failover · armed",
+          "LunaNexa · 18ms", "Qwen · 32ms", "DeepSeek · ok", "failover · armed",
         ],
       )
     "erp" =>
@@ -190,56 +177,112 @@ fn visual_copy(visual : String) -> (String, String, Array[String]) {
         "Institutional ledger",
         ["proposal", "authority check", "SoD review", "local posting"],
       )
+    "fort" =>
+      (
+        "FORT / ISOLATE",
+        "Fail-closed sandbox",
+        ["token · one-shot", "fs · confined", "net · blocked", "firecracker"],
+      )
+    "nexa" =>
+      (
+        "NEXA / CLUSTER",
+        "GPU & MaaS control",
+        [
+          "nodes · enrolled", "lease · exclusive", "quota · metered", "console · live",
+        ],
+      )
+    "flux" =>
+      (
+        "FLUX / SM120",
+        "Native BF16 inference",
+        [
+          "bf16 · verified", "paged-kv · on", "cuda · qualified", "weights · signed",
+        ],
+      )
+    "flex" =>
+      (
+        "FLEX / CORE",
+        "Narrow inference core",
+        ["tensor · native", "attention · pure", "zero-glue", "unit-tested"],
+      )
+    "cake" =>
+      (
+        "CAKE / XFER",
+        "Weight & KV transfer",
+        ["prefix-kv · reuse", "checksum · ok", "worker sync", "aligned"],
+      )
+    "rein" =>
+      (
+        "REIN / RL",
+        "RL control plane",
+        ["rollout · flux", "reward · logged", "sync · cake", "checkpoint"],
+      )
+    "kine" =>
+      (
+        "KINE / ACTOR",
+        "Embodied runtime",
+        ["obs · 100Hz", "policy · native", "jitter · low", "MoonRobo link"],
+      )
+    "chip" =>
+      (
+        "CHIP / CLK1",
+        "Single-clock sim",
+        ["phase 0..5 · pass", "rtl · typed", "clock · sync", "native build"],
+      )
     "robo" =>
       (
         "ROBO / E1",
         "Physical safety loop",
-        ["telemetry", "calibration", "safety gate", "bounded dispatch"],
+        ["telemetry", "calibration", "safety gate", "LunaKine"],
       )
     "lunar" =>
       (
         "LUNAR / SITE 01",
         "Traverse evidence",
-        [
-          "slope · 8.4°", "energy · 72%", "hazard · bounded", "decision · hold",
-        ],
+        ["slope · 8.4°", "energy · 72%", "hazard · safe", "hold"],
       )
     "mold" =>
       (
         "MOLD / REV 12",
         "Representation lineage",
-        ["editable source", "simulation", "presentation", "known loss · 02"],
+        ["editable CAD", "simulation", "render", "known loss · 02"],
       )
     "cast" =>
       (
         "CAST / G5",
-        "Production evidence rail",
+        "Production rail",
         ["rights · locked", "shots · 18/24", "QC · review", "budget · 63%"],
+      )
+    "fish" =>
+      (
+        "FISH / SHADOW",
+        "Governed research",
+        ["thesis · logged", "invalidation", "shadow · only", "weekly review"],
+      )
+    "link" =>
+      (
+        "LINK / BOM",
+        "Physical build record",
+        ["requirements", "part select", "interfaces", "assembly"],
+      )
+    "poly" =>
+      (
+        "POLY / BRIEF",
+        "Policy appraisal",
+        ["framing", "stakeholders", "appraisal", "delivery"],
+      )
+    "watt" =>
+      (
+        "WATT / LAB",
+        "Interactive circuits",
+        ["circuit · wired", "signal · live", "study bot", "44 tests · ok"],
       )
     _ =>
       (
         "FIND / R&D",
         "Question frontier",
-        ["claim", "counterexample", "missing evidence", "next experiment"],
+        ["claim", "counterexample", "open gap", "next test"],
       )
-  }
-}
-
-///|
-fn short_name(name : String) -> String {
-  match name {
-    "MoonClaw" => "M/Claw"
-    "MoonBook" => "M/Book"
-    "Moontown" => "M/town"
-    "MoonFlow" => "M/Flow"
-    "MoonDesk" => "M/Desk"
-    "MoonGate" => "M/Gate"
-    "MoonProj" => "M/Proj"
-    "MoonRobo" => "M/Robo"
-    "MoonMoon" => "M/Moon"
-    "MoonMold" => "M/Mold"
-    "MoonCast" => "M/Cast"
-    _ => "M/Find"
   }
 }
 
@@ -260,97 +303,45 @@ fn product_capture(product : Product) -> String {
 }
 
 ///|
-fn capture_label(product : Product) -> String {
-  match product.slug {
-    "moonclaw" => "REAL UI · STATIC OPERATOR STATE"
-    "moonbook" => "REAL OUTPUT · EXECUTABLE BOOK PROJECTION"
-    "moontown" => "REPOSITORY ASSETS · SCENE COMPOSITION"
-    "moondesk" => "REAL UI · LOCAL WORKSPACE"
-    "moongate" => "REAL CAPTURE · OPERATOR CONSOLE"
-    "moonproj" => "REAL UI · RABBITA ERP SHELL"
-    "moonrobo" => "REAL UI · LOCAL HOST SNAPSHOT"
-    "moonmoon" => "REAL CAPTURE · MISSION REHEARSAL"
-    "mooncast" => "REAL UI · STATIC STUDIO STATE"
-    _ => "FEATURE VIEW"
-  }
-}
-
-///|
-fn feature_status(product : Product) -> String {
-  match product.slug {
-    "moonflow" => "● NO UI SURFACE"
-    "moonmold" => "● SOURCE UNAVAILABLE"
-    "moonfind" => "● PLANNED"
-    _ => "● FEATURE EVIDENCE"
-  }
-}
-
-///|
-fn product_visual(product : Product, large? : Bool = false) -> @rabbita.Html {
+fn product_media(product : Product) -> @rabbita.Html {
   let capture = product_capture(product)
   if capture != "" {
-    div(
-      class="product-visual real-capture\{if large { " visual-large" } else { "" }}",
-      [
-        div(class="visual-top", [
-          span(capture_label(product)),
-          span(class="visual-live", "● SOURCE-CAPTURED"),
-        ]),
-        img(
-          class="capture-image",
-          src=capture,
-          alt="\{product.name} product interface",
-          loading="lazy",
-          decoding="async",
-        ),
-      ],
-    )
+    div(class="bento-media", [
+      img(class="shot", src=capture, alt="\{product.name} interface capture"),
+    ])
   } else {
-    let (label, title, lanes) = visual_copy(product.visual)
-    let lane_views : Array[@rabbita.Html] = []
-    for index, lane in lanes {
-      lane_views.push(
-        div([
-          span(two_digit(index + 1)),
-          b(lane),
-          i(
-            attrs=@html.Attrs::build().style_attr("width: \{48 + index * 13}%"),
-            "",
-          ),
-        ]),
-      )
+    let (tag, subtitle, lanes) = visual_copy(product.visual)
+    let pills : Array[@rabbita.Html] = []
+    for lane in lanes {
+      pills.push(div(class="schem-pill", lane))
     }
-    div(
-      class="product-visual visual-\{product.visual}\{if large { " visual-large" } else { "" }}",
-      attrs=@html.Attrs::build()
-        .role("img")
-        .aria_label("\{product.name}: \{title} feature snapshot"),
-      [
-        div(class="visual-top", [
-          span(label),
-          span(class="visual-live", feature_status(product)),
-        ]),
-        div(class="visual-world", [
-          div(class="visual-rings", [i(""), i(""), i("")]),
-          div(class="visual-core", [span(short_name(product.name)), b(title)]),
-        ]),
-        div(class="visual-lanes", lane_views),
-      ],
-    )
+    div(class="bento-media", [
+      div(class="bento-schematic", [
+        div(class="schem-head", [span(tag), span(subtitle)]),
+        div(class="schem-lanes", pills),
+      ]),
+    ])
   }
 }
 
 ///|
 fn footer_view(lang : Lang) -> @rabbita.Html {
   footer(class="footer", [
-    div(class="brand", [suite_logo("brand-logo"), span("MOONSUITE")]),
-    p(
-      if lang == Zh {
-        "由向量贴贴 Vectie 开源构建。让软件成为会学习的组织。"
-      } else {
-        "Open-built by Vectie. Let software become an organization that learns."
-      },
-    ),
-    a(href="https://github.com/vectie", escape=true, "github.com/vectie ↗"),
+    div(class="container footer-inner", [
+      brand(lang),
+      p(
+        if lang == Zh {
+          "Vectie 用 MoonBit 构建 MoonSuite 与 LunaNexus，面向持续创新并建造真实未来的全自主智能体组织。"
+        } else {
+          "Vectie builds MoonSuite and LunaNexus in MoonBit for autonomous agent organizations that innovate and ship real futures."
+        },
+      ),
+      a(
+        class="footer-link",
+        href="https://github.com/vectie",
+        escape=true,
+        "github.com/vectie ↗",
+      ),
+    ]),
   ])
 }

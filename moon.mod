@@ -3,7 +3,7 @@ name = "vectie/moonsuite-site"
 version = "0.2.0"
 
 import {
-  "moonbit-community/rabbita@0.12.4",
+  "moonbit-community/rabbita@0.17.2",
 }
 
 readme = "README.md"

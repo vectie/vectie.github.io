@@ -39,7 +39,7 @@ fn lang_from_code(code : String) -> Lang {
 fn init_model() -> Model {
   let lang = lang_from_code(browser_initial_lang())
   browser_set_lang(if lang == Zh { "zh" } else { "en" })
-  { lang, active_step: 0, path: browser_pathname() }
+  { lang, active_step: 0, active_tab: All, path: browser_pathname(), }
 }
 
 ///|
@@ -54,11 +54,34 @@ fn update(
       browser_set_lang(if lang == Zh { "zh" } else { "en" })
       (
         @rabbita.none,
-        { lang, active_step: model.active_step, path: model.path },
+        {
+          lang,
+          active_step: model.active_step,
+          active_tab: model.active_tab,
+          path: model.path,
+        },
       )
     }
     SelectStep(step) =>
-      (@rabbita.none, { lang: model.lang, active_step: step, path: model.path })
+      (
+        @rabbita.none,
+        {
+          lang: model.lang,
+          active_step: step,
+          active_tab: model.active_tab,
+          path: model.path,
+        },
+      )
+    SelectTab(tab) =>
+      (
+        @rabbita.none,
+        {
+          lang: model.lang,
+          active_step: model.active_step,
+          active_tab: tab,
+          path: model.path,
+        },
+      )
   }
 }
 

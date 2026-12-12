@@ -1,58 +1,110 @@
 ///|
-fn product_row(product : Product, index : Int, lang : Lang) -> @rabbita.Html {
+fn kind_class(kind : ProductKind) -> String {
+  match kind {
+    Core => "kind-core"
+    Luna => "kind-luna"
+    Case => "kind-case"
+  }
+}
+
+///|
+fn bento_product_card(product : Product, lang : Lang) -> @rabbita.Html {
   let suffix = if lang == Zh { "zh" } else { "en" }
-  article(class="product-row", [
-    div(class="product-number", two_digit(index + 1)),
-    div(class="product-summary", [
-      div(class="product-name", [
-        product_logo(product, "product-mark"),
-        h3(product.name),
-        span(product.cn),
+  a(
+    href="/products/\{product.slug}/?lang=\{suffix}",
+    class="bento-card \{kind_class(product.kind)}",
+    escape=true,
+    [
+      product_media(product),
+      div(class="bento-body", [
+        div(class="bento-top", [
+          div(class="bento-id", [
+            product_logo(product, "bento-mark"),
+            div([
+              h3(product.name),
+              span(class="bento-role", product.role.get(lang)),
+            ]),
+          ]),
+          stage_view(product, lang),
+        ]),
+        p(class="bento-quote", "“\{product.philosophy.get(lang)}”"),
+        p(class="bento-desc", product.intro.get(lang)),
+        div(class="bento-foot", [
+          span(if lang == Zh { "进入详情" } else { "Inspect module" }),
+          span("↗"),
+        ]),
+      ]),
+    ],
+  )
+}
+
+///|
+fn luna_tier_card(
+  product : Product,
+  index : Int32,
+  lang : Lang,
+) -> @rabbita.Html {
+  let suffix = if lang == Zh { "zh" } else { "en" }
+  let span_cls = if index == 0 || index == 6 { " span-2" } else { "" }
+  a(
+    href="/products/\{product.slug}/?lang=\{suffix}",
+    class="luna-tier-card\{span_cls}",
+    escape=true,
+    [
+      div(class="luna-tier-top", [
+        span(class="luna-num", two_digit(index + 1)),
         stage_view(product, lang),
       ]),
-      p(class="philosophy", "“\{product.philosophy.get(lang)}”"),
-      p(product.intro.get(lang)),
-      a(
-        class="text-link",
-        href="/products/\{product.slug}/?lang=\{suffix}",
-        escape=true,
-        [
-          span(
-            if lang == Zh {
-              "阅读进阶介绍"
-            } else {
-              "Read the advanced brief"
-            },
-          ),
-          span("↗"),
-        ],
-      ),
-    ]),
-    product_visual(product),
+      div(class="luna-tier-head", [
+        product_logo(product, "bento-mark"),
+        div([h3(product.name), span(product.role.get(lang))]),
+      ]),
+      p(class="luna-tier-quote", "“\{product.philosophy.get(lang)}”"),
+      p(class="luna-tier-desc", product.intro.get(lang)),
+      div(class="luna-tier-foot", [
+        span(
+          if lang == Zh {
+            "查看架构细节"
+          } else {
+            "Explore architecture"
+          },
+        ),
+        span("↗"),
+      ]),
+    ],
+  )
+}
+
+///|
+fn foundation_tile(item : FoundationItem, lang : Lang) -> @rabbita.Html {
+  a(href=item.github, class="foundation-tile", escape=true, [
+    div(class="fnd-head", [b(item.name), span(item.category.get(lang))]),
+    p(item.role.get(lang)),
   ])
 }
 
 ///|
-fn case_card(product : Product, lang : Lang) -> @rabbita.Html {
-  let suffix = if lang == Zh { "zh" } else { "en" }
-  a(
-    href="/products/\{product.slug}/?lang=\{suffix}",
-    class="case-card",
-    escape=true,
-    [
-      product_visual(product),
-      div(class="case-copy", [
-        div([
-          product_logo(product, "product-mark"),
-          h3(product.name),
-          span(product.cn),
-        ]),
-        stage_view(product, lang),
-        p("“\{product.philosophy.get(lang)}”"),
-        small(product.intro.get(lang)),
-      ]),
-    ],
-  )
+fn tab_button(
+  dispatch : Dispatch[Msg],
+  current : CatalogTab,
+  target : CatalogTab,
+  label : String,
+  count : String,
+  is_luna~ : Bool = false,
+) -> @rabbita.Html {
+  let cls = if current == target {
+    if is_luna {
+      "filter-tab active-luna"
+    } else {
+      "filter-tab active"
+    }
+  } else {
+    "filter-tab"
+  }
+  button(class=cls, type_="button", on_click=dispatch(SelectTab(target)), [
+    b(label),
+    span(count),
+  ])
 }
 
 ///|
@@ -60,19 +112,35 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
   let lang = model.lang
   let steps = loop_steps()
   let active = steps[model.active_step]
-  let core = core_products() + platform_products()
-  let cases = case_products()
-  let core_views : Array[@rabbita.Html] = []
-  for index, product in core {
-    core_views.push(product_row(product, index, lang))
+  let lunas = luna_products()
+  let fnds = foundations()
+
+  let filtered_products : Array[Product] = match model.active_tab {
+    All => products()
+    CoreTab => core_products()
+    LunaTab => luna_products()
+    WorldsTab => case_products()
+    FoundationsTab => []
   }
-  let case_views : Array[@rabbita.Html] = []
-  for product in cases {
-    case_views.push(case_card(product, lang))
+
+  let bento_views : Array[@rabbita.Html] = []
+  for product in filtered_products {
+    bento_views.push(bento_product_card(product, lang))
   }
-  let tab_views : Array[@rabbita.Html] = []
+
+  let fnd_views : Array[@rabbita.Html] = []
+  for item in fnds {
+    fnd_views.push(foundation_tile(item, lang))
+  }
+
+  let luna_views : Array[@rabbita.Html] = []
+  for index, product in lunas {
+    luna_views.push(luna_tier_card(product, index, lang))
+  }
+
+  let step_tabs : Array[@rabbita.Html] = []
   for index, step in steps {
-    tab_views.push(
+    step_tabs.push(
       button(
         class=if model.active_step == index { "active" } else { "" },
         type_="button",
@@ -90,439 +158,587 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
       ),
     )
   }
+
+  let show_foundations = model.active_tab == All ||
+    model.active_tab == FoundationsTab
+
   main_([
     nav_view(dispatch, model),
     section(id="top", class="hero", [
-      div(class="hero-grain", ""),
-      div(class="hero-copy", [
-        p(class="eyebrow", "AGENT OS · OPC OS · OPEN SOURCE"),
-        h1(
-          class="hero-title hero-title-\{if lang == Zh { "zh" } else { "en" }}",
-          if lang == Zh {
-            [span("软件自我进化，"), em("组织随之生长。")]
-          } else {
-            [
-              span("Software that evolves itself—"),
-              em("and the organization with it."),
-            ]
-          },
-        ),
-        p(
-          class="hero-lead",
-          if lang == Zh {
-            "Moonsuite 月栖智能体套件，是一套为 One-Person Company 而生的 Agent OS。当智能体感知软件、决定调用还是重写、超预期则固化能力、低于预期则回滚——闭环一旦闭合，软件开始进化，组织也是。"
-          } else {
-            "Moonsuite is the Agent OS built for the One-Person Company. An agent senses software, chooses whether to use or rewrite it, claims capability when results exceed expectations, and rolls back when they do not. Close the loop, and software—and the organization—begins to evolve."
-          },
-        ),
-        div(class="hero-actions", [
-          a(href="#loop", class="button button-primary", escape=true, [
-            span(
-              if lang == Zh {
-                "进入自进化闭环"
-              } else {
-                "Enter the evolution loop"
-              },
-            ),
-            span("↘"),
-          ]),
-          a(
-            href="https://github.com/vectie",
-            class="button button-ghost",
-            escape=true,
-            [span("GitHub "), span("↗")],
-          ),
-        ]),
-        div(class="hero-proof", [
-          span([
-            b("12"),
-            span(
-              if lang == Zh {
-                "产品 / 案例"
-              } else {
-                "products / cases"
-              },
-            ),
-          ]),
-          span([
-            b("01"),
-            span(
-              if lang == Zh {
-                "统一 Agent OS"
-              } else {
-                "unified Agent OS"
-              },
-            ),
-          ]),
-          span([
-            b("∞"),
-            span(
-              if lang == Zh {
-                "软件自举方向"
-              } else {
-                "software bootstrap"
-              },
-            ),
-          ]),
-        ]),
+      div(class="hero-bg", attrs=@html.Attrs::build().aria_hidden("true"), [
+        div(class="hero-grid-dots", ""),
+        div(class="aurora aurora-gold", ""),
+        div(class="aurora aurora-iris", ""),
+        div(class="aurora aurora-mint", ""),
       ]),
-      div(class="hero-orbit", attrs=@html.Attrs::build().aria_hidden("true"), [
-        div(class="moon-sphere", [div(class="moon-cut", ""), span("OPC")]),
-        div(class="orbit orbit-a", [i("Claw"), i("Book"), i("Flow")]),
-        div(class="orbit orbit-b", [i("Town"), i("Gate"), i("Desk")]),
-        p("SOFTWARE\n↕\nAGENT"),
-      ]),
-      p(
-        class="hero-aside",
-        "VECTIE / 向量贴贴\nSHANGHAI · OPEN WORLD\n2026 — ∞",
-      ),
-    ]),
-    section(class="manifesto section-pad", [
-      p(class="section-index", "00 / THESIS"),
-      div([
-        p(
-          class="eyebrow",
-          if lang == Zh {
-            "我们的核心判断"
-          } else {
-            "Our central thesis"
-          },
-        ),
-        blockquote(
-          if lang == Zh {
-            "让软件成为组织：会感知，会行动，会记忆，也会在证据允许时改写自己。"
-          } else {
-            "Let software become the organization: able to sense, act, remember, and rewrite itself when evidence permits."
-          },
-        ),
-      ]),
-    ]),
-    section(id="loop", class="loop-section section-pad", [
-      div(class="section-heading", [
-        p(class="section-index", "01 / LOOP"),
-        div([
-          p(class="eyebrow", "SEE THE SOFTWARE CHANGE ITSELF"),
-          h2(
+      div(class="container hero-inner", [
+        div(class="hero-copy", [
+          div(class="hero-badge", [
+            i(""),
+            span("MOONSUITE × LUNANEXUS · MOONBIT 1.0"),
+          ]),
+          h1(
             if lang == Zh {
-              "一次任务结束，下一次能力已经不同。"
+              [
+                span("全自主智能体系统，"),
+                em("持续创新，建造真实未来。"),
+              ]
             } else {
-              "One task ends. The next starts more capable."
+              [
+                span("Autonomous agents that innovate"),
+                em("and build real futures."),
+              ]
             },
           ),
-        ]),
-        p(
-          if lang == Zh {
-            "自进化不是智能体把任务做完，而是被验证的新能力进入软件本身，成为下一轮可以直接调用的起点。"
-          } else {
-            "Self-evolution is not an agent finishing a task. It is a verified new capability entering the software itself and becoming the next cycle's starting point."
-          },
-        ),
-      ]),
-      div(class="loop-console", [
-        div(class="loop-contract", [
-          div(class="loop-contract-label", [
-            span("CONCEPT DEMO"),
-            b("OPC TASK 042"),
-          ]),
-          div([
-            small(if lang == Zh { "创始人目标" } else { "FOUNDER GOAL" }),
-            p(
-              if lang == Zh {
-                "每周把新客户访谈变成带引用的市场简报；只有证据置信度 ≥ 0.85 才发送。"
-              } else {
-                "Turn new customer interviews into a cited market brief every week; send only when evidence confidence is ≥ 0.85."
-              },
+          p(
+            class="hero-lead",
+            if lang == Zh {
+              "Vectie 用 MoonBit 构建 MoonSuite 与 LunaNexus 双层全栈体系。上层让一人公司与未来组织拥有会行动、会记账、凭证据自我改写的智能体操作系统，下层将 GPU 集群、原生推理、强化学习与芯片仿真全部握在自有代码里。"
+            } else {
+              "Vectie builds MoonSuite and LunaNexus together in MoonBit. MoonSuite gives one-person companies and modern teams an autonomous Agent OS that executes, remembers, and rewrites its own tools under hard evidence. Below the gate, LunaNexus owns the GPU cluster, native inference, RL training, and chip simulation stack."
+            },
+          ),
+          div(class="hero-actions", [
+            a(href="#catalog", class="btn btn-primary", escape=true, [
+              span(
+                if lang == Zh {
+                  "浏览全部 37 个模块"
+                } else {
+                  "Explore all 37 modules"
+                },
+              ),
+              span("↘"),
+            ]),
+            a(href="#lunanexus", class="btn btn-luna", escape=true, [
+              span("LunaNexus"),
+              span("↓"),
+            ]),
+            a(
+              href="https://github.com/vectie",
+              class="btn btn-ghost",
+              escape=true,
+              [span("GitHub"), span("↗")],
             ),
           ]),
-          div([
-            small(
-              if lang == Zh {
-                "示例验收契约"
-              } else {
-                "ILLUSTRATIVE CONTRACT"
-              },
-            ),
-            p(
-              if lang == Zh {
-                "引用完整 · 矛盾可见 · 权限合规 · 评分 ≥ 85"
-              } else {
-                "Citations complete · contradictions visible · authority valid · score ≥ 85"
-              },
-            ),
+          div(class="hero-metrics", [
+            div(class="hero-metric", [
+              b("37"),
+              span(
+                if lang == Zh {
+                  "MoonBit 全栈产品与基础库"
+                } else {
+                  "MoonBit products & libraries"
+                },
+              ),
+            ]),
+            div(class="hero-metric", [b("02"), span("MoonSuite × LunaNexus")]),
+            div(class="hero-metric", [
+              b("01"),
+              span(
+                if lang == Zh {
+                  "从桌面一路落到硅片的统一语言"
+                } else {
+                  "One language from UI to silicon"
+                },
+              ),
+            ]),
           ]),
         ]),
         div(
-          class="loop-tabs",
-          attrs=@html.Attrs::build()
-            .role("tablist")
-            .aria_label("Agent software loop"),
-          tab_views,
+          class="hero-visual",
+          attrs=@html.Attrs::build().aria_hidden("true"),
+          [
+            div(class="constellation-card", [
+              div(class="constellation-footer", [
+                span("MOONSUITE OS"),
+                span("LUNANEXUS SILICON"),
+              ]),
+              div(class="constellation-ring ring-outer", ""),
+              div(class="constellation-ring ring-mid", ""),
+              div(class="constellation-ring ring-inner", ""),
+              div(class="constellation-core", [b("VECTIE"), span("OPC · ZPC")]),
+              span(class="orbit-pill pill-gold p-claw", "MoonClaw"),
+              span(class="orbit-pill pill-gold p-book", "MoonBook"),
+              span(class="orbit-pill pill-gold p-flow", "MoonFlow"),
+              span(class="orbit-pill pill-mint p-gate", "MoonGate"),
+              span(class="orbit-pill pill-iris p-nexa", "LunaNexa"),
+              span(class="orbit-pill pill-iris p-flux", "LunaFlux"),
+              span(class="orbit-pill pill-iris p-chip", "LunaChip"),
+            ]),
+          ],
         ),
-        div(class="loop-stage", [
-          div(class="loop-evolution", [
-            div(class="version-track", [
-              div(class="version-node version-baseline", [
-                small(
-                  if lang == Zh {
-                    "本轮基线"
-                  } else {
-                    "CYCLE BASELINE"
-                  },
-                ),
-                b("research_brief@v12"),
-                span(
-                  if lang == Zh {
-                    "已验证 / 可回滚"
-                  } else {
-                    "verified / recoverable"
-                  },
-                ),
-              ]),
-              div(class="version-arrow", [
-                span("→"),
-                small(
-                  if model.active_step < 2 {
-                    if lang == Zh {
-                      "发现缺口"
-                    } else {
-                      "gap found"
-                    }
-                  } else if model.active_step < 4 {
-                    if lang == Zh {
-                      "候选变更"
-                    } else {
-                      "candidate change"
-                    }
-                  } else if lang == Zh {
-                    "验证通过"
-                  } else {
-                    "verified"
-                  },
-                ),
-              ]),
-              div(
-                class="version-node version-candidate phase-\{model.active_step + 1}",
+      ]),
+    ]),
+    section(class="thesis-band", [
+      div(class="container thesis-grid", [
+        p(class="eyebrow eyebrow-paper", "00 / THESIS"),
+        div([
+          blockquote(
+            class="thesis-quote",
+            if lang == Zh {
+              "让软件长成会感知、会动手、会记账、凭证据自我改写的组织，同时将底层的算力与芯片同样握在自己手里。"
+            } else {
+              "Turn software into a living organization that senses, acts, remembers, and upgrades itself under verified evidence, backed by sovereign compute down to the chip."
+            },
+          ),
+          p(
+            class="thesis-sub",
+            if lang == Zh {
+              "一人公司需要清晰的所有权边界。知识留在 MoonBook，执行留在 MoonClaw，权限留在 MoonGate，算力留在 LunaNexus，每一次升级都附带实证与回滚点。"
+            } else {
+              "A one-person company thrives on clean ownership lines. Knowledge stays in MoonBook, execution runs inside MoonClaw, authority clears MoonGate, compute runs on LunaNexus, and every upgrade lands with proof and rollback."
+            },
+          ),
+        ]),
+      ]),
+    ]),
+    section(id="loop", class="section loop-section", [
+      div(class="container", [
+        div(class="section-header", [
+          div([
+            p(class="eyebrow", "01 / SELF-EVOLVING LOOP"),
+            h2(
+              if lang == Zh {
                 [
+                  span("一轮任务收官，"),
+                  em("下一轮起点已经抬高。"),
+                ]
+              } else {
+                [span("One cycle ends. "), em("The next starts stronger.")]
+              },
+            ),
+          ]),
+          p(
+            if lang == Zh {
+              "经过测试验证的新能力会直接沉淀进软件基线和组织记忆，下一次面对同类目标时，系统自然站上更高台阶。"
+            } else {
+              "Verified improvements settle straight into the software baseline and shared memory. When a recurring goal arrives next week, the system starts from a higher capability floor."
+            },
+          ),
+        ]),
+        div(class="loop-shell", [
+          div(class="loop-top-bar", [
+            div(class="loop-top-cell loop-tag-cell", [
+              span("CONCEPT DEMO"),
+              b("OPC TASK 042"),
+            ]),
+            div(class="loop-top-cell", [
+              small(if lang == Zh { "创始人目标" } else { "FOUNDER GOAL" }),
+              p(
+                if lang == Zh {
+                  "每周汇总新客户访谈并产出带引用的市场简报，只有证据置信度达到 0.85 以上才自动发出。"
+                } else {
+                  "Turn weekly customer interviews into a cited market brief, sending automatically only when evidence confidence clears 0.85."
+                },
+              ),
+            ]),
+            div(class="loop-top-cell", [
+              small(
+                if lang == Zh {
+                  "验收契约"
+                } else {
+                  "ACCEPTANCE CONTRACT"
+                },
+              ),
+              p(
+                if lang == Zh {
+                  "引文齐全 · 冲突显式标出 · 权限合规 · 评分达到 85"
+                } else {
+                  "Citations complete · conflicts flagged · authority valid · score >= 85"
+                },
+              ),
+            ]),
+          ]),
+          div(
+            class="loop-tabs",
+            attrs=@html.Attrs::build()
+              .role("tablist")
+              .aria_label("Agent software loop"),
+            step_tabs,
+          ),
+          div(class="loop-body", [
+            div(class="loop-diagram", [
+              div(class="version-row", [
+                div(class="version-box", [
+                  small(
+                    if lang == Zh {
+                      "本轮基线"
+                    } else {
+                      "CYCLE BASELINE"
+                    },
+                  ),
+                  b("research_brief@v12"),
+                  span(
+                    if lang == Zh {
+                      "已验证 · 随时回滚"
+                    } else {
+                      "verified · rollback ready"
+                    },
+                  ),
+                ]),
+                div(class="version-arrow", [
+                  span("→"),
                   small(
                     if model.active_step < 2 {
                       if lang == Zh {
-                        "能力缺口"
+                        "定位缺口"
                       } else {
-                        "CAPABILITY GAP"
+                        "gap found"
                       }
                     } else if model.active_step < 4 {
                       if lang == Zh {
-                        "隔离候选"
+                        "沙箱候选"
                       } else {
-                        "ISOLATED CANDIDATE"
+                        "sandbox edit"
                       }
                     } else if lang == Zh {
-                      "下一轮基线"
+                      "验证晋级"
                     } else {
-                      "NEXT BASELINE"
+                      "promoted"
                     },
                   ),
-                  b(active.capability),
-                  span(active.evidence.get(lang)),
-                ],
-              ),
-            ]),
-            div(class="capability-diff", [
-              div([
-                small("− v12"),
-                span(if lang == Zh { "线性摘要" } else { "linear summary" }),
+                ]),
+                div(
+                  class="version-box\{if model.active_step == 4 { " is-promoted" } else { " is-candidate" }}",
+                  [
+                    small(
+                      if model.active_step < 2 {
+                        if lang == Zh {
+                          "能力缺口"
+                        } else {
+                          "CAPABILITY GAP"
+                        }
+                      } else if model.active_step < 4 {
+                        if lang == Zh {
+                          "隔离候选"
+                        } else {
+                          "ISOLATED CANDIDATE"
+                        }
+                      } else if lang == Zh {
+                        "下一轮基线"
+                      } else {
+                        "NEXT BASELINE"
+                      },
+                    ),
+                    b(active.capability),
+                    span(active.evidence.get(lang)),
+                  ],
+                ),
               ]),
-              div(class="diff-add", [
-                small("+ v13"),
-                span(
+              div(class="diff-strip", [
+                div(class="diff-old", [
+                  small("− v12"),
+                  span(
+                    if lang == Zh {
+                      "线性摘要"
+                    } else {
+                      "linear summary"
+                    },
+                  ),
+                ]),
+                div(class="diff-new", [
+                  small("+ v13"),
+                  span(
+                    if lang == Zh {
+                      "矛盾账本 · 证据校验器 · 回归测试"
+                    } else {
+                      "contradiction ledger · citation checker · regression tests"
+                    },
+                  ),
+                ]),
+              ]),
+              div(class="score-bar", [
+                span(if lang == Zh { "验收得分" } else { "EVAL SCORE" }),
+                b("71 → 91"),
+                small(
                   if lang == Zh {
-                    "矛盾账本 · 证据校验器 · 新测试"
+                    "示例评分 / 100"
                   } else {
-                    "contradiction ledger · evidence checker · new tests"
+                    "illustrative score / 100"
                   },
                 ),
               ]),
             ]),
-            div(class="loop-proof-line", [
-              span(if lang == Zh { "任务结果" } else { "TASK RESULT" }),
-              b("71 → 91"),
-              small(
+            div(class="loop-explain", [
+              p(
+                class="eyebrow",
+                "PHASE \{two_digit(model.active_step + 1)} / 05",
+              ),
+              h3(active.title.get(lang)),
+              p(active.copy.get(lang)),
+              div(class="loop-state-box", active.state.get(lang)),
+              div(class="loop-evidence-chip", [
+                small(
+                  if lang == Zh {
+                    "当前证据"
+                  } else {
+                    "CURRENT EVIDENCE"
+                  },
+                ),
+                b(active.evidence.get(lang)),
+              ]),
+            ]),
+          ]),
+          div(class="loop-outcomes", [
+            div(class="outcome-cell outcome-pass", [
+              div(class="outcome-head", [
+                span(class="outcome-pill", "PASS"),
+                b(if lang == Zh { "强化晋级" } else { "REWARD / PROMOTE" }),
+              ]),
+              p(
                 if lang == Zh {
-                  "示例评分 / 100"
+                  "得分达到 91 分后，新代码、回归测试、运行收据与记忆更新打包晋级为 research_brief@v13。"
                 } else {
-                  "illustrative score / 100"
+                  "At 91 / 100, the new code, regression tests, execution receipts, and memory updates promote together as research_brief@v13."
+                },
+              ),
+            ]),
+            div(class="outcome-cell outcome-fail", [
+              div(class="outcome-head", [
+                span(class="outcome-pill", "FAIL"),
+                b(
+                  if lang == Zh {
+                    "回滚留痕"
+                  } else {
+                    "REVERT / RETAIN GAP"
+                  },
+                ),
+              ]),
+              p(
+                if lang == Zh {
+                  "分数低于 85 时立刻恢复 v12 基线，完整保留失败现场与缺口记录，拒绝未经验证的代码进入主干。"
+                } else {
+                  "Below 85, the system restores v12 right away. Failure logs and the open gap stay on record while unverified code stays out of production."
                 },
               ),
             ]),
           ]),
-          div(class="loop-explain", [
-            p(
-              class="eyebrow",
-              "CURRENT PHASE · \{two_digit(model.active_step + 1)}",
-            ),
-            h3(active.title.get(lang)),
-            p(active.copy.get(lang)),
-            p(class="loop-state", active.state.get(lang)),
-            div(class="loop-evidence", [
-              small(
-                if lang == Zh {
-                  "当前证据"
-                } else {
-                  "CURRENT EVIDENCE"
-                },
-              ),
-              b(active.evidence.get(lang)),
-            ]),
-          ]),
-        ]),
-        div(class="loop-branches", [
-          div(class="loop-branch branch-reward", [
-            div([
-              span("PASS"),
-              b(if lang == Zh { "强化 / 晋级" } else { "REWARD / PROMOTE" }),
-            ]),
+          div(class="loop-banner", [
+            span("WHY SELF-EVOLVING"),
             p(
               if lang == Zh {
-                "91 ≥ 85：将代码、测试、执行证据与记忆一起固化为 research_brief@v13。"
+                "每一次闭环都会抬高系统下一次的起跑线。下周同一个目标到来时，v13 已经就位，创始人省去重复教导。"
               } else {
-                "91 ≥ 85: consolidate code, tests, execution evidence, and memory as research_brief@v13."
+                "Every closed loop lifts what the organization can handle tomorrow. Next week, v13 stands ready as the default baseline so the founder never teaches the same lesson twice."
+              },
+            ),
+            b("v12 → v13 → v14 → …"),
+          ]),
+        ]),
+        div(class="compare-strip", [
+          div(class="compare-card", [
+            span("01 / AUTOMATION"),
+            b(
+              if lang == Zh {
+                "重复固定脚本"
+              } else {
+                "Repeats fixed scripts"
+              },
+            ),
+            p(
+              if lang == Zh {
+                "跑一百遍，能力边界原地踏步。"
+              } else {
+                "Run it a hundred times and its capability stays flat."
               },
             ),
           ]),
-          div(class="loop-branch branch-revert", [
-            div([
-              span("FAIL"),
-              b(
-                if lang == Zh {
-                  "回滚 / 留痕"
-                } else {
-                  "REVERT / RETAIN GAP"
-                },
-              ),
-            ]),
+          div(class="compare-card", [
+            span("02 / CHAT AGENT"),
+            b(
+              if lang == Zh {
+                "单次会话临场发挥"
+              } else {
+                "Improvises inside one chat"
+              },
+            ),
             p(
               if lang == Zh {
-                "若 78 < 85：恢复 v12；保留失败证据与能力缺口，但不晋级候选代码。"
+                "窗口一关，刚摸索出的经验随之消散。"
               } else {
-                "If 78 < 85: restore v12; retain failure evidence and the capability gap, but do not promote candidate code."
+                "Close the thread and the hard-won lesson disappears."
+              },
+            ),
+          ]),
+          div(class="compare-card is-highlight", [
+            span("03 / MOONSUITE LOOP"),
+            b(
+              if lang == Zh {
+                "持续抬高未来能力上限"
+              } else {
+                "Raises tomorrow's capability floor"
+              },
+            ),
+            p(
+              if lang == Zh {
+                "验证通过的变更固化成版本资产，失手的尝试干净回滚并留下教训。"
+              } else {
+                "Verified edits become versioned assets while failed runs roll back cleanly with full receipts."
               },
             ),
           ]),
         ]),
-        div(class="loop-next-cycle", [
-          span("WHY SELF-EVOLVING"),
-          p(
-            if lang == Zh {
-              "闭环改变的不是一次任务结果，而是系统下一次能够做什么。下周，v13 已经是起点，创始人无需重新教一遍。"
-            } else {
-              "The loop changes not only the result of one task, but what the system can do next time. Next week, v13 is already the starting point—the founder does not teach it again."
-            },
-          ),
-          b("v12 → v13 → v14 → …"),
-        ]),
-      ]),
-      div(class="loop-comparison", [
-        div([
-          span("01 / AUTOMATION"),
-          b(
-            if lang == Zh {
-              "重复固定流程"
-            } else {
-              "Repeats a fixed workflow"
-            },
-          ),
-          p(
-            if lang == Zh {
-              "下一轮能力仍然相同。"
-            } else {
-              "The next cycle has the same capability."
-            },
-          ),
-        ]),
-        div([
-          span("02 / AGENT"),
-          b(
-            if lang == Zh {
-              "会在会话中适应"
-            } else {
-              "Adapts inside a session"
-            },
-          ),
-          p(
-            if lang == Zh {
-              "任务结束后，新能力往往消失。"
-            } else {
-              "New capability often disappears when the task ends."
-            },
-          ),
-        ]),
-        div(class="comparison-active", [
-          span("03 / MOONSUITE LOOP"),
-          b(
-            if lang == Zh {
-              "改变未来能力边界"
-            } else {
-              "Changes the future capability boundary"
-            },
-          ),
-          p(
-            if lang == Zh {
-              "验证通过的变化版本化、可复用；失败变化可回滚且留存证据。"
-            } else {
-              "Verified changes become versioned and reusable; failed changes revert while preserving evidence."
-            },
-          ),
-        ]),
       ]),
     ]),
-    section(id="system", class="system-section section-pad", [
-      div(class="section-heading", [
-        p(class="section-index", "02 / AGENT OS"),
-        div([
-          p(class="eyebrow", "THE CORE SYSTEM"),
-          h2(
+    section(id="catalog", class="section catalog-section", [
+      div(class="container", [
+        div(class="section-header", [
+          div([
+            p(class="eyebrow", "02 / COMPLETE ECOSYSTEM"),
+            h2(
+              if lang == Zh {
+                [span("全部 37 个模块，"), em("按层自由探索。")]
+              } else {
+                [span("All 37 modules, "), em("built to compose cleanly.")]
+              },
+            ),
+          ]),
+          p(
             if lang == Zh {
-              "一套系统，七种组织能力。"
+              "从核心操作系统 MoonSuite、自主算力硬件栈 LunaNexus，到九大真实世界领域产品与十三块共享 MoonBit 基础积木，全部开源在同一套工程纪律下。"
             } else {
-              "One system. Seven organizational powers."
+              "Filter across MoonSuite Core OS, the LunaNexus compute and silicon stack, nine real-world domain products, and thirteen shared MoonBit foundations."
             },
           ),
         ]),
-        p(
-          if lang == Zh {
-            "每个产品只拥有一种清晰职责。组合之后，它们形成 OPC 的运行时、记忆、社会、交付、桌面、模型入口和企业权威。"
-          } else {
-            "Each product owns one clear responsibility. Together they form the OPC runtime, memory, society, delivery discipline, desktop, model gate, and institutional authority."
-          },
-        ),
-      ]),
-      div(class="product-list", core_views),
-      logo_family_view(lang),
-    ]),
-    interaction_view(lang),
-    section(id="cases", class="cases-section section-pad", [
-      div(class="section-heading", [
-        p(class="section-index", "04 / WORLDS"),
-        div([
-          p(class="eyebrow", "BUILT WITH THE SYSTEM"),
-          h2(
+        div(class="filter-bar", [
+          tab_button(
+            dispatch,
+            model.active_tab,
+            All,
             if lang == Zh {
-              "Agent OS 进入真实世界。"
+              "全部"
             } else {
-              "Agent OS enters real worlds."
+              "All"
+            },
+            "37",
+          ),
+          tab_button(
+            dispatch,
+            model.active_tab,
+            CoreTab,
+            "MoonSuite Core",
+            "08",
+          ),
+          tab_button(
+            dispatch,
+            model.active_tab,
+            LunaTab,
+            "LunaNexus",
+            "07",
+            is_luna=true,
+          ),
+          tab_button(
+            dispatch,
+            model.active_tab,
+            WorldsTab,
+            if lang == Zh {
+              "真实世界"
+            } else {
+              "Worlds"
+            },
+            "09",
+          ),
+          tab_button(
+            dispatch,
+            model.active_tab,
+            FoundationsTab,
+            if lang == Zh {
+              "共享基础库"
+            } else {
+              "Foundations"
+            },
+            "13",
+          ),
+        ]),
+        if bento_views.length() > 0 {
+          div(class="bento-grid", bento_views)
+        } else {
+          div("")
+        },
+        if show_foundations {
+          div(
+            class=if model.active_tab == FoundationsTab {
+              "foundations-wrap standalone"
+            } else {
+              "foundations-wrap"
+            },
+            [
+              div(class="foundations-title", [
+                h3(
+                  if lang == Zh {
+                    "Shared MoonBit Foundations · 13 块共享基础积木"
+                  } else {
+                    "Shared MoonBit Foundations"
+                  },
+                ),
+                span(
+                  if lang == Zh {
+                    "桌面框架、Web UI、物理引擎、文档与排版内核"
+                  } else {
+                    "Desktop host, web UI, physics, numerics, and document kernels"
+                  },
+                ),
+              ]),
+              div(class="foundations-grid", fnd_views),
+            ],
+          )
+        } else {
+          div("")
+        },
+      ]),
+    ]),
+    section(id="lunanexus", class="section luna-stage", [
+      div(class="container", [
+        div(class="section-header section-header-luna", [
+          div([
+            p(class="eyebrow eyebrow-luna", "03 / LUNANEXUS"),
+            h2(
+              if lang == Zh {
+                [
+                  span("自主算力底座，"),
+                  em("从 GPU 集群一路落到芯片。"),
+                ]
+              } else {
+                [
+                  span("Sovereign compute "),
+                  em("from GPU clusters to silicon."),
+                ]
+              },
+            ),
+          ]),
+          p(
+            if lang == Zh {
+              "LunaNexus 稳稳落在 MoonGate 通用供应契约之下，用同一套 MoonBit 工程纪律掌管集群调度、原生推理、权重与 KV 流转、强化学习、具身策略执行与单时钟芯片仿真。"
+            } else {
+              "LunaNexus sits cleanly below MoonGate's generic provider contract. Built in MoonBit, it owns cluster scheduling, native BF16 inference, weight and KV transfer, RL control, robotics actor execution, and deterministic chip simulation."
             },
           ),
         ]),
-        p(
-          if lang == Zh {
-            "机器人、月球、3D、内容与研究不是分散副产品，而是同一套 Agent OS 在不同世界对象上的实例。"
-          } else {
-            "Robotics, lunar deployment, 3D, media, and research are not scattered side projects—they are instances of one Agent OS applied to different world objects."
-          },
-        ),
+        div(class="bridge-strip", [
+          div(class="bridge-end", [
+            suite_logo("bento-mark"),
+            div([small("MOONSUITE"), b("MoonGate / MoonRobo")]),
+          ]),
+          div(class="bridge-mid", [
+            span(
+              if lang == Zh {
+                "通用供应契约 · 端侧策略接口"
+              } else {
+                "GENERIC PROVIDER CONTRACT · ACTOR RUNTIME"
+              },
+            ),
+            div(class="bridge-beam", ""),
+          ]),
+          div(class="bridge-end right", [
+            div([small("LUNANEXUS"), b("LunaNexa / LunaKine")]),
+            nexus_logo("bento-mark"),
+          ]),
+        ]),
+        div(class="luna-tiers", luna_views),
       ]),
-      div(class="case-grid", case_views),
     ]),
+    arch_flow_section(lang),
     china_section(lang),
     zpc_section(lang),
     footer_view(lang),
@@ -530,69 +746,62 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
 }
 
 ///|
-fn interaction_view(lang : Lang) -> @rabbita.Html {
+fn arch_flow_section(lang : Lang) -> @rabbita.Html {
   let names = [
-    "MoonDesk", "MoonFlow", "Moontown", "MoonClaw", "MoonBook", "MoonGate", "MoonProj",
+    "MoonDesk", "MoonFlow", "MoonClaw", "MoonFort", "MoonGate", "LunaNexa", "LunaFlux",
+    "MoonBook",
   ]
   let zh = [
-    "把目标写进可执行文档", "拆成可验收工作图", "分配居民与节奏",
-    "执行、编码、测试", "收敛证据与三差", "路由模型与成本",
-    "授权真实业务效果",
+    "写下可执行意图", "生成依赖工作图", "调度工具与改写", "进程级硬沙箱",
+    "核算费用与路由", "调度 GPU 集群", "执行原生推理", "沉淀证据与三差",
   ]
   let en = [
-    "capture an executable goal", "compile an acceptable work graph", "assign residents and cadence",
-    "execute, code, and test", "converge evidence and three gaps", "route models and cost",
-    "authorize real business effects",
+    "Write executable intent", "Build durable work graph", "Run tools and patches",
+    "Enforce process sandbox", "Meter spend and route", "Govern GPU cluster", "Serve native BF16",
+    "Store evidence and gaps",
   ]
-  let rail : Array[@rabbita.Html] = []
+  let items : Array[@rabbita.Html] = []
   for index, name in names {
-    rail.push(
-      div([
-        span(two_digit(index + 2)),
-        b(name),
-        small(if lang == Zh { zh[index] } else { en[index] }),
-        i(""),
-      ]),
+    items.push(
+      div(
+        class=if name.has_prefix("Luna") {
+          "arch-step is-luna"
+        } else {
+          "arch-step"
+        },
+        [
+          span(two_digit(index + 1)),
+          b(name),
+          small(if lang == Zh { zh[index] } else { en[index] }),
+        ],
+      ),
     )
   }
-  section(id="interaction", class="interaction-section section-pad", [
-    div(class="section-heading compact-heading", [
-      p(class="section-index", "03 / INTERACTION"),
-      div([
-        p(class="eyebrow", "ONE OPC DAY"),
-        h2(
+  section(id="flow", class="section flow-section", [
+    div(class="container", [
+      div(class="section-header", [
+        div([
+          p(class="eyebrow", "04 / FULL-STACK FLOW"),
+          h2(
+            if lang == Zh {
+              [
+                span("意图进入桌面，"),
+                em("算力落到硅片，能力留在组织。"),
+              ]
+            } else {
+              [span("Intent enters the desktop. "), em("Capability stays.")]
+            },
+          ),
+        ]),
+        p(
           if lang == Zh {
-            "目标进入，能力留下。"
+            "从创始人写下目标到硬件执行并返回实证，整条链路由八个边界分明的环节串联，任何故障都能精准定位。"
           } else {
-            "A goal enters. Capability remains."
+            "Eight clear stages carry a founder's goal from the native desktop down to owned GPUs and back into living organizational memory."
           },
         ),
       ]),
-    ]),
-    div(class="interaction-map", [
-      div(class="founder-node", [
-        span("01"),
-        b(if lang == Zh { "创始人" } else { "Founder" }),
-        small(
-          if lang == Zh {
-            "目标 · 权限 · 验收"
-          } else {
-            "goal · authority · acceptance"
-          },
-        ),
-      ]),
-      div(class="interaction-rail", rail),
-      div(class="reward-node", [
-        span("09"),
-        b(if lang == Zh { "组织升级" } else { "Org upgrade" }),
-        small(
-          if lang == Zh {
-            "记忆 · 工具 · 新能力"
-          } else {
-            "memory · tools · capability"
-          },
-        ),
-      ]),
+      div(class="arch-rail", items),
     ]),
   ])
 }
@@ -600,52 +809,66 @@ fn interaction_view(lang : Lang) -> @rabbita.Html {
 ///|
 fn china_section(lang : Lang) -> @rabbita.Html {
   let suffix = if lang == Zh { "zh" } else { "en" }
-  section(class="china-section section-pad", [
-    div(class="china-mark", "中"),
-    div([
-      p(class="eyebrow", "CHINA MARKET / 中国市场"),
-      h2(
-        if lang == Zh {
-          "先成为中国 OPC 的开源 Agent OS。"
-        } else {
-          "Become the open Agent OS for China’s OPCs first."
-        },
-      ),
-      p(
-        if lang == Zh {
-          "不是把英文网站翻译成中文，而是从模型、部署、数据、渠道、案例和合规边界上成为本地产品。用 180 天完成从技术可信到首批付费设计伙伴的验证。"
-        } else {
-          "This is not an English site translated into Chinese. It means becoming local in models, deployment, data, channels, cases, and compliance. The 180-day plan moves from technical trust to paid design partners."
-        },
-      ),
-      a(
-        href="/plan/?lang=\{suffix}",
-        class="button button-primary",
-        escape=true,
-        [
+  section(class="section china-band", [
+    div(class="container china-grid", [
+      div([
+        p(class="eyebrow", "05 / CHINA MARKET"),
+        h2(
+          if lang == Zh {
+            "率先服务中国一人公司，扎根本地技术生态。"
+          } else {
+            "Rooted first in China's one-person companies."
+          },
+        ),
+        p(
+          if lang == Zh {
+            "从国产大模型适配、本地化部署、飞书与微信入口、合规边界到真实案例，我们用 180 天分阶段验证技术信任，陪伴首批付费设计伙伴跑通长期运转。"
+          } else {
+            "True localization means native domestic model support, local deployment, Weixin and Feishu entry points, clear compliance boundaries, and real partner cases. Our 180-day roadmap moves step by step from open trust to paid design partners."
+          },
+        ),
+        a(href="/plan/?lang=\{suffix}", class="btn btn-primary", escape=true, [
           span(
             if lang == Zh {
-              "查看中英双语进入计划"
+              "阅读 180 天进入计划"
             } else {
-              "Read the bilingual market plan"
+              "Read the 180-day plan"
             },
           ),
           span("↗"),
-        ],
-      ),
-    ]),
-    div(class="china-phases", [
-      span([
-        b("0–30"),
-        span(if lang == Zh { "可信基础" } else { "trust base" }),
+        ]),
       ]),
-      span([
-        b("31–90"),
-        span(if lang == Zh { "设计伙伴" } else { "design partners" }),
-      ]),
-      span([
-        b("91–180"),
-        span(if lang == Zh { "可复制增长" } else { "repeatable growth" }),
+      div(class="phase-cards", [
+        div(class="phase-row", [
+          b("0–30d"),
+          span(
+            if lang == Zh {
+              "可信开源基础与国产模型适配"
+            } else {
+              "Open trust base & local model adapters"
+            },
+          ),
+        ]),
+        div(class="phase-row", [
+          b("31–90d"),
+          span(
+            if lang == Zh {
+              "10 位设计伙伴与 3 个连续运行案例"
+            } else {
+              "10 design partners & 3 continuous cases"
+            },
+          ),
+        ]),
+        div(class="phase-row", [
+          b("91–180d"),
+          span(
+            if lang == Zh {
+              "私有化交付、镜像与合规复制"
+            } else {
+              "On-prem delivery, mirrors & repeatable growth"
+            },
+          ),
+        ]),
       ]),
     ]),
   ])
@@ -653,28 +876,29 @@ fn china_section(lang : Lang) -> @rabbita.Html {
 
 ///|
 fn zpc_section(lang : Lang) -> @rabbita.Html {
-  section(id="zpc", class="zpc-section", [
-    p(class="eyebrow", "ONE MORE THING"),
-    div(class="zpc-zero", "0"),
-    div(class="zpc-copy", [
-      p(class="section-index", "05 / ZPC"),
-      h2(
-        if lang == Zh {
-          "零人公司，不是无人负责。"
-        } else {
-          "Zero-person does not mean nobody is responsible."
-        },
-      ),
-      p(
-        if lang == Zh {
-          "ZPC 是 OPC 的渐近线：组织能在稳态目标、明确权限、可逆行动和持续证据下长期运行；人不再充当每一步的发动机，而成为宪法制定者、资产所有者和最终责任人。真正的自主不是把人移除，而是把责任写进系统。"
-        } else {
-          "ZPC is the asymptote of OPC: an organization that can run under steady-state goals, explicit authority, reversible action, and continuous evidence. People become constitutional designers, asset owners, and final accountable parties. Autonomy does not remove responsibility; it encodes it."
-        },
-      ),
-      div(class="zpc-rule", [
-        span("STEADY STATE"),
-        b("Goal × Authority × Evidence × Reversibility"),
+  section(id="zpc", class="zpc-band", [
+    div(class="container zpc-grid", [
+      div(class="zpc-zero", "0"),
+      div(class="zpc-copy", [
+        p(class="eyebrow", "06 / ZPC HORIZON"),
+        h2(
+          if lang == Zh {
+            "零人运行，责任依然清晰归位。"
+          } else {
+            "Zero-person operation with unmistakable human accountability."
+          },
+        ),
+        p(
+          if lang == Zh {
+            "ZPC 代表一人公司的远期渐近线。当稳态目标、清晰权限、回滚机制与连续证据写进系统，组织就能在日常里自主运转，人类创始人专心制定宪法、持有资产并对最终结果担责。"
+          } else {
+            "ZPC marks the long-term horizon of a one-person company. Once steady goals, strict permissions, reversible actions, and continuous evidence live inside the system, daily execution runs autonomously while human founders write the constitution, own the assets, and hold final accountability."
+          },
+        ),
+        div(class="zpc-formula", [
+          span("STEADY STATE"),
+          b("Goal × Authority × Evidence × Reversibility"),
+        ]),
       ]),
     ]),
   ])

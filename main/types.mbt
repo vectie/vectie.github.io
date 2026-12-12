@@ -1,8 +1,9 @@
 ///|
+#derive(Eq, Debug)
 enum Lang {
   Zh
   En
-} derive(Eq, Debug)
+}
 
 ///|
 struct Bilingual {
@@ -12,7 +13,7 @@ struct Bilingual {
 
 ///|
 fn bi(zh : String, en : String) -> Bilingual {
-  { zh, en }
+  { zh, en, }
 }
 
 ///|
@@ -24,24 +25,36 @@ fn Bilingual::get(self : Bilingual, lang : Lang) -> String {
 }
 
 ///|
+#derive(Eq, Debug)
 enum ProductKind {
   Core
+  Luna
   Case
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 enum Stage {
   Open
   Alpha
   Building
-  Vision
-} derive(Eq, Debug)
+}
+
+///|
+#derive(Eq, Debug)
+enum CatalogTab {
+  All
+  CoreTab
+  LunaTab
+  WorldsTab
+  FoundationsTab
+}
 
 ///|
 struct Product {
   slug : String
   name : String
-  cn : String
+  role : Bilingual
   kind : ProductKind
   stage : Stage
   github : String
@@ -56,6 +69,14 @@ struct Product {
 }
 
 ///|
+struct FoundationItem {
+  name : String
+  role : Bilingual
+  category : Bilingual
+  github : String
+}
+
+///|
 struct LoopStep {
   title : Bilingual
   copy : Bilingual
@@ -67,15 +88,18 @@ struct LoopStep {
 ///|
 struct Model {
   lang : Lang
-  active_step : Int
+  active_step : Int32
+  active_tab : CatalogTab
   path : String
 }
 
 ///|
+#derive(Debug)
 enum Msg {
   ToggleLang
-  SelectStep(Int)
-} derive(Debug)
+  SelectStep(Int32)
+  SelectTab(CatalogTab)
+}
 
 ///|
 type Dispatch[A] = @rabbita.Emit[A]
