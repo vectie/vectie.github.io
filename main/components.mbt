@@ -50,6 +50,15 @@ fn brand(lang : Lang) -> @rabbita.Html {
 }
 
 ///|
+fn repo_doc_url(github : String, lang : Lang) -> String {
+  if lang == Zh {
+    "\{github}/blob/main/README_CN.md"
+  } else {
+    github
+  }
+}
+
+///|
 fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
   let lang = model.lang
   let suffix = if lang == Zh { "zh" } else { "en" }
@@ -85,6 +94,15 @@ fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
             },
           ),
           a(href="/?lang=\{suffix}#lunanexus", escape=true, "LunaNexus"),
+          a(
+            href="/?lang=\{suffix}#evidence",
+            escape=true,
+            if lang == Zh {
+              "实测证据"
+            } else {
+              "Evidence"
+            },
+          ),
           a(
             href="/?lang=\{suffix}#flow",
             escape=true,
@@ -123,8 +141,93 @@ fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
             "中文"
           },
         ),
+        button(
+          class="menu-btn",
+          type_="button",
+          on_click=dispatch(ToggleMenu),
+          attrs=@html.Attrs::build()
+            .aria_label(
+              if lang == Zh {
+                "打开导航菜单"
+              } else {
+                "Toggle navigation menu"
+              },
+            )
+            .aria_expanded(if model.menu_open { "true" } else { "false" }),
+          if model.menu_open {
+            "×"
+          } else {
+            "≡"
+          },
+        ),
       ]),
     ]),
+    if model.menu_open {
+      div(on_click=dispatch(CloseMenu), [
+        nav(
+          class="mobile-drawer",
+          attrs=@html.Attrs::build().aria_label(
+            if lang == Zh {
+              "移动导航"
+            } else {
+              "Mobile navigation"
+            },
+          ),
+          [
+            a(href="/?lang=\{suffix}#loop", escape=true, [
+              span(
+                if lang == Zh {
+                  "自进化闭环"
+                } else {
+                  "Self-Evolving Loop"
+                },
+              ),
+              span("01"),
+            ]),
+            a(href="/?lang=\{suffix}#catalog", escape=true, [
+              span(
+                if lang == Zh {
+                  "全系 37 产品"
+                } else {
+                  "All 37 Modules"
+                },
+              ),
+              span("02"),
+            ]),
+            a(href="/?lang=\{suffix}#lunanexus", escape=true, [
+              span("LunaNexus"),
+              span("03"),
+            ]),
+            a(href="/?lang=\{suffix}#evidence", escape=true, [
+              span(
+                if lang == Zh {
+                  "实测证据"
+                } else {
+                  "Measured Evidence"
+                },
+              ),
+              span("03.5"),
+            ]),
+            a(href="/?lang=\{suffix}#flow", escape=true, [
+              span(
+                if lang == Zh {
+                  "交互全栈架构图"
+                } else {
+                  "Architecture Map"
+                },
+              ),
+              span("04"),
+            ]),
+            a(href="/plan/?lang=\{suffix}", escape=true, [
+              span(if lang == Zh { "中国计划" } else { "China Plan" }),
+              span("05"),
+            ]),
+          ],
+        ),
+      ])
+    } else {
+      div("")
+    },
   ])
 }
 
@@ -336,12 +439,20 @@ fn footer_view(lang : Lang) -> @rabbita.Html {
           "Vectie builds MoonSuite and LunaNexus in MoonBit for autonomous agent organizations that innovate and ship real futures."
         },
       ),
-      a(
-        class="footer-link",
-        href="https://github.com/vectie",
-        escape=true,
-        "github.com/vectie ↗",
-      ),
+      div(class="footer-links", [
+        a(
+          class="footer-link",
+          href=repo_doc_url("https://github.com/vectie/moonvis", lang),
+          escape=true,
+          "MoonVis Design System ↗",
+        ),
+        a(
+          class="footer-link",
+          href="https://github.com/vectie",
+          escape=true,
+          "github.com/vectie ↗",
+        ),
+      ]),
     ]),
   ])
 }

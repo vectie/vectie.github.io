@@ -2,6 +2,7 @@
 using @html {
   a,
   article,
+  aside,
   b,
   blockquote,
   button,
@@ -14,6 +15,7 @@ using @html {
   header,
   i,
   img,
+  input,
   main_,
   nav,
   p,

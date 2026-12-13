@@ -86,7 +86,7 @@ fn product_page(
               p(class="product-lead", product.intro.get(lang)),
               div(class="hero-actions", [
                 a(
-                  href=product.github,
+                  href=repo_doc_url(product.github, lang),
                   class=if product.kind == Luna {
                     "btn btn-luna"
                   } else {
@@ -96,7 +96,7 @@ fn product_page(
                   [
                     span(
                       if lang == Zh {
-                        "查看开源仓库"
+                        "中文文档 README_CN"
                       } else {
                         "Open repository"
                       },
@@ -104,10 +104,17 @@ fn product_page(
                     span("↗"),
                   ],
                 ),
-                a(href="#opc", class="btn btn-ghost", escape=true, [
-                  span(if lang == Zh { "组织价值" } else { "OPC role" }),
-                  span("↓"),
-                ]),
+                if lang == Zh {
+                  a(href=product.github, class="btn btn-ghost", escape=true, [
+                    span("GitHub 源码"),
+                    span("↗"),
+                  ])
+                } else {
+                  a(href="#opc", class="btn btn-ghost", escape=true, [
+                    span("OPC role"),
+                    span("↓"),
+                  ])
+                },
               ]),
             ]),
             visual_node,

@@ -18,11 +18,26 @@ extern "js" fn browser_initial_lang() -> String =
 
 ///|
 #cfg(target="js")
+extern "js" fn browser_initial_tab() -> String =
+  #| () => new URLSearchParams(globalThis.location?.search || "").get("tab") || "all"
+
+///|
+#cfg(target="js")
 extern "js" fn browser_set_lang(lang : String) -> Unit =
   #| (lang) => {
   #|   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   #|   const url = new URL(globalThis.location.href);
   #|   url.searchParams.set("lang", lang);
+  #|   globalThis.history.replaceState({}, "", url);
+  #| }
+
+///|
+#cfg(target="js")
+extern "js" fn browser_set_tab(tab : String) -> Unit =
+  #| (tab) => {
+  #|   const url = new URL(globalThis.location.href);
+  #|   if (tab === "all") url.searchParams.delete("tab");
+  #|   else url.searchParams.set("tab", tab);
   #|   globalThis.history.replaceState({}, "", url);
   #| }
 
@@ -36,10 +51,41 @@ fn lang_from_code(code : String) -> Lang {
 }
 
 ///|
+fn tab_from_code(code : String) -> CatalogTab {
+  match code {
+    "core" => CoreTab
+    "luna" => LunaTab
+    "worlds" => WorldsTab
+    "foundations" => FoundationsTab
+    _ => All
+  }
+}
+
+///|
+fn tab_to_code(tab : CatalogTab) -> String {
+  match tab {
+    All => "all"
+    CoreTab => "core"
+    LunaTab => "luna"
+    WorldsTab => "worlds"
+    FoundationsTab => "foundations"
+  }
+}
+
+///|
 fn init_model() -> Model {
   let lang = lang_from_code(browser_initial_lang())
+  let active_tab = tab_from_code(browser_initial_tab())
   browser_set_lang(if lang == Zh { "zh" } else { "en" })
-  { lang, active_step: 0, active_tab: All, path: browser_pathname(), }
+  {
+    lang,
+    active_step: 0,
+    active_tab,
+    search_query: "",
+    active_arch: "moongate",
+    menu_open: false,
+    path: browser_pathname(),
+  }
 }
 
 ///|
@@ -52,36 +98,17 @@ fn update(
     ToggleLang => {
       let lang = if model.lang == Zh { En } else { Zh }
       browser_set_lang(if lang == Zh { "zh" } else { "en" })
-      (
-        @rabbita.none,
-        {
-          lang,
-          active_step: model.active_step,
-          active_tab: model.active_tab,
-          path: model.path,
-        },
-      )
+      (@rabbita.none, { ..model, lang, menu_open: false, })
     }
-    SelectStep(step) =>
-      (
-        @rabbita.none,
-        {
-          lang: model.lang,
-          active_step: step,
-          active_tab: model.active_tab,
-          path: model.path,
-        },
-      )
-    SelectTab(tab) =>
-      (
-        @rabbita.none,
-        {
-          lang: model.lang,
-          active_step: model.active_step,
-          active_tab: tab,
-          path: model.path,
-        },
-      )
+    ToggleMenu => (@rabbita.none, { ..model, menu_open: !model.menu_open, })
+    CloseMenu => (@rabbita.none, { ..model, menu_open: false, })
+    SelectStep(step) => (@rabbita.none, { ..model, active_step: step, })
+    SelectTab(tab) => {
+      browser_set_tab(tab_to_code(tab))
+      (@rabbita.none, { ..model, active_tab: tab, })
+    }
+    SearchCatalog(q) => (@rabbita.none, { ..model, search_query: q, })
+    SelectArchNode(slug) => (@rabbita.none, { ..model, active_arch: slug, })
   }
 }
 

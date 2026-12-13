@@ -90,6 +90,9 @@ struct Model {
   lang : Lang
   active_step : Int32
   active_tab : CatalogTab
+  search_query : String
+  active_arch : String
+  menu_open : Bool
   path : String
 }
 
@@ -97,8 +100,12 @@ struct Model {
 #derive(Debug)
 enum Msg {
   ToggleLang
+  ToggleMenu
+  CloseMenu
   SelectStep(Int32)
   SelectTab(CatalogTab)
+  SearchCatalog(String)
+  SelectArchNode(String)
 }
 
 ///|

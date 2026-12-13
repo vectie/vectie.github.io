@@ -77,10 +77,52 @@ fn luna_tier_card(
 
 ///|
 fn foundation_tile(item : FoundationItem, lang : Lang) -> @rabbita.Html {
-  a(href=item.github, class="foundation-tile", escape=true, [
-    div(class="fnd-head", [b(item.name), span(item.category.get(lang))]),
-    p(item.role.get(lang)),
-  ])
+  a(
+    href=repo_doc_url(item.github, lang),
+    class="foundation-tile",
+    escape=true,
+    [
+      div(class="fnd-head", [b(item.name), span(item.category.get(lang))]),
+      p(item.role.get(lang)),
+    ],
+  )
+}
+
+///|
+fn matches_query(haystack : String, query : String) -> Bool {
+  if query == "" {
+    true
+  } else {
+    haystack.to_lower().contains(query)
+  }
+}
+
+///|
+fn product_matches(product : Product, query : String, lang : Lang) -> Bool {
+  if query == "" {
+    true
+  } else {
+    matches_query(product.name, query) ||
+    matches_query(product.slug, query) ||
+    matches_query(product.role.get(lang), query) ||
+    matches_query(product.intro.get(lang), query) ||
+    matches_query(product.philosophy.get(lang), query)
+  }
+}
+
+///|
+fn foundation_matches(
+  item : FoundationItem,
+  query : String,
+  lang : Lang,
+) -> Bool {
+  if query == "" {
+    true
+  } else {
+    matches_query(item.name, query) ||
+    matches_query(item.category.get(lang), query) ||
+    matches_query(item.role.get(lang), query)
+  }
 }
 
 ///|
@@ -115,7 +157,8 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
   let lunas = luna_products()
   let fnds = foundations()
 
-  let filtered_products : Array[Product] = match model.active_tab {
+  let query = model.search_query.trim().to_owned().to_lower()
+  let base_products : Array[Product] = match model.active_tab {
     All => products()
     CoreTab => core_products()
     LunaTab => luna_products()
@@ -124,13 +167,17 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
   }
 
   let bento_views : Array[@rabbita.Html] = []
-  for product in filtered_products {
-    bento_views.push(bento_product_card(product, lang))
+  for product in base_products {
+    if product_matches(product, query, lang) {
+      bento_views.push(bento_product_card(product, lang))
+    }
   }
 
   let fnd_views : Array[@rabbita.Html] = []
   for item in fnds {
-    fnd_views.push(foundation_tile(item, lang))
+    if foundation_matches(item, query, lang) {
+      fnd_views.push(foundation_tile(item, lang))
+    }
   }
 
   let luna_views : Array[@rabbita.Html] = []
@@ -159,17 +206,20 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
     )
   }
 
-  let show_foundations = model.active_tab == All ||
-    model.active_tab == FoundationsTab
+  let show_foundations = (
+      model.active_tab == All || model.active_tab == FoundationsTab
+    ) &&
+    fnd_views.length() > 0
+  let catalog_empty = bento_views.length() == 0 && !show_foundations
 
   main_([
     nav_view(dispatch, model),
     section(id="top", class="hero", [
       div(class="hero-bg", attrs=@html.Attrs::build().aria_hidden("true"), [
         div(class="hero-grid-dots", ""),
-        div(class="aurora aurora-gold", ""),
-        div(class="aurora aurora-iris", ""),
-        div(class="aurora aurora-mint", ""),
+        div(class="aurora aurora-route", ""),
+        div(class="aurora aurora-luna", ""),
+        div(class="aurora aurora-signal", ""),
       ]),
       div(class="container hero-inner", [
         div(class="hero-copy", [
@@ -257,13 +307,13 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
               div(class="constellation-ring ring-mid", ""),
               div(class="constellation-ring ring-inner", ""),
               div(class="constellation-core", [b("VECTIE"), span("OPC · ZPC")]),
-              span(class="orbit-pill pill-gold p-claw", "MoonClaw"),
-              span(class="orbit-pill pill-gold p-book", "MoonBook"),
-              span(class="orbit-pill pill-gold p-flow", "MoonFlow"),
-              span(class="orbit-pill pill-mint p-gate", "MoonGate"),
-              span(class="orbit-pill pill-iris p-nexa", "LunaNexa"),
-              span(class="orbit-pill pill-iris p-flux", "LunaFlux"),
-              span(class="orbit-pill pill-iris p-chip", "LunaChip"),
+              span(class="orbit-pill pill-route p-claw", "MoonClaw"),
+              span(class="orbit-pill pill-route p-book", "MoonBook"),
+              span(class="orbit-pill pill-route p-flow", "MoonFlow"),
+              span(class="orbit-pill pill-signal p-gate", "MoonGate"),
+              span(class="orbit-pill pill-luna p-nexa", "LunaNexa"),
+              span(class="orbit-pill pill-luna p-flux", "LunaFlux"),
+              span(class="orbit-pill pill-luna p-chip", "LunaChip"),
             ]),
           ],
         ),
@@ -601,56 +651,123 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
             },
           ),
         ]),
-        div(class="filter-bar", [
-          tab_button(
-            dispatch,
-            model.active_tab,
-            All,
-            if lang == Zh {
-              "全部"
+        div(class="catalog-controls", [
+          div(class="filter-bar", [
+            tab_button(
+              dispatch,
+              model.active_tab,
+              All,
+              if lang == Zh {
+                "全部"
+              } else {
+                "All"
+              },
+              "37",
+            ),
+            tab_button(
+              dispatch,
+              model.active_tab,
+              CoreTab,
+              "MoonSuite Core",
+              "08",
+            ),
+            tab_button(
+              dispatch,
+              model.active_tab,
+              LunaTab,
+              "LunaNexus",
+              "07",
+              is_luna=true,
+            ),
+            tab_button(
+              dispatch,
+              model.active_tab,
+              WorldsTab,
+              if lang == Zh {
+                "真实世界"
+              } else {
+                "Worlds"
+              },
+              "09",
+            ),
+            tab_button(
+              dispatch,
+              model.active_tab,
+              FoundationsTab,
+              if lang == Zh {
+                "共享基础库"
+              } else {
+                "Foundations"
+              },
+              "13",
+            ),
+          ]),
+          div(class="search-wrap", [
+            input(
+              id="catalog-search",
+              name="catalog-search",
+              class="search-input",
+              value=model.search_query,
+              placeholder=if lang == Zh {
+                "按名称或能力筛选模块，例如 LunaFlux、沙箱"
+              } else {
+                "Filter modules by name or role, e.g. LunaFlux"
+              },
+              on_input=fn(v) { dispatch(SearchCatalog(v)) },
+              attrs=@html.Attrs::build().aria_label(
+                if lang == Zh {
+                  "筛选全部 37 个模块"
+                } else {
+                  "Filter all 37 modules"
+                },
+              ),
+            ),
+            if model.search_query != "" {
+              button(
+                class="search-clear",
+                type_="button",
+                on_click=dispatch(SearchCatalog("")),
+                if lang == Zh {
+                  "清空"
+                } else {
+                  "Clear"
+                },
+              )
             } else {
-              "All"
+              span("")
             },
-            "37",
-          ),
-          tab_button(
-            dispatch,
-            model.active_tab,
-            CoreTab,
-            "MoonSuite Core",
-            "08",
-          ),
-          tab_button(
-            dispatch,
-            model.active_tab,
-            LunaTab,
-            "LunaNexus",
-            "07",
-            is_luna=true,
-          ),
-          tab_button(
-            dispatch,
-            model.active_tab,
-            WorldsTab,
-            if lang == Zh {
-              "真实世界"
-            } else {
-              "Worlds"
-            },
-            "09",
-          ),
-          tab_button(
-            dispatch,
-            model.active_tab,
-            FoundationsTab,
-            if lang == Zh {
-              "共享基础库"
-            } else {
-              "Foundations"
-            },
-            "13",
-          ),
+          ]),
         ]),
+        if catalog_empty {
+          div(class="empty-state", [
+            b(
+              if lang == Zh {
+                "当前条件下没有匹配的模块"
+              } else {
+                "No modules match this filter"
+              },
+            ),
+            p(
+              if lang == Zh {
+                "试试清空关键词，或者切回全部 37 个模块。"
+              } else {
+                "Clear the search text or switch back to all 37 modules."
+              },
+            ),
+            button(
+              class="btn btn-primary",
+              type_="button",
+              on_click=dispatch(SearchCatalog("")),
+              if lang == Zh {
+                "重置筛选"
+              } else {
+                "Reset search"
+              },
+            ),
+          ])
+        } else {
+          div("")
+        },
         if bento_views.length() > 0 {
           div(class="bento-grid", bento_views)
         } else {
@@ -738,7 +855,8 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
         div(class="luna-tiers", luna_views),
       ]),
     ]),
-    arch_flow_section(lang),
+    evidence_section(lang),
+    arch_flow_section(dispatch, model),
     china_section(lang),
     zpc_section(lang),
     footer_view(lang),
@@ -746,42 +864,283 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
 }
 
 ///|
-fn arch_flow_section(lang : Lang) -> @rabbita.Html {
-  let names = [
-    "MoonDesk", "MoonFlow", "MoonClaw", "MoonFort", "MoonGate", "LunaNexa", "LunaFlux",
-    "MoonBook",
+fn evidence_card(
+  repo : String,
+  tag : String,
+  metric : String,
+  copy : String,
+  href : String,
+  lang : Lang,
+) -> @rabbita.Html {
+  a(href~, class="evidence-card", escape=true, [
+    div(class="ev-top", [span(tag), span(repo)]),
+    b(metric),
+    p(copy),
+    span(
+      class="ev-link",
+      if lang == Zh {
+        "查看仓库实证 ↗"
+      } else {
+        "Inspect repo evidence ↗"
+      },
+    ),
+  ])
+}
+
+///|
+fn evidence_section(lang : Lang) -> @rabbita.Html {
+  section(id="evidence", class="section evidence-band", [
+    div(class="container", [
+      div(class="section-header", [
+        div([
+          p(class="eyebrow eyebrow-signal", "03.5 / MEASURED EVIDENCE"),
+          h2(
+            if lang == Zh {
+              [span("每一层边界，"), em("都有实测数字背书。")]
+            } else {
+              [span("Every layer backed by "), em("verifiable numbers.")]
+            },
+          ),
+        ]),
+        p(
+          if lang == Zh {
+            "下方数字直接来自各开源仓库的硬件基准与测试套件，点击即可跳转对应仓库核验原始记录。"
+          } else {
+            "Every figure below comes straight from repository benchmarks and live test suites. Open any card to inspect the source record on GitHub."
+          },
+        ),
+      ]),
+      div(class="evidence-grid", [
+        evidence_card(
+          "LunaCake",
+          "KV RESTORE P95",
+          "4.14–4.89 ms",
+          if lang == Zh {
+            "DGX Spark GB10 实测热点前缀 KV 恢复 P95 延迟，跨步保持端到端校验一致。"
+          } else {
+            "Measured hot prefix KV restore P95 latency on DGX Spark GB10 with end-to-end checksum verification."
+          },
+          repo_doc_url("https://github.com/vectie/lunacake", lang),
+          lang,
+        ),
+        evidence_card(
+          "LunaFlux",
+          "SM120 NATIVE BF16",
+          "GB10 / sm120",
+          if lang == Zh {
+            "全原生 BF16 推理与分页 KV 路径完成 sm120 硬件实测验证，无胶水层中转。"
+          } else {
+            "Native BF16 inference and paged KV path qualified directly on sm120 hardware with zero Python glue."
+          },
+          repo_doc_url("https://github.com/vectie/lunaflux", lang),
+          lang,
+        ),
+        evidence_card(
+          "MoonGate",
+          "CONTROL PLANE SUITE",
+          "1,369 / 1,369",
+          if lang == Zh {
+            "多模型网关、成本核算、凭证隔离与故障切换全套测试全部通过。"
+          } else {
+            "Full test suite passing across provider routing, spend metering, credential isolation, and failover."
+          },
+          repo_doc_url("https://github.com/vectie/moongate", lang),
+          lang,
+        ),
+        evidence_card(
+          "LunaFlex",
+          "INFERENCE CORE",
+          "819 / 819",
+          if lang == Zh {
+            "纯 MoonBit 张量算子与注意力核心通过 819 项单元测试，接口清晰可组合。"
+          } else {
+            "Pure MoonBit tensor operators and attention primitives verified across 819 deterministic unit tests."
+          },
+          repo_doc_url("https://github.com/vectie/lunaflex", lang),
+          lang,
+        ),
+        evidence_card(
+          "MoonBook",
+          "NATIVE + WASM",
+          "721 + 448",
+          if lang == Zh {
+            "三差记忆账本与校验引擎在原生后端和 WebAssembly 端同步通过 1,169 项验证。"
+          } else {
+            "Three-gap memory ledger and claim verifier passing 721 native tests and 448 WebAssembly tests."
+          },
+          repo_doc_url("https://github.com/vectie/moonbook", lang),
+          lang,
+        ),
+        evidence_card(
+          "MoonPoly & MoonEdit",
+          "DOMAIN + EDITOR",
+          "789 + 693",
+          if lang == Zh {
+            "公共政策研判引擎与本地结构化文档编辑器合计 1,482 项自动化测试稳定绿灯。"
+          } else {
+            "Policy appraisal engine and structured document kernel green across 1,482 combined automated tests."
+          },
+          repo_doc_url("https://github.com/vectie/moonpoly", lang),
+          lang,
+        ),
+      ]),
+    ]),
+  ])
+}
+
+///|
+fn arch_neighbors(slug : String) -> Array[String] {
+  match slug {
+    "moondesk" => ["moonflow", "moonbook", "moonproj"]
+    "moonflow" => ["moondesk", "moonclaw", "moonbook"]
+    "moonclaw" => ["moonflow", "moonfort", "moongate", "moonbook"]
+    "moonfort" => ["moonclaw", "moongate"]
+    "moonbook" => ["moondesk", "moonflow", "moonclaw", "moonproj"]
+    "moongate" => ["moonclaw", "moonfort", "lunanexa", "lunaflux"]
+    "moonrobo" => ["moonclaw", "lunakine", "moonbook"]
+    "moonproj" => ["moondesk", "moonbook", "moongate"]
+    "lunanexa" => ["moongate", "lunaflux", "lunarein", "lunacake"]
+    "lunaflux" => ["moongate", "lunanexa", "lunaflex", "lunacake", "lunarein"]
+    "lunaflex" => ["lunaflux", "lunachip"]
+    "lunacake" => ["lunanexa", "lunaflux", "lunarein"]
+    "lunarein" => ["lunanexa", "lunaflux", "lunacake", "lunakine"]
+    "lunakine" => ["moonrobo", "lunarein", "lunaflex"]
+    "lunachip" => ["lunaflex", "lunaflux"]
+    _ => ["moonclaw", "lunanexa"]
+  }
+}
+
+///|
+fn contains_slug(list : Array[String], target : String) -> Bool {
+  for item in list {
+    if item == target {
+      return true
+    }
+  }
+  false
+}
+
+///|
+fn arch_node_button(
+  dispatch : Dispatch[Msg],
+  slug : String,
+  label : String,
+  sub : String,
+  active : String,
+  neighbors : Array[String],
+) -> @rabbita.Html {
+  let cls = if slug == active {
+    "arch-node-btn is-active"
+  } else if contains_slug(neighbors, slug) {
+    "arch-node-btn is-neighbor"
+  } else {
+    "arch-node-btn is-dimmed"
+  }
+  button(
+    class=cls,
+    type_="button",
+    on_click=dispatch(SelectArchNode(slug)),
+    attrs=@html.Attrs::build().aria_pressed(
+      if slug == active {
+        "true"
+      } else {
+        "false"
+      },
+    ),
+    [b(label), span(sub)],
+  )
+}
+
+///|
+fn arch_flow_section(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
+  let lang = model.lang
+  let suffix = if lang == Zh { "zh" } else { "en" }
+  let active_slug = model.active_arch
+  let neighbors = arch_neighbors(active_slug)
+  let selected = match product_by_slug(active_slug) {
+    Some(p) => p
+    None => products()[0]
+  }
+
+  let suite_nodes : Array[(String, String, String, String)] = [
+    ("moondesk", "MoonDesk", "意图桌面", "Intent desktop"),
+    ("moonflow", "MoonFlow", "证据工作图", "Work graph"),
+    ("moonclaw", "MoonClaw", "自改写运行时", "Agent runtime"),
+    ("moonfort", "MoonFort", "硬隔离沙箱", "Hard sandbox"),
+    ("moonbook", "MoonBook", "三差记忆账本", "Memory ledger"),
+    ("moongate", "MoonGate", "模型与成本网关", "Provider gate"),
+    ("moonrobo", "MoonRobo", "物理安全闭环", "Robotics loop"),
+    ("moonproj", "MoonProj", "组织治理账本", "Org ledger"),
   ]
-  let zh = [
-    "写下可执行意图", "生成依赖工作图", "调度工具与改写", "进程级硬沙箱",
-    "核算费用与路由", "调度 GPU 集群", "执行原生推理", "沉淀证据与三差",
+  let luna_nodes : Array[(String, String, String, String)] = [
+    ("lunanexa", "LunaNexa", "GPU 集群控制", "Cluster control"),
+    ("lunaflux", "LunaFlux", "原生 BF16 推理", "Native inference"),
+    ("lunaflex", "LunaFlex", "窄内核算子", "Inference core"),
+    ("lunacake", "LunaCake", "权重与 KV 传输", "Weight & KV xfer"),
+    ("lunarein", "LunaRein", "RL 闭环训练", "RL control plane"),
+    ("lunakine", "LunaKine", "具身策略执行", "Embodied actor"),
+    ("lunachip", "LunaChip", "单时钟芯片仿真", "Silicon sim"),
   ]
-  let en = [
-    "Write executable intent", "Build durable work graph", "Run tools and patches",
-    "Enforce process sandbox", "Meter spend and route", "Govern GPU cluster", "Serve native BF16",
-    "Store evidence and gaps",
-  ]
-  let items : Array[@rabbita.Html] = []
-  for index, name in names {
-    items.push(
-      div(
-        class=if name.has_prefix("Luna") {
-          "arch-step is-luna"
+
+  let suite_btns : Array[@rabbita.Html] = []
+  for item in suite_nodes {
+    let (slug, label, zh_sub, en_sub) = item
+    suite_btns.push(
+      arch_node_button(
+        dispatch,
+        slug,
+        label,
+        if lang == Zh {
+          zh_sub
         } else {
-          "arch-step"
+          en_sub
         },
-        [
-          span(two_digit(index + 1)),
-          b(name),
-          small(if lang == Zh { zh[index] } else { en[index] }),
-        ],
+        active_slug,
+        neighbors,
       ),
     )
   }
+
+  let luna_btns : Array[@rabbita.Html] = []
+  for item in luna_nodes {
+    let (slug, label, zh_sub, en_sub) = item
+    luna_btns.push(
+      arch_node_button(
+        dispatch,
+        slug,
+        label,
+        if lang == Zh {
+          zh_sub
+        } else {
+          en_sub
+        },
+        active_slug,
+        neighbors,
+      ),
+    )
+  }
+
+  let neighbor_chips : Array[@rabbita.Html] = []
+  for nb in neighbors {
+    let nb_name = match product_by_slug(nb) {
+      Some(p) => p.name
+      None => nb
+    }
+    neighbor_chips.push(
+      button(
+        class="arch-chip-btn",
+        type_="button",
+        on_click=dispatch(SelectArchNode(nb)),
+        "↔ \{nb_name}",
+      ),
+    )
+  }
+
   section(id="flow", class="section flow-section", [
     div(class="container", [
       div(class="section-header", [
         div([
-          p(class="eyebrow", "04 / FULL-STACK FLOW"),
+          p(class="eyebrow", "04 / INTERACTIVE ARCHITECTURE MAP"),
           h2(
             if lang == Zh {
               [
@@ -795,13 +1154,79 @@ fn arch_flow_section(lang : Lang) -> @rabbita.Html {
         ]),
         p(
           if lang == Zh {
-            "从创始人写下目标到硬件执行并返回实证，整条链路由八个边界分明的环节串联，任何故障都能精准定位。"
+            "点击任意节点，右侧面板即时高亮它的上下游契约邻接模块，清晰查看 MoonSuite 与 LunaNexus 如何衔接。"
           } else {
-            "Eight clear stages carry a founder's goal from the native desktop down to owned GPUs and back into living organizational memory."
+            "Click any node to highlight its direct contract neighbors across MoonSuite and LunaNexus, then jump straight into its module spec or repository."
           },
         ),
       ]),
-      div(class="arch-rail", items),
+      div(class="arch-workspace", [
+        div(class="arch-canvas", [
+          div(class="arch-plane", [
+            div(class="arch-plane-label", [
+              span("MOONSUITE PLANE"),
+              span("AGENT OS & GOVERNANCE"),
+            ]),
+            div(class="arch-nodes-grid", suite_btns),
+          ]),
+          div(class="arch-plane arch-plane-luna", [
+            div(class="arch-plane-label", [
+              span("LUNANEXUS PLANE"),
+              span("SOVEREIGN COMPUTE & SILICON"),
+            ]),
+            div(class="arch-nodes-grid", luna_btns),
+          ]),
+        ]),
+        aside(class="arch-inspector", [
+          div(class="arch-insp-head", [
+            product_logo(selected, "bento-mark"),
+            div([h3(selected.name), span(selected.role.get(lang))]),
+          ]),
+          p(class="arch-insp-quote", "“\{selected.philosophy.get(lang)}”"),
+          p(class="arch-insp-desc", selected.intro.get(lang)),
+          div([
+            p(
+              class="eyebrow",
+              if lang == Zh {
+                "直接协作契约"
+              } else {
+                "DIRECT CONTRACT NEIGHBORS"
+              },
+            ),
+            div(class="arch-insp-links", neighbor_chips),
+          ]),
+          div(class="hero-actions", [
+            a(
+              href="/products/\{selected.slug}/?lang=\{suffix}",
+              class=if selected.kind == Luna {
+                "btn btn-luna"
+              } else {
+                "btn btn-primary"
+              },
+              escape=true,
+              [
+                span(
+                  if lang == Zh {
+                    "查看模块详情"
+                  } else {
+                    "Open module"
+                  },
+                ),
+                span("↗"),
+              ],
+            ),
+            a(
+              href=repo_doc_url(selected.github, lang),
+              class="btn btn-ghost",
+              escape=true,
+              [
+                span(if lang == Zh { "中文文档" } else { "GitHub" }),
+                span("↗"),
+              ],
+            ),
+          ]),
+        ]),
+      ]),
     ]),
   ])
 }
