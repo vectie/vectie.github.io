@@ -1,6 +1,8 @@
 import '../app/redesign.css'
+import { initObservatory } from './observatory.js'
 
 void import('/main.js')
+initObservatory()
 
 // Interactive card spotlight glow
 document.addEventListener('pointermove', (e) => {

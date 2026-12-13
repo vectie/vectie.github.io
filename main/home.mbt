@@ -214,109 +214,114 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
 
   main_([
     nav_view(dispatch, model),
-    section(id="top", class="hero", [
-      div(class="hero-bg", attrs=@html.Attrs::build().aria_hidden("true"), [
-        div(class="hero-grid-dots", ""),
-        div(class="aurora aurora-route", ""),
-        div(class="aurora aurora-luna", ""),
-        div(class="aurora aurora-signal", ""),
-      ]),
-      div(class="container hero-inner", [
-        div(class="hero-copy", [
-          div(class="hero-badge", [
+    section(id="top", class="hero observatory-stage", [
+      canvas(
+        id="observatory-canvas",
+        class="observatory-canvas",
+        attrs=@html.Attrs::build().aria_hidden("true"),
+        "",
+      ),
+      div(
+        class="obs-vignette",
+        attrs=@html.Attrs::build().aria_hidden("true"),
+        "",
+      ),
+      div(class="container obs-layout", [
+        div(class="obs-frame-top", [
+          div(class="obs-plate-id", [
             i(""),
-            span("MOONSUITE × LUNANEXUS · MOONBIT 1.0"),
+            span("OBSERVATORY PLATE 01 · MOONSUITE × LUNANEXUS"),
           ]),
-          h1(
-            if lang == Zh {
-              [
-                span("全自主智能体系统，"),
-                em("持续创新，建造真实未来。"),
-              ]
-            } else {
-              [
-                span("Autonomous agents that innovate"),
-                em("and build real futures."),
-              ]
-            },
-          ),
-          p(
-            class="hero-lead",
-            if lang == Zh {
-              "Vectie 用 MoonBit 构建 MoonSuite 与 LunaNexus 双层全栈体系。上层让一人公司与未来组织拥有会行动、会记账、凭证据自我改写的智能体操作系统，下层将 GPU 集群、原生推理、强化学习与芯片仿真全部握在自有代码里。"
-            } else {
-              "Vectie builds MoonSuite and LunaNexus together in MoonBit. MoonSuite gives one-person companies and modern teams an autonomous Agent OS that executes, remembers, and rewrites its own tools under hard evidence. Below the gate, LunaNexus owns the GPU cluster, native inference, RL training, and chip simulation stack."
-            },
-          ),
-          div(class="hero-actions", [
-            a(href="#catalog", class="btn btn-primary", escape=true, [
-              span(
-                if lang == Zh {
-                  "浏览全部 37 个模块"
-                } else {
-                  "Explore all 37 modules"
-                },
-              ),
-              span("↘"),
-            ]),
-            a(href="#lunanexus", class="btn btn-luna", escape=true, [
-              span("LunaNexus"),
-              span("↓"),
-            ]),
-            a(
-              href="https://github.com/vectie",
-              class="btn btn-ghost",
-              escape=true,
-              [span("GitHub"), span("↗")],
-            ),
-          ]),
-          div(class="hero-metrics", [
-            div(class="hero-metric", [
-              b("37"),
-              span(
-                if lang == Zh {
-                  "MoonBit 全栈产品与基础库"
-                } else {
-                  "MoonBit products & libraries"
-                },
-              ),
-            ]),
-            div(class="hero-metric", [b("02"), span("MoonSuite × LunaNexus")]),
-            div(class="hero-metric", [
-              b("01"),
-              span(
-                if lang == Zh {
-                  "从桌面一路落到硅片的统一语言"
-                } else {
-                  "One language from UI to silicon"
-                },
-              ),
-            ]),
-          ]),
+          span(class="obs-plate-meta", "37 MODULES · 02 PLANES · MOONBIT 1.0"),
         ]),
         div(
-          class="hero-visual",
-          attrs=@html.Attrs::build().aria_hidden("true"),
+          class=if lang == Zh {
+            "obs-headline-stage is-zh"
+          } else {
+            "obs-headline-stage"
+          },
           [
-            div(class="constellation-card", [
-              div(class="constellation-footer", [
-                span("MOONSUITE OS"),
-                span("LUNANEXUS SILICON"),
+            h1(
+              if lang == Zh {
+                [
+                  span("全自主智能体系统，"),
+                  em("持续创新，建造真实未来。"),
+                ]
+              } else {
+                [
+                  span("Autonomous agents that innovate"),
+                  em("and build real futures."),
+                ]
+              },
+            ),
+            div(class="obs-plane-legend", [
+              span(class="legend-item leg-route", [
+                i(""),
+                span("MOONSUITE · AGENT OS"),
               ]),
-              div(class="constellation-ring ring-outer", ""),
-              div(class="constellation-ring ring-mid", ""),
-              div(class="constellation-ring ring-inner", ""),
-              div(class="constellation-core", [b("VECTIE"), span("OPC · ZPC")]),
-              span(class="orbit-pill pill-route p-claw", "MoonClaw"),
-              span(class="orbit-pill pill-route p-book", "MoonBook"),
-              span(class="orbit-pill pill-route p-flow", "MoonFlow"),
-              span(class="orbit-pill pill-signal p-gate", "MoonGate"),
-              span(class="orbit-pill pill-luna p-nexa", "LunaNexa"),
-              span(class="orbit-pill pill-luna p-flux", "LunaFlux"),
-              span(class="orbit-pill pill-luna p-chip", "LunaChip"),
+              span(class="legend-item leg-signal", [
+                i(""),
+                span("MOONGATE · CONTRACT"),
+              ]),
+              span(class="legend-item leg-luna", [
+                i(""),
+                span("LUNANEXUS · SILICON"),
+              ]),
             ]),
           ],
         ),
+        div(class="observatory-dock", [
+          div(class="obs-dock-cell obs-dock-lead", [
+            p(
+              class="hero-lead",
+              if lang == Zh {
+                "Vectie 用 MoonBit 构建 MoonSuite 与 LunaNexus 双层全栈体系。上层让一人公司与未来组织拥有会行动、会记账、凭证据自我改写的智能体操作系统，下层将 GPU 集群、原生推理、强化学习与芯片仿真全部握在自有代码里。"
+              } else {
+                "Vectie builds MoonSuite and LunaNexus together in MoonBit. MoonSuite gives one-person companies and modern teams an autonomous Agent OS that executes, remembers, and rewrites its own tools under hard evidence. Below the gate, LunaNexus owns the GPU cluster, native inference, RL training, and chip simulation stack."
+              },
+            ),
+          ]),
+          div(class="obs-dock-cell obs-dock-actions", [
+            div(class="hero-actions", [
+              a(href="#catalog", class="btn btn-primary", escape=true, [
+                span(
+                  if lang == Zh {
+                    "浏览全部 37 个模块"
+                  } else {
+                    "Explore all 37 modules"
+                  },
+                ),
+                span("↘"),
+              ]),
+              a(href="#lunanexus", class="btn btn-luna", escape=true, [
+                span("LunaNexus"),
+                span("↓"),
+              ]),
+              a(
+                href="https://github.com/vectie",
+                class="btn btn-ghost",
+                escape=true,
+                [span("GitHub"), span("↗")],
+              ),
+            ]),
+          ]),
+          div(class="obs-dock-cell obs-dock-telemetry", [
+            div(class="hero-metrics", [
+              div(class="hero-metric", [
+                b("37"),
+                span(if lang == Zh { "全栈模块" } else { "Modules" }),
+              ]),
+              div(class="hero-metric", [
+                b("02"),
+                span(if lang == Zh { "双层平面" } else { "Planes" }),
+              ]),
+              div(class="hero-metric", [
+                b("01"),
+                span(if lang == Zh { "统一语言" } else { "Language" }),
+              ]),
+            ]),
+          ]),
+        ]),
       ]),
     ]),
     section(class="thesis-band", [

@@ -6,6 +6,7 @@ using @html {
   b,
   blockquote,
   button,
+  canvas,
   div,
   em,
   footer,
