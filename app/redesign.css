@@ -220,7 +220,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 .nav-links a:hover { color: var(--frost); background: var(--glass-control); }
 .nav-right { display: flex; align-items: center; gap: 8px; }
-.lang-btn {
+.lang-btn,
+.theme-btn {
   min-width: 44px;
   height: 44px;
   padding: 0 14px;
@@ -229,9 +230,14 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background: var(--glass-control);
   font: 500 12px/1 var(--mono);
   color: var(--frost);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
-.lang-btn:hover { border-color: var(--route); color: var(--route); background: var(--route-soft); }
+.theme-btn { padding: 0; font-size: 15px; }
+.lang-btn:hover,
+.theme-btn:hover { border-color: var(--route); color: var(--route); background: var(--route-soft); }
 
 .menu-btn {
   display: none;
@@ -1176,3 +1182,151 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Daylight Observatory — Archival Alabaster Light Mode ([data-theme="light"])
+   Synced 1:1 with MoonVis Daylight Observatory tokens
+   ========================================================================== */
+:root[data-theme="light"] {
+  --obsidian: #f3efe6;
+  --carbon: #eae4d8;
+  --smoke: #e0d9ca;
+  --frost: #111618;
+  --mineral: #4e5955;
+  --dim: #6e7975;
+
+  --signal: #2b7a3d;
+  --signal-soft: rgba(43, 122, 61, 0.12);
+  --route: #9a6e1f;
+  --route-soft: rgba(154, 110, 31, 0.12);
+  --luna: #2f5e8a;
+  --luna-soft: rgba(47, 94, 138, 0.12);
+  --critical: #c83238;
+
+  --glass-structural: rgba(248, 245, 238, 0.88);
+  --glass-floating: rgba(255, 253, 249, 0.78);
+  --glass-control: rgba(17, 22, 24, 0.055);
+  --glass-border: rgba(17, 22, 24, 0.09);
+  --border: rgba(17, 22, 24, 0.13);
+  --border-strong: rgba(17, 22, 24, 0.24);
+  --border-luna: rgba(47, 94, 138, 0.26);
+  --hairline: rgba(17, 22, 24, 0.1);
+
+  /* Inverted Obsidian Museum Plate for 00 / THESIS & Product Ownership */
+  --paper: #111618;
+  --paper-card: #192124;
+  --paper-ink: #f3efe6;
+  --paper-muted: #adb7b3;
+}
+
+:root[data-theme="light"] body::after { opacity: 0.022; }
+:root[data-theme="light"] .nav { box-shadow: 0 12px 36px rgba(17, 22, 24, 0.08); }
+:root[data-theme="light"] .mobile-drawer { box-shadow: 0 18px 48px rgba(17, 22, 24, 0.14); }
+:root[data-theme="light"] .mobile-drawer a { background: rgba(17, 22, 24, 0.035); }
+:root[data-theme="light"] .btn-primary {
+  background: #111618;
+  color: #f3efe6;
+  box-shadow: 0 10px 26px rgba(17, 22, 24, 0.14);
+}
+:root[data-theme="light"] .btn-primary:hover { background: #222b2e; }
+:root[data-theme="light"] .btn-luna {
+  background: rgba(47, 94, 138, 0.1);
+  color: #1f4467;
+  border-color: rgba(47, 94, 138, 0.34);
+}
+:root[data-theme="light"] .btn-luna:hover { background: rgba(47, 94, 138, 0.18); }
+
+:root[data-theme="light"] .hero,
+:root[data-theme="light"] .observatory-stage {
+  background:
+    radial-gradient(circle at 68% 46%, rgba(255, 253, 248, 0.92), var(--obsidian) 66%),
+    var(--obsidian);
+}
+:root[data-theme="light"] .obs-vignette {
+  background:
+    linear-gradient(90deg, rgba(243, 239, 230, 0.86) 0%, rgba(243, 239, 230, 0.38) 48%, rgba(243, 239, 230, 0.06) 100%),
+    linear-gradient(180deg, rgba(243, 239, 230, 0.54) 0%, transparent 22%, transparent 74%, rgba(243, 239, 230, 0.86) 100%);
+}
+:root[data-theme="light"] .hero h1 { text-shadow: none; }
+:root[data-theme="light"] .hero h1 em {
+  background: linear-gradient(96deg, #7c5614 0%, #9a6e1f 48%, #2f5e8a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root[data-theme="light"] .observatory-dock {
+  background: rgba(252, 249, 242, 0.86);
+  box-shadow: 0 22px 54px rgba(17, 22, 24, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+:root[data-theme="light"] .hero-lead { color: #36403d; }
+
+/* Inverted dark editorial plates in light mode */
+:root[data-theme="light"] .eyebrow-paper { color: #d8b56a; }
+:root[data-theme="light"] .paper-body-p { color: #e2e6e3; }
+:root[data-theme="light"] .evidence-box { border-color: rgba(240, 244, 242, 0.14); }
+:root[data-theme="light"] .evidence-box span { color: #d8b56a; }
+:root[data-theme="light"] .plan-card-paper { border-color: rgba(240, 244, 242, 0.14); }
+:root[data-theme="light"] .plan-card-paper span { color: #d8b56a; }
+
+/* Loop console light surfaces */
+:root[data-theme="light"] .loop-shell { box-shadow: 0 20px 54px rgba(17, 22, 24, 0.08); }
+:root[data-theme="light"] .loop-top-bar { background: rgba(234, 228, 216, 0.72); }
+:root[data-theme="light"] .loop-top-cell p,
+:root[data-theme="light"] .loop-explain > p { color: #384340; }
+:root[data-theme="light"] .loop-diagram {
+  background:
+    radial-gradient(circle at 72% 45%, rgba(43, 122, 61, 0.07), transparent 44%),
+    linear-gradient(rgba(17, 22, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 22, 24, 0.04) 1px, transparent 1px);
+  background-size: auto, 28px 28px, 28px 28px;
+}
+:root[data-theme="light"] .loop-explain { background: rgba(243, 239, 230, 0.68); }
+:root[data-theme="light"] .diff-strip { background: rgba(255, 253, 249, 0.9); }
+:root[data-theme="light"] .loop-evidence-chip b { color: #7a5514; }
+:root[data-theme="light"] .loop-banner { background: #111618; color: #f3efe6; }
+:root[data-theme="light"] .loop-banner > span { color: #d8b56a; }
+
+/* Catalog, Search & Bento Cards in light mode */
+:root[data-theme="light"] .search-input { background: rgba(255, 253, 249, 0.92); }
+:root[data-theme="light"] .bento-media { background: #ebe5d8; }
+:root[data-theme="light"] .bento-schematic {
+  background:
+    radial-gradient(circle at 80% 25%, rgba(154, 110, 31, 0.1), transparent 48%),
+    linear-gradient(rgba(17, 22, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 22, 24, 0.04) 1px, transparent 1px);
+  background-size: auto, 22px 22px, 22px 22px;
+}
+:root[data-theme="light"] .kind-luna .bento-schematic {
+  background:
+    radial-gradient(circle at 80% 25%, rgba(47, 94, 138, 0.14), transparent 52%),
+    linear-gradient(rgba(47, 94, 138, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 94, 138, 0.06) 1px, transparent 1px);
+  background-size: auto, 22px 22px, 22px 22px;
+}
+:root[data-theme="light"] .schem-pill { background: rgba(255, 253, 249, 0.88); color: #2b3432; }
+:root[data-theme="light"] .bento-quote { color: #1c2427; }
+:root[data-theme="light"] .bento-card:hover { box-shadow: 0 18px 42px rgba(17, 22, 24, 0.1); }
+
+/* LunaNexus Blueprint Daylight Stage */
+:root[data-theme="light"] .luna-stage {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(47, 94, 138, 0.12), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(43, 122, 61, 0.07), transparent 38%),
+    #e8eef3;
+}
+:root[data-theme="light"] .luna-tier-quote { color: #172736; }
+
+/* Evidence, Architecture Map, China, ZPC & Product Subpages */
+:root[data-theme="light"] .evidence-band { background: #ede8dd; }
+:root[data-theme="light"] .arch-plane { background: rgba(243, 239, 230, 0.72); }
+:root[data-theme="light"] .arch-plane-luna { background: rgba(232, 238, 243, 0.78); }
+:root[data-theme="light"] .arch-node-btn { background: rgba(255, 253, 249, 0.92); }
+:root[data-theme="light"] .china-band,
+:root[data-theme="light"] .opc-band { background: #ece7dc; }
+:root[data-theme="light"] .zpc-band {
+  background: radial-gradient(circle at 26% 52%, rgba(154, 110, 31, 0.1), transparent 38%), #e9e3d6;
+}
+:root[data-theme="light"] .zpc-zero { -webkit-text-stroke: 1.5px rgba(154, 110, 31, 0.55); }
+:root[data-theme="light"] .zpc-copy > p,
+:root[data-theme="light"] .product-lead,
+:root[data-theme="light"] .plan-hero-inner > p { color: #3d4845; }

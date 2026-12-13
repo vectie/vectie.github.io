@@ -62,6 +62,11 @@ fn repo_doc_url(github : String, lang : Lang) -> String {
 fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
   let lang = model.lang
   let suffix = if lang == Zh { "zh" } else { "en" }
+  let q = if model.theme == Light {
+    "lang=\{suffix}&theme=light"
+  } else {
+    "lang=\{suffix}"
+  }
   div(class="nav-wrap", [
     header(class="nav", [
       brand(lang),
@@ -76,7 +81,7 @@ fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
         ),
         [
           a(
-            href="/?lang=\{suffix}#loop",
+            href="/?\{q}#loop",
             escape=true,
             if lang == Zh {
               "自进化"
@@ -85,7 +90,7 @@ fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
             },
           ),
           a(
-            href="/?lang=\{suffix}#catalog",
+            href="/?\{q}#catalog",
             escape=true,
             if lang == Zh {
               "全系 37 产品"
@@ -93,9 +98,9 @@ fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
               "All 37"
             },
           ),
-          a(href="/?lang=\{suffix}#lunanexus", escape=true, "LunaNexus"),
+          a(href="/?\{q}#lunanexus", escape=true, "LunaNexus"),
           a(
-            href="/?lang=\{suffix}#evidence",
+            href="/?\{q}#evidence",
             escape=true,
             if lang == Zh {
               "实测证据"
@@ -104,7 +109,7 @@ fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
             },
           ),
           a(
-            href="/?lang=\{suffix}#flow",
+            href="/?\{q}#flow",
             escape=true,
             if lang == Zh {
               "全栈架构"
@@ -113,7 +118,7 @@ fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
             },
           ),
           a(
-            href="/plan/?lang=\{suffix}",
+            href="/plan/?\{q}",
             escape=true,
             if lang == Zh {
               "中国计划"
@@ -124,6 +129,29 @@ fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
         ],
       ),
       div(class="nav-right", [
+        button(
+          class="theme-btn",
+          type_="button",
+          on_click=dispatch(ToggleTheme),
+          attrs=@html.Attrs::build().aria_label(
+            if model.theme == Light {
+              if lang == Zh {
+                "切换至深色模式"
+              } else {
+                "Switch to dark mode"
+              }
+            } else if lang == Zh {
+              "切换至浅色模式"
+            } else {
+              "Switch to light mode"
+            },
+          ),
+          if model.theme == Light {
+            "☾"
+          } else {
+            "☀"
+          },
+        ),
         button(
           class="lang-btn",
           type_="button",

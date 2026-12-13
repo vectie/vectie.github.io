@@ -23,6 +23,33 @@ extern "js" fn browser_initial_tab() -> String =
 
 ///|
 #cfg(target="js")
+extern "js" fn browser_initial_theme() -> String =
+  #| () => {
+  #|   const p = new URLSearchParams(globalThis.location?.search || "").get("theme");
+  #|   if (p === "light" || p === "dark") return p;
+  #|   try {
+  #|     const saved = globalThis.localStorage?.getItem("vectie-theme");
+  #|     if (saved === "light" || saved === "dark") return saved;
+  #|   } catch {}
+  #|   return "dark";
+  #| }
+
+///|
+#cfg(target="js")
+extern "js" fn browser_set_theme(theme : String) -> Unit =
+  #| (theme) => {
+  #|   document.documentElement.dataset.theme = theme;
+  #|   try { globalThis.localStorage?.setItem("vectie-theme", theme); } catch {}
+  #|   const meta = document.querySelector('meta[name="theme-color"]');
+  #|   if (meta) meta.setAttribute("content", theme === "light" ? "#f3efe6" : "#080b0d");
+  #|   const url = new URL(globalThis.location.href);
+  #|   if (theme === "dark") url.searchParams.delete("theme");
+  #|   else url.searchParams.set("theme", theme);
+  #|   globalThis.history.replaceState({}, "", url);
+  #| }
+
+///|
+#cfg(target="js")
 extern "js" fn browser_set_lang(lang : String) -> Unit =
   #| (lang) => {
   #|   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
@@ -73,12 +100,26 @@ fn tab_to_code(tab : CatalogTab) -> String {
 }
 
 ///|
+
+///|
+fn theme_from_code(code : String) -> Theme {
+  if code == "light" {
+    Light
+  } else {
+    Dark
+  }
+}
+
+///|
 fn init_model() -> Model {
   let lang = lang_from_code(browser_initial_lang())
+  let theme = theme_from_code(browser_initial_theme())
   let active_tab = tab_from_code(browser_initial_tab())
   browser_set_lang(if lang == Zh { "zh" } else { "en" })
+  browser_set_theme(if theme == Light { "light" } else { "dark" })
   {
     lang,
+    theme,
     active_step: 0,
     active_tab,
     search_query: "",
@@ -99,6 +140,11 @@ fn update(
       let lang = if model.lang == Zh { En } else { Zh }
       browser_set_lang(if lang == Zh { "zh" } else { "en" })
       (@rabbita.none, { ..model, lang, menu_open: false, })
+    }
+    ToggleTheme => {
+      let theme = if model.theme == Light { Dark } else { Light }
+      browser_set_theme(if theme == Light { "light" } else { "dark" })
+      (@rabbita.none, { ..model, theme, })
     }
     ToggleMenu => (@rabbita.none, { ..model, menu_open: !model.menu_open, })
     CloseMenu => (@rabbita.none, { ..model, menu_open: false, })

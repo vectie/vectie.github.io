@@ -37,6 +37,9 @@ type ProductKind
 #derive(Eq, @debug.Debug)
 type Stage
 
+#derive(Eq, @debug.Debug)
+type Theme
+
 // Type aliases
 
 // Traits

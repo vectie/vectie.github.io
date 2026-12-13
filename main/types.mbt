@@ -86,8 +86,16 @@ struct LoopStep {
 }
 
 ///|
+#derive(Eq, Debug)
+enum Theme {
+  Dark
+  Light
+}
+
+///|
 struct Model {
   lang : Lang
+  theme : Theme
   active_step : Int32
   active_tab : CatalogTab
   search_query : String
@@ -100,6 +108,7 @@ struct Model {
 #derive(Debug)
 enum Msg {
   ToggleLang
+  ToggleTheme
   ToggleMenu
   CloseMenu
   SelectStep(Int32)

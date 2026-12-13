@@ -87,6 +87,8 @@ test('the production CSS uses the unified MoonVis Smoked Spatial Glass system', 
   assert.match(css, /#7fa4c6/i)
   assert.match(css, /\.observatory-stage/)
   assert.match(css, /\.observatory-dock/)
+  assert.match(css, /\[data-theme=["']?light["']?\]/)
+  assert.match(css, /#f3efe6/i)
   assert.match(css, /\.bento-grid/)
   assert.match(css, /\.luna-stage/)
   assert.match(css, /\.evidence-grid/)
