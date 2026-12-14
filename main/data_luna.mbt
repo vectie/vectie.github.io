@@ -287,5 +287,47 @@ fn luna_products() -> Array[Product] {
         "Over 2,300 source files build natively on MoonBit 1.0 RC1 and pass local deterministic gates through phase 5.",
       ),
     },
+    {
+      slug: "lunagrad",
+      name: "LunaGrad",
+      role: bi("原生可微训练引擎", "Native Training Engine"),
+      kind: Luna,
+      stage: Alpha,
+      github: "https://github.com/vectie/lunagrad",
+      visual: "grad",
+      philosophy: bi(
+        "从微分图、优化器状态到设备下沉全部原生掌控，彻底告别隐式胶水层。",
+        "Own model semantics, differentiation, optimizer state, and device lowering cleanly with zero Torch glue.",
+      ),
+      intro: bi(
+        "不依赖 Torch 的 MoonBit 原生可微训练引擎，清晰拆解模型语义、自动微分、数值策略、执行规划与设备下沉。",
+        "A MoonBit-native differentiable training engine with zero Torch dependency, cleanly separating model semantics, autograd, optimizer state, numerical policy, and device lowering.",
+      ),
+      deep_dive: bi(
+        "LunaNexus 各层职责在此彻底闭合：LunaGrad 专注可微训练，LunaFlux 专注推理服务，LunaKine 专注具身策略执行，而 MoonRobo 与 LunaRein 保留各自算法与应用状态。原生数据集准备、训练步进更新与参考校验已全部落地仓内。",
+        "Every LunaNexus layer holds one crisp boundary: LunaGrad trains, LunaFlux serves language models, LunaKine executes actors, and MoonRobo and LunaRein own their algorithms and application state. Native dataset preparation, training step updates, and reference controls already live in the repository.",
+      ),
+      opc: bi(
+        "当小团队需要针对自有数据微调或训练专用模型时，LunaGrad 去掉臃肿框架依赖，让训练栈透明可控。",
+        "When a small team fine-tunes or trains specialized models on private data, LunaGrad removes heavy framework sprawl and keeps the entire training loop transparent.",
+      ),
+      strengths: [
+        bi(
+          "零 Torch 依赖的纯 MoonBit 可微训练引擎", "Zero-Torch differentiable training engine written natively in MoonBit",
+        ),
+        bi(
+          "语义、微分、优化器、数值策略与下沉五层清晰解耦",
+          "Clean separation across semantics, autograd, optimizers, numerics, and lowering",
+        ),
+        bi(
+          "与 LunaFlux、LunaCake、LunaRein 原生协同闭环", "Composes natively with LunaFlux, LunaCake, and LunaRein",
+        ),
+      ],
+      interfaces: ["LunaRein", "LunaCake", "LunaFlux", "MoonRobo"],
+      evidence: bi(
+        "仓内已完成数据集准备、训练步进更新、CUDA 后端与参考对照链路验证。",
+        "Native dataset preparation, training step updates, CUDA lowering, and reference controls are implemented and verified in the repository.",
+      ),
+    },
   ]
 }

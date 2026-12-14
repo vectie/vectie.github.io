@@ -45,7 +45,7 @@ fn luna_tier_card(
   lang : Lang,
 ) -> @rabbita.Html {
   let suffix = if lang == Zh { "zh" } else { "en" }
-  let span_cls = if index == 0 || index == 6 { " span-2" } else { "" }
+  let span_cls = if index == 0 { " span-2" } else { "" }
   a(
     href="/products/\{product.slug}/?lang=\{suffix}",
     class="luna-tier-card\{span_cls}",
@@ -232,7 +232,7 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
             i(""),
             span("OBSERVATORY PLATE 01 · MOONSUITE × LUNANEXUS"),
           ]),
-          span(class="obs-plate-meta", "37 MODULES · 02 PLANES · MOONBIT 1.0"),
+          span(class="obs-plate-meta", "41 MODULES · 02 PLANES · MOONBIT 1.0"),
         ]),
         div(
           class=if lang == Zh {
@@ -286,9 +286,9 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
               a(href="#catalog", class="btn btn-primary", escape=true, [
                 span(
                   if lang == Zh {
-                    "浏览全部 37 个模块"
+                    "浏览全部 41 个模块"
                   } else {
-                    "Explore all 37 modules"
+                    "Explore all 41 modules"
                   },
                 ),
                 span("↘"),
@@ -308,7 +308,7 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
           div(class="obs-dock-cell obs-dock-telemetry", [
             div(class="hero-metrics", [
               div(class="hero-metric", [
-                b("37"),
+                b("41"),
                 span(if lang == Zh { "全栈模块" } else { "Modules" }),
               ]),
               div(class="hero-metric", [
@@ -642,17 +642,17 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
             p(class="eyebrow", "02 / COMPLETE ECOSYSTEM"),
             h2(
               if lang == Zh {
-                [span("全部 37 个模块，"), em("按层自由探索。")]
+                [span("全部 41 个模块，"), em("按层自由探索。")]
               } else {
-                [span("All 37 modules, "), em("built to compose cleanly.")]
+                [span("All 41 modules, "), em("built to compose cleanly.")]
               },
             ),
           ]),
           p(
             if lang == Zh {
-              "从核心操作系统 MoonSuite、自主算力硬件栈 LunaNexus，到九大真实世界领域产品与十三块共享 MoonBit 基础积木，全部开源在同一套工程纪律下。"
+              "从核心操作系统 MoonSuite、自主算力与训练栈 LunaNexus，到十大真实世界领域产品与十四块共享 MoonBit 基础积木，全部开源在同一套工程纪律下。"
             } else {
-              "Filter across MoonSuite Core OS, the LunaNexus compute and silicon stack, nine real-world domain products, and thirteen shared MoonBit foundations."
+              "Filter across MoonSuite Core OS, the LunaNexus compute and training stack, ten real-world domain products, and fourteen shared MoonBit foundations."
             },
           ),
         ]),
@@ -667,21 +667,21 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
               } else {
                 "All"
               },
-              "37",
+              "41",
             ),
             tab_button(
               dispatch,
               model.active_tab,
               CoreTab,
               "MoonSuite Core",
-              "08",
+              "09",
             ),
             tab_button(
               dispatch,
               model.active_tab,
               LunaTab,
               "LunaNexus",
-              "07",
+              "08",
               is_luna=true,
             ),
             tab_button(
@@ -693,7 +693,7 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
               } else {
                 "Worlds"
               },
-              "09",
+              "10",
             ),
             tab_button(
               dispatch,
@@ -704,7 +704,7 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
               } else {
                 "Foundations"
               },
-              "13",
+              "14",
             ),
           ]),
           div(class="search-wrap", [
@@ -721,9 +721,9 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
               on_input=fn(v) { dispatch(SearchCatalog(v)) },
               attrs=@html.Attrs::build().aria_label(
                 if lang == Zh {
-                  "筛选全部 37 个模块"
+                  "筛选全部 41 个模块"
                 } else {
-                  "Filter all 37 modules"
+                  "Filter all 41 modules"
                 },
               ),
             ),
@@ -754,9 +754,9 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
             ),
             p(
               if lang == Zh {
-                "试试清空关键词，或者切回全部 37 个模块。"
+                "试试清空关键词，或者切回全部 41 个模块。"
               } else {
-                "Clear the search text or switch back to all 37 modules."
+                "Clear the search text or switch back to all 41 modules."
               },
             ),
             button(
@@ -789,7 +789,7 @@ fn home_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
               div(class="foundations-title", [
                 h3(
                   if lang == Zh {
-                    "Shared MoonBit Foundations · 13 块共享基础积木"
+                    "Shared MoonBit Foundations · 14 块共享基础积木"
                   } else {
                     "Shared MoonBit Foundations"
                   },
@@ -1008,7 +1008,8 @@ fn arch_neighbors(slug : String) -> Array[String] {
     "lunaflux" => ["moongate", "lunanexa", "lunaflex", "lunacake", "lunarein"]
     "lunaflex" => ["lunaflux", "lunachip"]
     "lunacake" => ["lunanexa", "lunaflux", "lunarein"]
-    "lunarein" => ["lunanexa", "lunaflux", "lunacake", "lunakine"]
+    "lunarein" => ["lunanexa", "lunaflux", "lunacake", "lunagrad", "lunakine"]
+    "lunagrad" => ["lunarein", "lunacake", "lunaflux", "moonrobo"]
     "lunakine" => ["moonrobo", "lunarein", "lunaflex"]
     "lunachip" => ["lunaflex", "lunaflux"]
     _ => ["moonclaw", "lunanexa"]
@@ -1083,6 +1084,7 @@ fn arch_flow_section(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
     ("lunaflex", "LunaFlex", "窄内核算子", "Inference core"),
     ("lunacake", "LunaCake", "权重与 KV 传输", "Weight & KV xfer"),
     ("lunarein", "LunaRein", "RL 闭环训练", "RL control plane"),
+    ("lunagrad", "LunaGrad", "原生可微训练", "Native training"),
     ("lunakine", "LunaKine", "具身策略执行", "Embodied actor"),
     ("lunachip", "LunaChip", "单时钟芯片仿真", "Silicon sim"),
   ]

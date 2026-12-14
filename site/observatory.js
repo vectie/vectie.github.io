@@ -78,20 +78,20 @@ const THEMES = {
 
 const SUITE_NODES = [
   'MoonClaw', 'MoonBook', 'MoonTown', 'MoonFlow', 'MoonDesk', 'MoonGate',
-  'MoonProj', 'MoonFort', 'MoonRobo', 'MoonMoon', 'MoonMold', 'MoonCast',
-  'MoonFind', 'MoonFish', 'MoonLink', 'MoonPoly', 'MoonWatt', 'MoonVis',
-  'MoonEdit', 'MoonStem',
+  'MoonProj', 'MoonFort', 'MoonOS', 'MoonRobo', 'MoonMoon', 'MoonMold',
+  'MoonCast', 'MoonFind', 'MoonFish', 'MoonLink', 'MoonPoly', 'MoonWatt',
+  'MoonBird', 'MoonVis', 'MoonEdit', 'MoonStem', 'MoonRend',
 ]
 
 const LUNA_NODES = [
-  'LunaNexa', 'LunaFlux', 'LunaFlex', 'LunaCake', 'LunaRein', 'LunaKine',
-  'LunaChip', 'MoonLeaf', 'MoonPhys', 'MoonNum', 'MoonChat', 'MoonMini',
-  'MoonLib', 'MoonProp', 'MoonRev', 'Lepusa', 'RBA',
+  'LunaNexa', 'LunaFlux', 'LunaFlex', 'LunaCake', 'LunaRein', 'LunaGrad',
+  'LunaKine', 'LunaChip', 'MoonLeaf', 'MoonPhys', 'MoonNum', 'MoonChat',
+  'MoonLib', 'MoonProp', 'MoonRev', 'Lepusa', 'RBA', 'Bunnia',
 ]
 
 const FEATURED = new Set([
-  'MoonClaw', 'MoonBook', 'MoonFlow', 'MoonGate', 'MoonDesk',
-  'LunaNexa', 'LunaFlux', 'LunaCake', 'LunaChip',
+  'MoonClaw', 'MoonBook', 'MoonFlow', 'MoonGate', 'MoonOS',
+  'LunaNexa', 'LunaFlux', 'LunaGrad', 'LunaCake', 'LunaChip',
 ])
 
 function buildNodes() {

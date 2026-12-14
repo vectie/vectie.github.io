@@ -57,6 +57,12 @@ const routes = [
     description:
       'Process-level isolation with one-shot tokens, confined filesystems, blocked egress, and Firecracker boundaries.',
   },
+  {
+    path: 'products/moonos',
+    title: 'MoonOS · Arm64 Mobile Agentic OS · Vectie',
+    description:
+      'Arm64 operating system prototype for mobile agentic devices with six-boot task continuity and ELF 2 hardware bring-up.',
+  },
   // LunaNexus Stack (7)
   {
     path: 'products/lunanexa',
@@ -99,6 +105,12 @@ const routes = [
     title: 'LunaChip · Deterministic Silicon Simulation · Vectie',
     description:
       'Typed single-clock hardware simulator and RTL verification stack written in MoonBit.',
+  },
+  {
+    path: 'products/lunagrad',
+    title: 'LunaGrad · MoonBit-Native Differentiable Training · Vectie',
+    description:
+      'Zero-Torch differentiable training engine in MoonBit separating semantics, autograd, optimizers, and CUDA lowering.',
   },
   // Real-World Domain Products (9)
   {
@@ -154,6 +166,12 @@ const routes = [
     title: 'MoonWatt · Interactive Circuit Lab · Vectie',
     description:
       'Live circuit simulation, signal inspection, and study automation built in MoonBit.',
+  },
+  {
+    path: 'products/moonbird',
+    title: 'MoonBird · Document Review & Agent Workspace · Vectie',
+    description:
+      'MoonBit document browser and multi-pass agent workspace for issue triage, opinion drafting, second review, and client delivery.',
   },
 ]
 

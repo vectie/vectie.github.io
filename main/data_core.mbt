@@ -329,5 +329,46 @@ fn core_products() -> Array[Product] {
         "The backend-neutral contract, supervised local macOS and Linux runners, and Firecracker adapter are implemented and tested.",
       ),
     },
+    {
+      slug: "moonos",
+      name: "MoonOS",
+      role: bi("移动端自主操作系统", "Arm64 Agentic OS"),
+      kind: Core,
+      stage: Alpha,
+      github: "https://github.com/vectie/moonos",
+      visual: "os",
+      philosophy: bi(
+        "设备断电、进程重启、网络中断之后，任务草稿和收据依然完好接续。",
+        "After power loss, worker crashes, or network drops, the task draft and receipt resume intact.",
+      ),
+      intro: bi(
+        "专为移动自主终端打造的 Arm64 操作系统原型，以持久任务为主干，受限工作进程在明确授权下可随时替换。",
+        "An Arm64 operating system prototype for mobile agentic devices where durable tasks outlive replaceable workers under scoped grants.",
+      ),
+      deep_dive: bi(
+        "六次重启演练沿着同一份任务依次走过锁屏、接管、工作进程失效、网络服务重启、应用包更新与回滚，重启后仍打开原草稿并向接收端交付唯一收据。核心流程已在签名 QEMU 启动与 ELF 2 实机 1024×600 全屏点亮上验证落地。",
+        "The six-boot rehearsal walks one live task through lock, takeover, worker loss, network restart, app pack swap, and rollback, reopening the exact draft while the receiver sees a single delivery. Core flows run on signed QEMU images and real ELF 2 hardware with 1024x600 scanout.",
+      ),
+      opc: bi(
+        "单人创业者离不开随时随地可信赖的个人终端。MoonOS 将持久任务与可恢复记忆直接写进移动设备底层。",
+        "A one-person company needs a pocket device that never loses state mid-flight. MoonOS builds durable tasks and recoverable memory straight into mobile Arm64 hardware.",
+      ),
+      strengths: [
+        bi(
+          "六次重启全链路演练验证草稿与收据唯一性", "Six-boot continuity rehearsal verifying exact draft and receipt recovery",
+        ),
+        bi(
+          "签名 QEMU 映像与 ELF 2 实机 1024×600 扫描输出跑通", "Signed QEMU boot images plus real ELF 2 1024x600 hardware scanout",
+        ),
+        bi(
+          "直接对接 MoonBook 记忆与 MoonDesk 任务入口", "Native integration with MoonBook memory and MoonDesk task workspaces",
+        ),
+      ],
+      interfaces: ["MoonBook", "MoonDesk", "MoonCast", "MoonFort"],
+      evidence: bi(
+        "签名 QEMU 映像与 ELF 2 实机串口点亮、1024×600 全屏输出及可移动介质草稿恢复均已实测通过。",
+        "Signed QEMU boots, ELF 2 serial bring-up, 1024x600 scanout, and removable workspace draft recovery all verified on hardware.",
+      ),
+    },
   ]
 }

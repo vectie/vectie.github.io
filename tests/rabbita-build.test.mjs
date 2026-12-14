@@ -7,11 +7,14 @@ const routes = [
   'dist/client/plan/index.html',
   'dist/client/products/moonclaw/index.html',
   'dist/client/products/moonfort/index.html',
+  'dist/client/products/moonos/index.html',
   'dist/client/products/lunanexa/index.html',
   'dist/client/products/lunaflux/index.html',
   'dist/client/products/lunacake/index.html',
+  'dist/client/products/lunagrad/index.html',
   'dist/client/products/lunachip/index.html',
   'dist/client/products/moonfind/index.html',
+  'dist/client/products/moonbird/index.html',
   'dist/client/products/moonwatt/index.html',
 ]
 
@@ -31,6 +34,7 @@ test('the complete Lunar Glyphs logo family for MoonSuite and LunaNexus is publi
     'moongate',
     'moonproj',
     'moonfort',
+    'moonos',
     'lunanexa',
     'lunaflux',
     'lunaflex',
@@ -38,6 +42,7 @@ test('the complete Lunar Glyphs logo family for MoonSuite and LunaNexus is publi
     'lunarein',
     'lunakine',
     'lunachip',
+    'lunagrad',
     'moonrobo',
     'moonmoon',
     'moonmold',
@@ -47,6 +52,7 @@ test('the complete Lunar Glyphs logo family for MoonSuite and LunaNexus is publi
     'moonlink',
     'moonpoly',
     'moonwatt',
+    'moonbird',
   ]) {
     const file = `dist/client/logos/${name}.svg`
     assert.equal(fs.existsSync(file), true, file)
@@ -71,8 +77,13 @@ test('the static shell loads the compiled MoonSuite + LunaNexus Rabbita app', ()
   assert.match(app, /LunaFlux/)
   assert.match(app, /LunaCake/)
   assert.match(app, /LunaChip/)
+  assert.match(app, /LunaGrad/)
   assert.match(app, /MoonFort/)
+  assert.match(app, /MoonOS/)
+  assert.match(app, /MoonBird/)
+  assert.match(app, /MoonRend/)
   assert.match(app, /research_brief@v13/)
+  assert.doesNotMatch(app, /moongeph|mooncatch/i)
   assert.doesNotMatch(app, /月爪|月书|月枢|月栖智能体套件|向量贴贴/)
 })
 

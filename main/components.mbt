@@ -93,9 +93,9 @@ fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
             href="/?\{q}#catalog",
             escape=true,
             if lang == Zh {
-              "全系 37 产品"
+              "全系 41 模块"
             } else {
-              "All 37"
+              "All 41"
             },
           ),
           a(href="/?\{q}#lunanexus", escape=true, "LunaNexus"),
@@ -212,12 +212,12 @@ fn nav_view(dispatch : Dispatch[Msg], model : Model) -> @rabbita.Html {
               ),
               span("01"),
             ]),
-            a(href="/?lang=\{suffix}#catalog", escape=true, [
+            a(href="/?\{q}#catalog", escape=true, [
               span(
                 if lang == Zh {
-                  "全系 37 产品"
+                  "全系 41 模块"
                 } else {
-                  "All 37 Modules"
+                  "All 41 Modules"
                 },
               ),
               span("02"),
@@ -313,6 +313,30 @@ fn visual_copy(visual : String) -> (String, String, Array[String]) {
         "FORT / ISOLATE",
         "Fail-closed sandbox",
         ["token · one-shot", "fs · confined", "net · blocked", "firecracker"],
+      )
+    "os" =>
+      (
+        "OS / ARM64",
+        "Six-boot continuity",
+        [
+          "elf2 · 1024x600", "qemu · signed", "draft · resumed", "receipt · 1x",
+        ],
+      )
+    "grad" =>
+      (
+        "GRAD / AUTOGRAD",
+        "Zero-Torch training",
+        [
+          "semantics · pure", "autograd · native", "cuda · lowered", "step · verified",
+        ],
+      )
+    "bird" =>
+      (
+        "BIRD / REVIEW",
+        "Document workspace",
+        [
+          "issues · tracked", "opinion · draft", "2nd review · ok", "client · handoff",
+        ],
       )
     "nexa" =>
       (

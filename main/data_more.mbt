@@ -368,6 +368,47 @@ fn case_products() -> Array[Product] {
         "纯 JS 仿真端 44 项核心测试均已全绿通过。", "All 44 pure-JS simulation unit tests pass cleanly.",
       ),
     },
+    {
+      slug: "moonbird",
+      name: "MoonBird",
+      role: bi("文档审阅工作空间", "Document Workspace"),
+      kind: Case,
+      stage: Alpha,
+      github: "https://github.com/vectie/moonbird",
+      visual: "bird",
+      philosophy: bi(
+        "审阅意见、复核轨迹与客户交付留在同一本工作空间里，每一步都有据可查。",
+        "Review notes, second opinions, and client deliveries stay linked inside one auditable document workspace.",
+      ),
+      intro: bi(
+        "由 MoonBit 构建的文档浏览与多轮智能体审阅工作空间，贯通议题梳理、意见交付、二次复核与客户归档。",
+        "A MoonBit document browser and multi-pass agent workspace uniting issue tracking, opinion drafting, second-review checks, and client delivery.",
+      ),
+      deep_dive: bi(
+        "复杂专业文档的难点往往出在版本分叉和口头修改丢失。MoonBird 将文档浏览、智能体辅助起草、二次复核回放文件以及正式交付打包收拢在同一套工作流里，每条修改都附带上下文与验收状态。",
+        "Complex professional documents fail when versions fork and verbal feedback vanishes. MoonBird keeps document browsing, agent-assisted drafting, second-review replay files, and final client delivery in one cohesive MoonBit workflow where every edit carries context and acceptance state.",
+      ),
+      opc: bi(
+        "咨询、法务与研究型一人公司借由 MoonBird 稳住初稿到客户交付的每一轮复核质量。",
+        "Built for advisory, legal, and research one-person companies, MoonBird protects quality across every review cycle from rough draft to client handoff.",
+      ),
+      strengths: [
+        bi(
+          "浏览器界面、智能体审阅与测试全部由 MoonBit 构建", "Document browser, agent workflows, and tests all compiled from MoonBit",
+        ),
+        bi(
+          "覆盖议题、意见、二次复核与客户交付全阶段", "Covers issue triage, opinion delivery, second review, and client handoff",
+        ),
+        bi(
+          "附带可回放复核记录，审计边界清晰", "Produces replayable review artifacts with clear audit trails",
+        ),
+      ],
+      interfaces: ["MoonBook", "MoonDesk", "MoonLeaf", "MoonFlow"],
+      evidence: bi(
+        "全套浏览器界面、智能体工作流与五阶段验收计划已入仓并在 MoonBit 工具链下构建验证。",
+        "Document browser, agent workflows, and five-phase delivery acceptance specs are built and verified in MoonBit.",
+      ),
+    },
   ]
 }
 
@@ -488,6 +529,15 @@ fn foundations() -> Array[FoundationItem] {
         "Turns website observations into reproducible API inventories and gap reports.",
       ),
       github: "https://github.com/vectie/moonrev",
+    },
+    {
+      name: "MoonRend",
+      category: bi("渲染内核", "3D Rendering"),
+      role: bi(
+        "共享矩阵、CPU 光栅帧缓冲与便携 WebGL 2 场景模块的原生图形渲染核心。",
+        "Native MoonBit geometry, CPU framebuffer, and portable WebGL 2 scene rendering core.",
+      ),
+      github: "https://github.com/vectie/moonrend",
     },
   ]
 }

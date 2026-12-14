@@ -1,18 +1,18 @@
 ///|
 test "ecosystem catalog covers MoonSuite core, LunaNexus, cases, and foundations" {
-  assert_eq(core_products().length(), 8)
-  assert_eq(luna_products().length(), 7)
-  assert_eq(case_products().length(), 9)
-  assert_eq(products().length(), 24)
-  assert_eq(foundations().length(), 13)
+  assert_eq(core_products().length(), 9)
+  assert_eq(luna_products().length(), 8)
+  assert_eq(case_products().length(), 10)
+  assert_eq(products().length(), 27)
+  assert_eq(foundations().length(), 14)
 }
 
 ///|
 test "key MoonSuite and LunaNexus routes resolve cleanly" {
   for
     slug in [
-      "moonclaw", "moonbook", "moonfort", "lunanexa", "lunaflux", "lunacake", "lunachip",
-      "moonrobo", "moonwatt",
+      "moonclaw", "moonbook", "moonfort", "moonos", "lunanexa", "lunaflux", "lunacake",
+      "lunagrad", "lunachip", "moonrobo", "moonbird", "moonwatt",
     ] {
     assert_true(product_by_slug(slug) is Some(_))
   }
